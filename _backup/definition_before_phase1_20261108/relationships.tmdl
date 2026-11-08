@@ -1,0 +1,48 @@
+relationship 7eda81ab-2cf8-44b4-ada3-454eda0675b3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_d6b5e311-4e20-4e7c-8bc4-0334b80c8cdb.Date
+
+relationship 23dacf8d-f3ae-4cf9-8fa1-6d5744f1d4f3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OrderLines.ShipDate
+	toColumn: LocalDateTable_9fcd0939-56ab-4602-afec-7d2d472d6029.Date
+
+relationship 17f1515c-6d12-4339-9209-8e3ef8efad0d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OrderLines.BillDate
+	toColumn: LocalDateTable_2b72f735-a18a-48c2-8336-cb9e2e694343.Date
+
+relationship 9a351568-754b-4d03-83bc-d797019bb4b5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.OrderDate
+	toColumn: LocalDateTable_10e6712a-2064-4ed0-ac70-da9c23dfbd29.Date
+
+relationship 3fd3d811-e204-477c-a0ee-304069288502
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Subscribers.StartDate
+	toColumn: LocalDateTable_d63a033c-0fbe-4884-8b51-ac4c8f933667.Date
+
+relationship d28c7923-9f42-4017-a68c-2329a952b321
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Subscribers.StopDate
+	toColumn: LocalDateTable_7abc7527-d487-4b4f-bc46-3e4868f0550d.Date
+
+relationship AutoDetected_c5975825-93d6-4dd6-ae30-d7c573ed5296
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: telecom_churn_model.customer_id
+	toColumn: Customers.CustomerId
+
+relationship AutoDetected_d06aa88c-3621-4389-9adf-286a8ee08438
+	fromColumn: Orders.CampaignId
+	toColumn: Campaigns.CampaignId
+
+relationship AutoDetected_418338a7-1519-4f6b-9ab7-1ad7a6afc8b3
+	fromColumn: OrderLines.OrderId
+	toColumn: Orders.OrderId
+
+relationship AutoDetected_d92bedd0-6310-46ca-849b-294c1bc1cd95
+	fromColumn: OrderLines.ProductId
+	toColumn: Products.ProductId
+

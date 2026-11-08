@@ -1,0 +1,155 @@
+query,row,context,measure,powerbi,python,abs_diff,rel_diff,pass,error
+R01_overall,0,(no filter),Voluntary Stops,1871096,,,,False,TypeError: boolean value of NA is ambiguous
+R01_overall,0,(no filter),Involuntary Stops,790457,,,,False,TypeError: boolean value of NA is ambiguous
+R01_overall,0,(no filter),Migration Stops,15507,,,,False,TypeError: boolean value of NA is ambiguous
+R01_overall,0,(no filter),Voluntary Stop Share %,0.6989368934577485,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,0,Year=2002.0,Voluntary Stops,,,0.0,0.0,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,0,Year=2002.0,Involuntary Stops,,,0.0,0.0,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,0,Year=2002.0,Migration Stops,,,0.0,0.0,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,0,Year=2002.0,Voluntary Stop Share %,,,0.0,0.0,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,1,Year=2003.0,Voluntary Stops,,,0.0,0.0,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,1,Year=2003.0,Involuntary Stops,,,0.0,0.0,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,1,Year=2003.0,Migration Stops,,,0.0,0.0,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,1,Year=2003.0,Voluntary Stop Share %,,,0.0,0.0,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,2,Year=2004.0,Voluntary Stops,529078.0,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,2,Year=2004.0,Involuntary Stops,259507.0,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,2,Year=2004.0,Migration Stops,4546.0,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,2,Year=2004.0,Voluntary Stop Share %,0.6670751742146,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,3,Year=2005.0,Voluntary Stops,608065.0,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,3,Year=2005.0,Involuntary Stops,260932.0,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,3,Year=2005.0,Migration Stops,5846.0,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,3,Year=2005.0,Voluntary Stop Share %,0.6950561415019609,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,4,Year=2006.0,Voluntary Stops,733953.0,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,4,Year=2006.0,Involuntary Stops,270018.0,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,4,Year=2006.0,Migration Stops,5115.0,,,,False,TypeError: boolean value of NA is ambiguous
+R02_by_year,4,Year=2006.0,Voluntary Stop Share %,0.7273443492427801,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,0,YearMonth=2003-12,Voluntary Stops,,,0.0,0.0,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,1,YearMonth=2004-01,Voluntary Stops,47064.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,2,YearMonth=2004-02,Voluntary Stops,40205.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,3,YearMonth=2004-03,Voluntary Stops,38832.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,4,YearMonth=2004-04,Voluntary Stops,38537.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,5,YearMonth=2004-05,Voluntary Stops,40158.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,6,YearMonth=2004-06,Voluntary Stops,41204.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,7,YearMonth=2004-07,Voluntary Stops,46804.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,8,YearMonth=2004-08,Voluntary Stops,46322.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,9,YearMonth=2004-09,Voluntary Stops,42126.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,10,YearMonth=2004-10,Voluntary Stops,45344.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,11,YearMonth=2004-11,Voluntary Stops,48752.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,12,YearMonth=2004-12,Voluntary Stops,53730.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,13,YearMonth=2005-01,Voluntary Stops,52703.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,14,YearMonth=2005-02,Voluntary Stops,40641.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,15,YearMonth=2005-03,Voluntary Stops,41915.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,16,YearMonth=2005-04,Voluntary Stops,40134.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,17,YearMonth=2005-05,Voluntary Stops,40769.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,18,YearMonth=2005-06,Voluntary Stops,48898.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,19,YearMonth=2005-07,Voluntary Stops,55496.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,20,YearMonth=2005-08,Voluntary Stops,55679.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,21,YearMonth=2005-09,Voluntary Stops,58031.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,22,YearMonth=2005-10,Voluntary Stops,57170.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,23,YearMonth=2005-11,Voluntary Stops,53171.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,24,YearMonth=2005-12,Voluntary Stops,63458.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,25,YearMonth=2006-01,Voluntary Stops,64872.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,26,YearMonth=2006-02,Voluntary Stops,51028.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,27,YearMonth=2006-03,Voluntary Stops,56786.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,28,YearMonth=2006-04,Voluntary Stops,50474.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,29,YearMonth=2006-05,Voluntary Stops,51282.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,30,YearMonth=2006-06,Voluntary Stops,58188.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,31,YearMonth=2006-07,Voluntary Stops,59183.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,32,YearMonth=2006-08,Voluntary Stops,65417.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,33,YearMonth=2006-09,Voluntary Stops,69232.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,34,YearMonth=2006-10,Voluntary Stops,65557.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,35,YearMonth=2006-11,Voluntary Stops,62509.0,,,,False,TypeError: boolean value of NA is ambiguous
+R03_by_month,36,YearMonth=2006-12,Voluntary Stops,79425.0,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,0,Market=Gotham; Channel=Dealer; RatePlan=Bottom,Voluntary Stops,731133,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,1,Market=Metropolis; Channel=Dealer; RatePlan=Bottom,Voluntary Stops,146558,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,2,Market=Smallville; Channel=Dealer; RatePlan=Bottom,Voluntary Stops,121043,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,3,Market=Gotham; Channel=Store; RatePlan=Bottom,Voluntary Stops,35845,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,4,Market=Metropolis; Channel=Store; RatePlan=Bottom,Voluntary Stops,104058,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,5,Market=Smallville; Channel=Store; RatePlan=Bottom,Voluntary Stops,35198,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,6,Market=Gotham; Channel=Chain; RatePlan=Bottom,Voluntary Stops,63175,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,7,Market=Metropolis; Channel=Chain; RatePlan=Bottom,Voluntary Stops,119280,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,8,Market=Smallville; Channel=Chain; RatePlan=Bottom,Voluntary Stops,35868,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,9,Market=Gotham; Channel=Mail; RatePlan=Bottom,Voluntary Stops,98246,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,10,Market=Metropolis; Channel=Mail; RatePlan=Bottom,Voluntary Stops,61668,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,11,Market=Smallville; Channel=Mail; RatePlan=Bottom,Voluntary Stops,30792,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,12,Market=Gotham; Channel=Dealer; RatePlan=Middle,Voluntary Stops,81457,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,13,Market=Metropolis; Channel=Dealer; RatePlan=Middle,Voluntary Stops,19929,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,14,Market=Smallville; Channel=Dealer; RatePlan=Middle,Voluntary Stops,10193,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,15,Market=Gotham; Channel=Store; RatePlan=Middle,Voluntary Stops,5773,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,16,Market=Metropolis; Channel=Store; RatePlan=Middle,Voluntary Stops,20579,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,17,Market=Smallville; Channel=Store; RatePlan=Middle,Voluntary Stops,5135,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,18,Market=Gotham; Channel=Chain; RatePlan=Middle,Voluntary Stops,6803,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,19,Market=Metropolis; Channel=Chain; RatePlan=Middle,Voluntary Stops,15008,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,20,Market=Smallville; Channel=Chain; RatePlan=Middle,Voluntary Stops,3236,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,21,Market=Gotham; Channel=Mail; RatePlan=Middle,Voluntary Stops,11107,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,22,Market=Metropolis; Channel=Mail; RatePlan=Middle,Voluntary Stops,8372,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,23,Market=Smallville; Channel=Mail; RatePlan=Middle,Voluntary Stops,3725,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,24,Market=Gotham; Channel=Dealer; RatePlan=Top,Voluntary Stops,39081,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,25,Market=Metropolis; Channel=Dealer; RatePlan=Top,Voluntary Stops,10274,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,26,Market=Smallville; Channel=Dealer; RatePlan=Top,Voluntary Stops,4433,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,27,Market=Gotham; Channel=Store; RatePlan=Top,Voluntary Stops,3338,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,28,Market=Metropolis; Channel=Store; RatePlan=Top,Voluntary Stops,13411,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,29,Market=Smallville; Channel=Store; RatePlan=Top,Voluntary Stops,2477,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,30,Market=Gotham; Channel=Chain; RatePlan=Top,Voluntary Stops,2840,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,31,Market=Metropolis; Channel=Chain; RatePlan=Top,Voluntary Stops,6650,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,32,Market=Smallville; Channel=Chain; RatePlan=Top,Voluntary Stops,1470,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,33,Market=Gotham; Channel=Mail; RatePlan=Top,Voluntary Stops,5910,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,34,Market=Metropolis; Channel=Mail; RatePlan=Top,Voluntary Stops,4976,,,,False,TypeError: boolean value of NA is ambiguous
+R04_by_segment,35,Market=Smallville; Channel=Mail; RatePlan=Top,Voluntary Stops,2055,,,,False,TypeError: boolean value of NA is ambiguous
+R09_group_window,0,GroupDim=All; GroupMember=All; WindowKey=All,Area Under Survival,1312.3665525396962,1312.3665512247098,1.3149863207218004e-06,1.0019962168168905e-09,False,
+R09_group_window,4,GroupDim=All; GroupMember=All; WindowKey=Naive,Area Under Survival,2230.6437717012477,2230.643768785738,2.9155098673072644e-06,1.307026206646922e-09,False,
+R09_group_window,10,GroupDim=Market; GroupMember=Metropolis; WindowKey=All,Area Under Survival,1502.9640381321533,1502.9640365148748,1.6172784853552002e-06,1.0760593362999651e-09,False,
+R09_group_window,14,GroupDim=Market; GroupMember=Metropolis; WindowKey=Naive,Area Under Survival,2500.204731308917,2500.2047279716608,3.3372562029398978e-06,1.3347931715946975e-09,False,
+R09_group_window,15,GroupDim=Market; GroupMember=Smallville; WindowKey=All,Half-Life (Days),1618.2547894417576,1618.2547876068816,1.834876002249075e-06,1.1338610052141693e-09,False,
+R09_group_window,16,GroupDim=Market; GroupMember=Smallville; WindowKey=2004,Half-Life (Days),5385.497062610829,5385.497040525081,2.208574824180687e-05,4.100967465963104e-09,False,
+R09_group_window,16,GroupDim=Market; GroupMember=Smallville; WindowKey=2004,"Stops Avoided per 1,000",4.492735472186982,4.492735489789346,1.7602364010826932e-08,3.917961366699033e-09,False,
+R09_group_window,17,GroupDim=Market; GroupMember=Smallville; WindowKey=2005,Half-Life (Days),1398.5275538124592,1398.5275523984255,1.414033704350004e-06,1.0110874830426288e-09,False,
+R09_group_window,19,GroupDim=Market; GroupMember=Smallville; WindowKey=Naive,Half-Life (Days),2542.5069919125326,2542.506987198116,4.714416718343273e-06,1.8542394311360297e-09,False,
+R09_group_window,19,GroupDim=Market; GroupMember=Smallville; WindowKey=Naive,"Stops Avoided per 1,000",9.053221531142183,9.05322154634236,1.520017711698074e-08,1.678979915016289e-09,False,
+R09_group_window,29,GroupDim=Channel; GroupMember=Store; WindowKey=Naive,Half-Life (Days),1810.613536911396,1810.6135344134275,2.497968580428278e-06,1.3796254857838934e-09,False,
+R09_group_window,29,GroupDim=Channel; GroupMember=Store; WindowKey=Naive,"Stops Avoided per 1,000",12.236182355140237,12.236182369780968,1.4640731293980025e-08,1.1965113684195523e-09,False,
+R09_group_window,29,GroupDim=Channel; GroupMember=Store; WindowKey=Naive,Area Under Survival,2883.625308402825,2883.625305221102,3.1817230592423584e-06,1.1033760350108189e-09,False,
+R09_group_window,44,GroupDim=Rate Plan; GroupMember=Bottom; WindowKey=Naive,Area Under Survival,2097.839530013393,2097.839527443989,2.569403932284331e-06,1.2247857357649884e-09,False,
+R09_group_window,57,GroupDim=Fee Band; GroupMember=Under $30; WindowKey=2005,Half-Life (Days),1509.0534524372038,1509.0534507382454,1.6989583855320234e-06,1.1258437418423533e-09,False,
+R09_group_window,59,GroupDim=Fee Band; GroupMember=Under $30; WindowKey=Naive,Half-Life (Days),3630.9670556738215,3630.967045537709,1.0136112450709334e-05,2.7915737860717964e-09,False,
+R09_group_window,59,GroupDim=Fee Band; GroupMember=Under $30; WindowKey=Naive,"Stops Avoided per 1,000",6.521524657056244,6.521524674056534,1.700028917639429e-08,2.606796733950871e-09,False,
+R09_group_window,99,GroupDim=Start Cohort; GroupMember=2002-2003; WindowKey=Naive,Half-Life (Days),1831.3770955106795,1831.377093080272,2.4304074486281024e-06,1.3270928497390556e-09,False,
+R09_group_window,99,GroupDim=Start Cohort; GroupMember=2002-2003; WindowKey=Naive,"Stops Avoided per 1,000",12.115670799916822,12.115670813885536,1.3968714185352837e-08,1.1529459999399074e-09,False,
+R09_group_window,144,GroupDim=Market x Channel; GroupMember=Metropolis | Store; WindowKey=Naive,Half-Life (Days),1777.693510582102,1777.6935083188137,2.2632882519246778e-06,1.2731599898700023e-09,False,
+R09_group_window,144,GroupDim=Market x Channel; GroupMember=Metropolis | Store; WindowKey=Naive,"Stops Avoided per 1,000",12.432182032655392,12.432182046343776,1.3688383759813405e-08,1.1010443479558432e-09,False,
+R09_group_window,144,GroupDim=Market x Channel; GroupMember=Metropolis | Store; WindowKey=Naive,Area Under Survival,2546.247766144991,2546.247763571454,2.573537130956538e-06,1.0107174820826108e-09,False,
+R09_group_window,155,GroupDim=Market x Channel; GroupMember=Smallville | Dealer; WindowKey=All,Half-Life (Days),1834.084194117995,1834.0841916394552,2.4785397272353293e-06,1.3513772896490453e-09,False,
+R09_group_window,155,GroupDim=Market x Channel; GroupMember=Smallville | Dealer; WindowKey=All,"Stops Avoided per 1,000",12.100131522723046,12.100131536932345,1.4209298626610689e-08,1.1743094362178461e-09,False,
+R09_group_window,156,GroupDim=Market x Channel; GroupMember=Smallville | Dealer; WindowKey=2004,Half-Life (Days),6098.740499975142,6098.7404728314705,2.7143671104568057e-05,4.450701108643448e-09,False,
+R09_group_window,156,GroupDim=Market x Channel; GroupMember=Smallville | Dealer; WindowKey=2004,"Stops Avoided per 1,000",3.988073193448294,3.988073210498544,1.705025010068084e-08,4.2753102246697525e-09,False,
+R09_group_window,157,GroupDim=Market x Channel; GroupMember=Smallville | Dealer; WindowKey=2005,Half-Life (Days),1572.7294801424248,1572.72947838856,1.7538648080517305e-06,1.1151725901983488e-09,False,
+R09_group_window,159,GroupDim=Market x Channel; GroupMember=Smallville | Dealer; WindowKey=Naive,Half-Life (Days),2872.0745378078827,2872.0745319378716,5.870011136721587e-06,2.0438227000897707e-09,False,
+R09_group_window,159,GroupDim=Market x Channel; GroupMember=Smallville | Dealer; WindowKey=Naive,"Stops Avoided per 1,000",8.101775524209543,8.101775539382515,1.5172972211985325e-08,1.8727959280833926e-09,False,
+R09_group_window,160,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=All,Half-Life (Days),2059.4248250473083,2059.424822011317,3.035991539945826e-06,1.4741939123104843e-09,False,
+R09_group_window,160,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=All,"Stops Avoided per 1,000",10.931758124862467,10.931758139097415,1.423494744301479e-08,1.302164508254145e-09,False,
+R09_group_window,161,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=2004,Half-Life (Days),5661.535268653268,5661.5352466326585,2.202060932177119e-05,3.889511992214317e-09,False,
+R09_group_window,161,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=2004,"Stops Avoided per 1,000",4.2829932963157615,4.282993312267336,1.5951574283690206e-08,3.7243986109928726e-09,False,
+R09_group_window,162,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=2005,Half-Life (Days),1752.9242833860376,1752.9242811388526,2.2471849661087617e-06,1.2819635094380603e-09,False,
+R09_group_window,162,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=2005,"Stops Avoided per 1,000",12.583791071411612,12.583791085331919,1.3920306685122341e-08,1.1062092978281468e-09,False,
+R09_group_window,163,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=2006,Half-Life (Days),1642.9091446610707,1642.9091427358956,1.9251751837146003e-06,1.1718086724216029e-09,False,
+R09_group_window,163,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=2006,"Stops Avoided per 1,000",13.303751354655668,13.3037513679648,1.3309131574601452e-08,1.0004044137478486e-09,False,
+R09_group_window,164,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=Naive,Half-Life (Days),2758.3826281177967,2758.38262264895,5.468846666190075e-06,1.9826280119527086e-09,False,
+R09_group_window,164,GroupDim=Market x Channel; GroupMember=Smallville | Store; WindowKey=Naive,"Stops Avoided per 1,000",8.406661166785788,8.406661182000953,1.521516423963476e-08,1.8098938374903175e-09,False,
+R09_group_window,165,GroupDim=Market x Channel; GroupMember=Smallville | Chain; WindowKey=All,Half-Life (Days),1624.4165760407843,1624.4165740996468,1.9411374978517415e-06,1.194975184618533e-09,False,
+R09_group_window,165,GroupDim=Market x Channel; GroupMember=Smallville | Chain; WindowKey=All,"Stops Avoided per 1,000",13.4328158786553,13.432815892332473,1.367717317179995e-08,1.018191069940364e-09,False,
+R09_group_window,166,GroupDim=Market x Channel; GroupMember=Smallville | Chain; WindowKey=2004,Half-Life (Days),6178.5786276079225,6178.578610757702,1.6850220163178165e-05,2.7272000857747176e-09,False,
+R09_group_window,166,GroupDim=Market x Channel; GroupMember=Smallville | Chain; WindowKey=2004,"Stops Avoided per 1,000",3.9385453440300418,3.938545354353451,1.0323409238566228e-08,2.6211223527524493e-09,False,
+R09_group_window,167,GroupDim=Market x Channel; GroupMember=Smallville | Chain; WindowKey=2005,Half-Life (Days),1462.7242512123946,1462.72424965323,1.5591647297696909e-06,1.0659320979175402e-09,False,
+R09_group_window,169,GroupDim=Market x Channel; GroupMember=Smallville | Chain; WindowKey=Naive,Half-Life (Days),3489.504943664482,3489.504935079122,8.585360319557367e-06,2.460337629022386e-09,False,
+R09_group_window,169,GroupDim=Market x Channel; GroupMember=Smallville | Chain; WindowKey=Naive,"Stops Avoided per 1,000",6.767718557363578,6.76771857286762,1.5504042494285386e-08,2.2908816852935323e-09,False,
+R09_group_window,171,GroupDim=Market x Channel; GroupMember=Smallville | Mail; WindowKey=2004,Half-Life (Days),3411.9122640119726,3411.9122561115905,7.900382115622051e-06,2.3155290946233805e-09,False,
+R09_group_window,171,GroupDim=Market x Channel; GroupMember=Smallville | Mail; WindowKey=2004,"Stops Avoided per 1,000",6.910795158419636,6.910795173294626,1.4874990128532772e-08,2.1524281631195668e-09,False,
+R09_group_window,174,GroupDim=Market x Channel; GroupMember=Smallville | Mail; WindowKey=Naive,Half-Life (Days),1455.9541765274687,1455.9541748804068,1.6470619357278338e-06,1.1312594601405435e-09,False,
+R10_group_tenure,1,GroupDim=Market; GroupMember=Smallville; Tenure=5000,Cumulative Hazard,2.009653558203,2.009653560352699,2.1496990854075193e-09,1.0696864027299042e-09,False,
+R10_group_tenure,7,GroupDim=Start Cohort; GroupMember=Before 2000; Tenure=5000,Cumulative Hazard,1.638996618703,1.638996620444088,1.7410879404877733e-09,1.0622889154375205e-09,False,
+R10_group_tenure,14,GroupDim=Market; GroupMember=Metropolis; Tenure=16800,Area Under Survival,1479.5378751683872,1479.5378736075506,1.560836608405225e-06,1.0549487340616982e-09,False,
+R10_group_tenure,19,GroupDim=Market; GroupMember=Smallville; Tenure=3000,Cumulative Hazard,1.423867679493,1.4238676809599708,1.4669707670833532e-09,1.0302718350947475e-09,False,
+R10_group_tenure,24,GroupDim=All; GroupMember=All; Tenure=17703,Area Under Survival,1312.3665525396975,1312.3665512247098,1.314987684963853e-06,1.001997256345099e-09,False,
+R10_group_tenure,25,GroupDim=Market; GroupMember=Metropolis; Tenure=17703,Area Under Survival,1502.9640381321535,1502.9640365148748,1.6172787127288757e-06,1.076059487583475e-09,False,
+R10_group_tenure,442,GroupDim=Market; GroupMember=Metropolis; Tenure=15000,Area Under Survival,1432.841204808718,1432.8412033603931,1.4483248378382996e-06,1.0108062449471842e-09,False,
+R10_group_tenure,443,GroupDim=Market; GroupMember=Metropolis; Tenure=17000,Area Under Survival,1484.7263940972389,1484.7263925239017,1.573337158333743e-06,1.0596815444170657e-09,False,

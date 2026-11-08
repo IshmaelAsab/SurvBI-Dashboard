@@ -1,0 +1,86 @@
+/// Adjusted hazard ratios from the full-population piecewise-exponential model (Notebook 07).
+table 'Hazard Ratios'
+	lineageTag: 63872257-c539-449d-b1cf-3164056534e2
+
+	column Model
+		dataType: string
+		lineageTag: 838923a9-a9a9-4ea7-8505-2b9e47be47e6
+		sourceColumn: Model
+
+	column Factor
+		dataType: string
+		lineageTag: 1e3226e0-cf7d-4109-a0b7-8c6702e39803
+		sourceColumn: Factor
+		sortByColumn: FactorSort
+
+	column Level
+		dataType: string
+		lineageTag: 81255e4c-d43b-4e2d-ac2d-b8eb9e0fea16
+		sourceColumn: Level
+
+	column Reference
+		dataType: string
+		lineageTag: 8f0cee51-bcc1-45da-b6c5-9535a34fbe94
+		sourceColumn: Reference
+
+	column HR
+		dataType: double
+		formatString: 0.00
+		lineageTag: 426215d1-f9c0-4af8-b2ad-66d78d8a999c
+		summarizeBy: none
+		sourceColumn: HR
+
+	column HRLower95
+		dataType: double
+		formatString: 0.00
+		lineageTag: 191a15d6-088d-49ee-9c77-0c70a6b5fd26
+		summarizeBy: none
+		sourceColumn: HRLower95
+
+	column HRUpper95
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3cb67a1a-3a13-4f1a-895d-af2e5b0ea456
+		summarizeBy: none
+		sourceColumn: HRUpper95
+
+	column PValue
+		dataType: double
+		lineageTag: f8506880-4def-4189-97a7-04015f89e34a
+		summarizeBy: none
+		sourceColumn: PValue
+
+	column FactorSort
+		dataType: int64
+		isHidden
+		lineageTag: 05b70c9d-53f8-4963-a58f-09e3292c2e94
+		summarizeBy: none
+		sourceColumn: FactorSort
+
+	column RowSort
+		dataType: int64
+		isHidden
+		lineageTag: 17b078eb-a38d-4900-b57b-e00144b2d4c0
+		summarizeBy: none
+		sourceColumn: RowSort
+
+	column FactorLevel
+		dataType: string
+		lineageTag: a7fd1b42-dec3-4d9a-bacc-fb05b98556fa
+		sourceColumn: FactorLevel
+		sortByColumn: RowSort
+
+	partition 'Hazard Ratios' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\hazard_ratios.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"model", type text}, {"factor", type text}, {"level", type text}, {"reference", type text}, {"HR", type number}, {"HR_lo", type number}, {"HR_hi", type number}, {"p_value", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"model", "Model"}, {"factor", "Factor"}, {"level", "Level"}, {"reference", "Reference"}, {"HR_lo", "HRLower95"}, {"HR_hi", "HRUpper95"}, {"p_value", "PValue"}}),
+				    FactorSort = Table.AddColumn(Renamed, "FactorSort", each if [Factor] = "Market" then 1 else if [Factor] = "Channel" then 2 else if [Factor] = "Fee band" then 3 else 4, Int64.Type),
+				    Label = Table.AddColumn(FactorSort, "FactorLevel", each [Factor] & ": " & [Level], type text),
+				    Indexed = Table.AddIndexColumn(Label, "RowSort", 1, 1, Int64.Type)
+				in
+				    Indexed
+

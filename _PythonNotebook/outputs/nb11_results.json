@@ -1,0 +1,18 @@
+{
+  "total_stops": {
+    "pessimistic": 801489.0,
+    "central": 767420.0,
+    "optimistic": 825257.0
+  },
+  "revenue_2007_M": {
+    "pessimistic": 1057.5,
+    "central": 1101.0,
+    "optimistic": 1251.8
+  },
+  "base_end_2007": {
+    "pessimistic": 2114258.0,
+    "central": 2279566.0,
+    "optimistic": 2858355.0
+  },
+  "bias_factor": 1.1086252196218322
+}

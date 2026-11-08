@@ -1,0 +1,9 @@
+{
+  "best_whole": "Weibull",
+  "best_tail": "Weibull",
+  "tail_params": {
+    "lambda_": 1313.7157094913123,
+    "rho_": 0.8128560288548513
+  },
+  "tail_daily_hazard_1500_3000": 0.0005943755408816554
+}

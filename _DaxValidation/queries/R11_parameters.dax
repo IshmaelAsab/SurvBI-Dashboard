@@ -1,0 +1,14 @@
+// R11 What-if parameter sweep (groups All and Market|Gotham, window All)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Compare By'[GroupKey], 'Param Horizon'[Horizon Days], 'Param Target Hazard Ratio'[Target Hazard Ratio], 'Param Discount Rate'[Discount Rate],
+    TREATAS ( { "All|All", "Market|Gotham" }, 'Compare By'[GroupKey] ),
+    TREATAS ( { 0.5, 0.8, 0.9, 0.95 }, 'Param Target Hazard Ratio'[Target Hazard Ratio] ),
+    TREATAS ( { 0, 0.05, 0.1, 0.2 }, 'Param Discount Rate'[Discount Rate] ),
+    "Selected Horizon (Days)", [Selected Horizon (Days)], "Selected Target Hazard Ratio", [Selected Target Hazard Ratio],
+    "Selected Discount Rate", [Selected Discount Rate], "Survival at Horizon", [Survival at Horizon],
+    "Expected Customer-Days to Horizon", [Expected Customer-Days to Horizon], "Expected Revenue per Start to Horizon", [Expected Revenue per Start to Horizon],
+    "Discounted Revenue per Start to Horizon", [Discounted Revenue per Start to Horizon], "Control Stop Probability", [Control Stop Probability],
+    "Treatment Stop Probability", [Treatment Stop Probability], "Stops Avoided per 1,000", [Stops Avoided per 1,000],
+    "Required Stops for Test", [Required Stops for Test], "Required Subscribers for Test", [Required Subscribers for Test]
+)

@@ -1,0 +1,18 @@
+/// Significance level (two-sided) and power for retention-test design.
+table 'Param Test Settings'
+	lineageTag: ff4c7658-40a3-4a03-b9d7-cf3c7b12d4c9
+
+	column Setting
+		lineageTag: ee55954d-06a4-4f03-902f-683eb58021d8
+		isNameInferred
+		sourceColumn: [Setting]
+
+	column Value
+		lineageTag: 269729cb-4a79-4d53-b57e-7756e18c99db
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition 'Param Test Settings' = calculated
+		mode: import
+		source = DATATABLE("Setting", STRING, "Value", DOUBLE, {{"Alpha", 0.05}, {"Power", 0.8}})
+

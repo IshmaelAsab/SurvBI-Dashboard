@@ -1,0 +1,23 @@
+{
+  "auc_backtest": 0.6339057921119327,
+  "bt_pred": 783003.0716639787,
+  "bt_actual": 876809,
+  "expected_stops_2007": 726920.5189402321,
+  "revenue_at_risk": 183090492.26111704,
+  "tiers": {
+    "mean_p": {
+      "Very high": 0.5289,
+      "High": 0.4165,
+      "Medium": 0.3112,
+      "Low": 0.1862
+    },
+    "share of expected stops": {
+      "Very high": 0.174,
+      "High": 0.2739,
+      "Medium": 0.3071,
+      "Low": 0.245
+    }
+  },
+  "icc": 0.03146117539241842,
+  "ni_events": 3457
+}

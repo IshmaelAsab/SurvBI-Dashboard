@@ -1,0 +1,124 @@
+/// One row per active subscriber (Notebooks 10 and 12): 12-month stop probability, expected days and revenue, revenue at risk, risk and value tiers, action priority. 1:1 with Subscribers on SubscriberId.
+table 'Subscriber Analytics'
+	lineageTag: 620a88c0-f040-4191-9609-72896e155197
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: bff512c2-b56e-4410-8ce3-9221c611aa8b
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	/// P(stop within 365 days)
+	column PStop365
+		dataType: double
+		isHidden
+		lineageTag: 77f5d843-db53-4359-9076-858e819c42c2
+		summarizeBy: none
+		sourceColumn: PStop365
+
+	column ConditionalSurvival365
+		dataType: double
+		isHidden
+		lineageTag: f9d5226f-48d1-4d99-9ff1-1bd60ac64ed1
+		summarizeBy: none
+		sourceColumn: ConditionalSurvival365
+
+	column ExpDays365
+		dataType: double
+		isHidden
+		lineageTag: dad9b756-78e4-438e-a8b0-0fac149e59a1
+		summarizeBy: none
+		sourceColumn: ExpDays365
+
+	column ExpRevenue365
+		dataType: double
+		isHidden
+		lineageTag: 6ed271e3-c558-4a79-bb7a-743b0be2bc9a
+		summarizeBy: none
+		sourceColumn: ExpRevenue365
+
+	column RevenueAtRisk365
+		dataType: double
+		isHidden
+		lineageTag: 8f5800d8-7916-40a3-ab6c-f3a0e5b9aaef
+		summarizeBy: none
+		sourceColumn: RevenueAtRisk365
+
+	/// 1-10 by 12-month stop probability (10 = highest)
+	column RiskDecile
+		dataType: int64
+		lineageTag: 81463581-46ea-46a0-8144-48c998bccf52
+		summarizeBy: none
+		sourceColumn: RiskDecile
+
+	column RiskTierSort
+		dataType: int64
+		isHidden
+		lineageTag: dd435ba0-d12c-4544-be15-b17cc551d156
+		summarizeBy: none
+		sourceColumn: RiskTierSort
+
+	/// Very high (top 10%), High (next 20%), Medium (30%), Low (40%)
+	column RiskTier
+		dataType: string
+		lineageTag: 5b2d7460-8c81-4b9f-948a-130b5e4c1c19
+		sourceColumn: RiskTier
+		sortByColumn: RiskTierSort
+
+	column ValueTierSort
+		dataType: int64
+		isHidden
+		lineageTag: bc3cf9fb-3dc5-46ab-85b9-aac5420abd11
+		summarizeBy: none
+		sourceColumn: ValueTierSort
+
+	/// Fee tercile
+	column ValueTier
+		dataType: string
+		lineageTag: 1f1a1e1f-b92a-4300-a676-9aa15ac74c1f
+		sourceColumn: ValueTier
+		sortByColumn: ValueTierSort
+
+	column PrioritySort
+		dataType: int64
+		isHidden
+		lineageTag: 9ec7d7a7-3c5a-499a-afde-3b739ad6b3e7
+		summarizeBy: none
+		sourceColumn: PrioritySort
+
+	/// Protect now / Retain at low cost / Nurture / Maintain
+	column Priority
+		dataType: string
+		lineageTag: 3edc9213-58ba-4527-8598-1229f4a05bb9
+		sourceColumn: Priority
+		sortByColumn: PrioritySort
+
+	column PStop365SegmentKM
+		dataType: double
+		isHidden
+		lineageTag: dd2a5c8e-423f-48b8-ba4c-1b2ec3c0890b
+		summarizeBy: none
+		sourceColumn: PStop365SegmentKM
+
+	column ExpDays365SegmentKM
+		dataType: double
+		isHidden
+		lineageTag: c62b2c79-b647-4462-a2ce-04149555fc87
+		summarizeBy: none
+		sourceColumn: ExpDays365SegmentKM
+
+	partition 'Subscriber Analytics' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\subscriber_analytics.parquet")),
+				    Selected = Table.SelectColumns(Source, {"CustomerKey", "p_stop_365", "conditional_survival_365", "exp_days_365", "exp_revenue_365", "revenue_at_risk_365", "risk_decile", "risk_tier", "value_tier", "priority", "p_stop_365_segment_km", "exp_days_365_segment_km"}),
+				    Renamed = Table.RenameColumns(Selected, {{"p_stop_365", "PStop365"}, {"conditional_survival_365", "ConditionalSurvival365"}, {"exp_days_365", "ExpDays365"}, {"exp_revenue_365", "ExpRevenue365"}, {"revenue_at_risk_365", "RevenueAtRisk365"}, {"risk_decile", "RiskDecile"}, {"risk_tier", "RiskTier"}, {"value_tier", "ValueTier"}, {"priority", "Priority"}, {"p_stop_365_segment_km", "PStop365SegmentKM"}, {"exp_days_365_segment_km", "ExpDays365SegmentKM"}}),
+				    TierSort = Table.AddColumn(Renamed, "RiskTierSort", each if [RiskTier] = "Very high" then 1 else if [RiskTier] = "High" then 2 else if [RiskTier] = "Medium" then 3 else 4, Int64.Type),
+				    ValueSort = Table.AddColumn(TierSort, "ValueTierSort", each if [ValueTier] = "High fee" then 1 else if [ValueTier] = "Mid fee" then 2 else 3, Int64.Type),
+				    PrioritySort = Table.AddColumn(ValueSort, "PrioritySort", each if [Priority] = "Protect now" then 1 else if [Priority] = "Retain at low cost" then 2 else if [Priority] = "Nurture" then 3 else 4, Int64.Type),
+				    Typed = Table.TransformColumnTypes(PrioritySort, {{"CustomerKey", Int64.Type}, {"PStop365", type number}, {"ConditionalSurvival365", type number}, {"ExpDays365", type number}, {"ExpRevenue365", type number}, {"RevenueAtRisk365", type number}, {"RiskDecile", Int64.Type}, {"RiskTier", type text}, {"ValueTier", type text}, {"Priority", type text}, {"PStop365SegmentKM", type number}, {"ExpDays365SegmentKM", type number}})
+				in
+				    Typed
+

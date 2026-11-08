@@ -1,0 +1,7 @@
+{
+  "S365_corrected": 0.6952296155961463,
+  "S365_naive": 0.7915165009396146,
+  "median_corrected": 576.0,
+  "median_naive": 930.0,
+  "left_truncated_share": 0.3958548126790576
+}

@@ -1,0 +1,6349 @@
+table ZipCensus
+	lineageTag: 0d552379-8e5a-47f4-82ea-301bd5f17890
+
+	column state
+		dataType: string
+		lineageTag: 56cc2081-5a19-4efb-b0c1-e02d9844677e
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column zcta5
+		dataType: string
+		lineageTag: 33bd46e2-614e-406c-9ffe-e589d518c9d6
+		summarizeBy: none
+		sourceColumn: zcta5
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIPName
+		dataType: string
+		lineageTag: 591eb3a1-72a6-4029-bce6-cab8d751b17c
+		summarizeBy: none
+		sourceColumn: ZIPName
+
+		annotation SummarizationSetBy = Automatic
+
+	column County
+		dataType: string
+		lineageTag: 0ac31783-6715-43da-a1a9-24da27cbda90
+		summarizeBy: none
+		sourceColumn: County
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctcnty
+		dataType: double
+		lineageTag: 72997075-be3c-4966-8cb1-95b678d926e6
+		summarizeBy: sum
+		sourceColumn: pctcnty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Fipco
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bc6a573-c1b4-48f5-9d4b-312b8a2e6e0e
+		summarizeBy: sum
+		sourceColumn: Fipco
+
+		annotation SummarizationSetBy = Automatic
+
+	column FipCo2
+		dataType: int64
+		formatString: 0
+		lineageTag: f34e88d0-6e95-4636-b88c-8bd421d596be
+		summarizeBy: sum
+		sourceColumn: FipCo2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctState
+		dataType: double
+		lineageTag: 92c3782b-2fbb-4292-8327-ed00bda0bc49
+		summarizeBy: sum
+		sourceColumn: pctState
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AltZIPs
+		dataType: string
+		lineageTag: 7a80fd0a-852f-4d68-85d7-a2dbbbeb89e6
+		summarizeBy: none
+		sourceColumn: AltZIPs
+
+		annotation SummarizationSetBy = Automatic
+
+	column NaltZIPs
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c5f63b4-2e2f-422d-a0bd-6bf97452e866
+		summarizeBy: sum
+		sourceColumn: NaltZIPs
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stab
+		dataType: string
+		lineageTag: 07c5ca2b-bdf1-4dbe-8748-41751069eae8
+		summarizeBy: none
+		sourceColumn: Stab
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: eb800a85-932e-444a-9772-7351e80e013c
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: eab07b60-8bb9-4731-bf94-a72c3d6bb08a
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LandSQMI
+		dataType: double
+		lineageTag: 4d6574f3-2b9c-47c1-82a7-cfc9447773a8
+		summarizeBy: sum
+		sourceColumn: LandSQMI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AreaSQMI
+		dataType: double
+		lineageTag: 7a100a3a-91cf-45d8-9447-1339dbbf6b8e
+		summarizeBy: sum
+		sourceColumn: AreaSQMI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotPopsf1
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d3ee5ad-7d8d-469d-8cda-e09a05140f46
+		summarizeBy: sum
+		sourceColumn: TotPopsf1
+
+		annotation SummarizationSetBy = Automatic
+
+	column esriid
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d73773e-2d47-4395-9c6a-a5b8f5598fb9
+		summarizeBy: sum
+		sourceColumn: esriid
+
+		annotation SummarizationSetBy = Automatic
+
+	column geoid
+		dataType: string
+		lineageTag: a1c25853-77f3-4bb3-889c-b696eaab0d72
+		summarizeBy: none
+		sourceColumn: geoid
+
+		annotation SummarizationSetBy = Automatic
+
+	column AreaName
+		dataType: string
+		lineageTag: 61708d51-999e-48f9-b4d6-6145e03a4b5e
+		summarizeBy: none
+		sourceColumn: AreaName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LogRecno
+		dataType: int64
+		formatString: 0
+		lineageTag: 03e701bf-fcdd-42f3-92a3-2ecf05d2c3c0
+		summarizeBy: sum
+		sourceColumn: LogRecno
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotPop
+		dataType: int64
+		formatString: 0
+		lineageTag: 03df8f01-11a8-4417-a817-d3f7e508fe58
+		summarizeBy: sum
+		sourceColumn: TotPop
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age0_4
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c9f01ac-bf88-4dad-9741-b82f1bbe32ba
+		summarizeBy: sum
+		sourceColumn: Age0_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge0_4
+		dataType: double
+		lineageTag: 574dd15c-fd88-459e-ab88-d5bb427d2a8d
+		summarizeBy: sum
+		sourceColumn: pctAge0_4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age5_9
+		dataType: int64
+		formatString: 0
+		lineageTag: 333019ae-5542-40b5-ab5e-0f58072eece5
+		summarizeBy: sum
+		sourceColumn: Age5_9
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge5_9
+		dataType: double
+		lineageTag: 0426e383-404d-4793-944b-73efc7be76ec
+		summarizeBy: sum
+		sourceColumn: pctAge5_9
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age10_14
+		dataType: int64
+		formatString: 0
+		lineageTag: f1c468c2-acee-40e8-bcfd-0787603de4a2
+		summarizeBy: sum
+		sourceColumn: Age10_14
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge10_14
+		dataType: double
+		lineageTag: 3edb9cb9-e495-44d6-b7b7-156bd54c68f7
+		summarizeBy: sum
+		sourceColumn: pctAge10_14
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age15_19
+		dataType: int64
+		formatString: 0
+		lineageTag: 1556df1a-e912-4f86-a09f-567cb6dace45
+		summarizeBy: sum
+		sourceColumn: Age15_19
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge15_19
+		dataType: double
+		lineageTag: e0c32ac3-1781-46e3-a5a8-b79d5ed7a209
+		summarizeBy: sum
+		sourceColumn: pctAge15_19
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age20_24
+		dataType: int64
+		formatString: 0
+		lineageTag: 8079255b-f028-4e9f-bf00-30c036ec996d
+		summarizeBy: sum
+		sourceColumn: Age20_24
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge20_24
+		dataType: double
+		lineageTag: 9501ad8b-1978-4384-9597-0b94229d61a1
+		summarizeBy: sum
+		sourceColumn: pctAge20_24
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age25_34
+		dataType: int64
+		formatString: 0
+		lineageTag: 37082101-5859-49cc-9c35-68279a3d5f80
+		summarizeBy: sum
+		sourceColumn: Age25_34
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge25_34
+		dataType: double
+		lineageTag: 443ea2dc-6971-42b6-af4a-87c5163c20c3
+		summarizeBy: sum
+		sourceColumn: pctAge25_34
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age35_44
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cf6798a-74d9-4c42-8732-d611c3355845
+		summarizeBy: sum
+		sourceColumn: Age35_44
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge35_44
+		dataType: double
+		lineageTag: 289704b2-8700-4ff6-9053-cc2738a11a93
+		summarizeBy: sum
+		sourceColumn: pctAge35_44
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age45_54
+		dataType: int64
+		formatString: 0
+		lineageTag: 441b5ed7-25cd-4d47-8d5f-ad5701f95c33
+		summarizeBy: sum
+		sourceColumn: Age45_54
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge45_54
+		dataType: double
+		lineageTag: 3d08bff2-1f13-4db9-943e-478c0a10a451
+		summarizeBy: sum
+		sourceColumn: pctAge45_54
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age55_59
+		dataType: int64
+		formatString: 0
+		lineageTag: 34f6d316-6caf-4ae8-a904-efe498a4e7f2
+		summarizeBy: sum
+		sourceColumn: Age55_59
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge55_59
+		dataType: double
+		lineageTag: 6d5d2904-b75a-4a5b-846e-b81b7e8cca64
+		summarizeBy: sum
+		sourceColumn: pctAge55_59
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age60_64
+		dataType: int64
+		formatString: 0
+		lineageTag: d822d52b-b833-431c-9d23-f3b5f79b965d
+		summarizeBy: sum
+		sourceColumn: Age60_64
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge60_64
+		dataType: double
+		lineageTag: e3fc39bf-a4dc-482e-93bc-759e3588da85
+		summarizeBy: sum
+		sourceColumn: pctAge60_64
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age65_74
+		dataType: int64
+		formatString: 0
+		lineageTag: 820185f7-e97d-4d3a-9cd8-1b637c3c526f
+		summarizeBy: sum
+		sourceColumn: Age65_74
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge65_74
+		dataType: double
+		lineageTag: 31b21db7-7ad4-4f26-98a9-c102586347e3
+		summarizeBy: sum
+		sourceColumn: pctAge65_74
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age75_84
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bfeb994-dcc8-4ded-9b15-10d554c4ca83
+		summarizeBy: sum
+		sourceColumn: Age75_84
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAge75_84
+		dataType: double
+		lineageTag: b1ff5add-bc23-4fee-af92-6afc9ee6455e
+		summarizeBy: sum
+		sourceColumn: pctAge75_84
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over85
+		dataType: int64
+		formatString: 0
+		lineageTag: 45732f9e-2bb6-4c5c-b1e5-b49d8a5660a4
+		summarizeBy: sum
+		sourceColumn: Over85
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver85
+		dataType: double
+		lineageTag: ddd01db1-4c4a-43ec-bce7-952c3a910c16
+		summarizeBy: sum
+		sourceColumn: pctOver85
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianAge
+		dataType: double
+		lineageTag: 179daa75-78b9-49de-9642-20b9a66eda5a
+		summarizeBy: sum
+		sourceColumn: MedianAge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over5
+		dataType: int64
+		formatString: 0
+		lineageTag: eb71e0cf-a9a0-4ba9-95d9-58d577279cd9
+		summarizeBy: sum
+		sourceColumn: Over5
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver5
+		dataType: double
+		lineageTag: 6d4bfb0e-0e59-4940-8a7d-bdf0c6f547d8
+		summarizeBy: sum
+		sourceColumn: pctOver5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over15
+		dataType: int64
+		formatString: 0
+		lineageTag: cf14d09e-fe29-4467-b287-fed98874431e
+		summarizeBy: sum
+		sourceColumn: Over15
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver15
+		dataType: double
+		lineageTag: 956407c0-ef83-4d8f-9554-2dfb26692dbd
+		summarizeBy: sum
+		sourceColumn: pctOver15
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Under18
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cd0e0df-efff-4a0f-9eba-8fd85e0b4b1e
+		summarizeBy: sum
+		sourceColumn: Under18
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnder18
+		dataType: double
+		lineageTag: 180e4708-de3b-48ae-8406-99c01f790745
+		summarizeBy: sum
+		sourceColumn: pctUnder18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over18
+		dataType: int64
+		formatString: 0
+		lineageTag: 07f0dec1-d8f8-4f7a-990f-3568f8b2fa5e
+		summarizeBy: sum
+		sourceColumn: Over18
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver18
+		dataType: double
+		lineageTag: 817a17db-2b6f-4e6e-817a-130dabb7fca4
+		summarizeBy: sum
+		sourceColumn: pctOver18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over21
+		dataType: int64
+		formatString: 0
+		lineageTag: 989fdb78-9a81-47ed-8700-4b5c14031fb1
+		summarizeBy: sum
+		sourceColumn: Over21
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver21
+		dataType: double
+		lineageTag: be70e5d2-9745-4dac-a11c-7cdd28ec8b98
+		summarizeBy: sum
+		sourceColumn: pctOver21
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over25
+		dataType: int64
+		formatString: 0
+		lineageTag: 69af38e3-7e5b-4f3b-b663-298e0e1c1485
+		summarizeBy: sum
+		sourceColumn: Over25
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver25
+		dataType: double
+		lineageTag: 4b03b80d-4730-4b5a-95eb-c5a88752e430
+		summarizeBy: sum
+		sourceColumn: pctOver25
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over62
+		dataType: int64
+		formatString: 0
+		lineageTag: 25376988-90d3-4f43-a1fa-c31f33e1b111
+		summarizeBy: sum
+		sourceColumn: Over62
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver62
+		dataType: double
+		lineageTag: ad561c38-2be3-4ad8-a132-1020c284415a
+		summarizeBy: sum
+		sourceColumn: pctOver62
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over65
+		dataType: int64
+		formatString: 0
+		lineageTag: 2005433a-ad21-46f8-baf5-47f37d377b0b
+		summarizeBy: sum
+		sourceColumn: Over65
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver65
+		dataType: double
+		lineageTag: 326ac83e-9b9d-4d60-a622-091136edea1d
+		summarizeBy: sum
+		sourceColumn: pctOver65
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Males
+		dataType: int64
+		formatString: 0
+		lineageTag: eaf20071-52cc-48f7-ab13-132b5af7bf5f
+		summarizeBy: sum
+		sourceColumn: Males
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMales
+		dataType: double
+		lineageTag: ea84dd6f-a9f9-46c7-86d9-30f4c498b326
+		summarizeBy: sum
+		sourceColumn: pctMales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over18Males
+		dataType: int64
+		formatString: 0
+		lineageTag: c7868f7c-bb74-4ee1-a530-119a9539ff84
+		summarizeBy: sum
+		sourceColumn: Over18Males
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver18Males
+		dataType: double
+		lineageTag: 80b2c744-d54e-4a3e-ae18-e61199d2df5a
+		summarizeBy: sum
+		sourceColumn: pctOver18Males
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over65Males
+		dataType: int64
+		formatString: 0
+		lineageTag: 15876170-8917-425c-992f-03b7cfd3d73a
+		summarizeBy: sum
+		sourceColumn: Over65Males
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver65Males
+		dataType: double
+		lineageTag: 4d128af8-9ad8-4b20-a679-c721bc77983f
+		summarizeBy: sum
+		sourceColumn: pctOver65Males
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Females
+		dataType: int64
+		formatString: 0
+		lineageTag: 3214b5b3-90c3-4cce-a7e3-e4455e6ad88e
+		summarizeBy: sum
+		sourceColumn: Females
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFemales
+		dataType: double
+		lineageTag: c348f794-f0f0-489c-97b0-e44fabf5355a
+		summarizeBy: sum
+		sourceColumn: pctFemales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over18Females
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b307cee-3f16-43ad-b1e9-d5b8d9ea3289
+		summarizeBy: sum
+		sourceColumn: Over18Females
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver18Females
+		dataType: double
+		lineageTag: 79292bb2-baac-427f-bae8-6a00d5c6b1b3
+		summarizeBy: sum
+		sourceColumn: pctOver18Females
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over65Females
+		dataType: int64
+		formatString: 0
+		lineageTag: 264c9b81-8c45-4f8b-9936-3c5b30e139d4
+		summarizeBy: sum
+		sourceColumn: Over65Females
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver65Females
+		dataType: double
+		lineageTag: f962457a-358c-4fb2-8760-ed0b8edadf3c
+		summarizeBy: sum
+		sourceColumn: pctOver65Females
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OneRace
+		dataType: int64
+		formatString: 0
+		lineageTag: f98834af-57be-4a61-bd8f-5c66c53d6e11
+		summarizeBy: sum
+		sourceColumn: OneRace
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOneRace
+		dataType: double
+		lineageTag: 96a77c31-21bc-49d9-832a-44d57b66b6e1
+		summarizeBy: sum
+		sourceColumn: pctOneRace
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column White1
+		dataType: int64
+		formatString: 0
+		lineageTag: d935a5ff-53d7-4967-b335-73022fe73cd4
+		summarizeBy: sum
+		sourceColumn: White1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWhite1
+		dataType: double
+		lineageTag: 026ff74c-952e-4d60-bec0-c20feb79b3db
+		summarizeBy: sum
+		sourceColumn: pctWhite1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Black1
+		dataType: int64
+		formatString: 0
+		lineageTag: 31d48cb4-c684-4ace-90d1-7a42c3e3fb85
+		summarizeBy: sum
+		sourceColumn: Black1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBlack1
+		dataType: double
+		lineageTag: 8d0afb11-77cc-4d0e-bbf1-ae529fbd9afd
+		summarizeBy: sum
+		sourceColumn: pctBlack1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Indian1
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d7963bc-1fa9-42bb-81ca-28e85dd8adc1
+		summarizeBy: sum
+		sourceColumn: Indian1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctIndian1
+		dataType: double
+		lineageTag: 418b069b-9952-485e-a37b-412124ef637a
+		summarizeBy: sum
+		sourceColumn: pctIndian1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Asian1
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b914a9b-a379-4e6c-8129-f5bacd6811c7
+		summarizeBy: sum
+		sourceColumn: Asian1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAsian1
+		dataType: double
+		lineageTag: c75ce959-a11d-41c5-986f-8ca188fa655c
+		summarizeBy: sum
+		sourceColumn: pctAsian1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HawnPI1
+		dataType: int64
+		formatString: 0
+		lineageTag: de8ad1a8-4dc7-47bb-b715-f51a11afae11
+		summarizeBy: sum
+		sourceColumn: HawnPI1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHawnPI1
+		dataType: double
+		lineageTag: 93b11ed7-3d6c-48e9-b32e-9dc21bd0ef34
+		summarizeBy: sum
+		sourceColumn: pctHawnPI1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Other1
+		dataType: int64
+		formatString: 0
+		lineageTag: 2aa680de-0018-4cbf-a375-4464b7fa9b04
+		summarizeBy: sum
+		sourceColumn: Other1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOther1
+		dataType: double
+		lineageTag: 8b94377a-e213-451e-916a-614a33db7001
+		summarizeBy: sum
+		sourceColumn: pctOther1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MultiRace
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b34a5e8-1a16-4e0e-9e7d-6bfe16d703d5
+		summarizeBy: sum
+		sourceColumn: MultiRace
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMultiRace
+		dataType: double
+		lineageTag: 2fada83f-75d5-49fd-89f0-5ff82b930dcc
+		summarizeBy: sum
+		sourceColumn: pctMultiRace
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column White2
+		dataType: int64
+		formatString: 0
+		lineageTag: 53bd078a-ff68-4365-b5d8-5143f9317db5
+		summarizeBy: sum
+		sourceColumn: White2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWhite2
+		dataType: double
+		lineageTag: c9aed4c5-68cc-43f3-b74e-896947fcd92e
+		summarizeBy: sum
+		sourceColumn: pctWhite2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Black2
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d48c2d0-2681-4bca-989f-16cfbfcb3a20
+		summarizeBy: sum
+		sourceColumn: Black2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBlack2
+		dataType: double
+		lineageTag: ae1d47a2-71ce-47e0-89b2-09f25376a017
+		summarizeBy: sum
+		sourceColumn: pctBlack2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Indian2
+		dataType: int64
+		formatString: 0
+		lineageTag: da5d87a2-c9e9-458d-98fa-0e2d51057231
+		summarizeBy: sum
+		sourceColumn: Indian2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctIndian2
+		dataType: double
+		lineageTag: 833ff071-ad05-4e25-81b4-a6f3b3373e75
+		summarizeBy: sum
+		sourceColumn: pctIndian2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Asian2
+		dataType: int64
+		formatString: 0
+		lineageTag: 4401cc87-e47c-40d0-b35e-a4ea820960f0
+		summarizeBy: sum
+		sourceColumn: Asian2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAsian2
+		dataType: double
+		lineageTag: e628e1f0-1a46-4131-becd-aa8f3c1bc05c
+		summarizeBy: sum
+		sourceColumn: pctAsian2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HawnPI2
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ebb94c0-476c-422d-bbd1-2b3127d91046
+		summarizeBy: sum
+		sourceColumn: HawnPI2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHawnPI2
+		dataType: double
+		lineageTag: a3887319-54b9-49be-827c-ed25e6dda125
+		summarizeBy: sum
+		sourceColumn: pctHawnPI2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Other2
+		dataType: int64
+		formatString: 0
+		lineageTag: 40d872ab-6e5d-4a6e-aad9-b9b5a8c9f9a9
+		summarizeBy: sum
+		sourceColumn: Other2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOther2
+		dataType: double
+		lineageTag: 5966c5cc-41ca-4084-8284-ded97e9dac27
+		summarizeBy: sum
+		sourceColumn: pctOther2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HispanicPop
+		dataType: int64
+		formatString: 0
+		lineageTag: 13160384-511c-4163-96f4-0028dab505ed
+		summarizeBy: sum
+		sourceColumn: HispanicPop
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHispanicPop
+		dataType: double
+		lineageTag: 556526ea-810b-4373-b496-6547b47d195b
+		summarizeBy: sum
+		sourceColumn: pctHispanicPop
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonHispPop
+		dataType: int64
+		formatString: 0
+		lineageTag: 90250643-ce47-4182-a737-73cd59ab8e42
+		summarizeBy: sum
+		sourceColumn: NonHispPop
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonHispPop
+		dataType: double
+		lineageTag: 491c0efc-d909-4f3e-a805-c27b381b50e8
+		summarizeBy: sum
+		sourceColumn: pctNonHispPop
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonHispWhite
+		dataType: int64
+		formatString: 0
+		lineageTag: ff30855f-d34f-4be3-af38-6decd72c0d2d
+		summarizeBy: sum
+		sourceColumn: NonHispWhite
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonHispWhite
+		dataType: double
+		lineageTag: 914230c9-aee8-4100-a237-2803eea854ab
+		summarizeBy: sum
+		sourceColumn: pctNonHispWhite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonHispBlack
+		dataType: int64
+		formatString: 0
+		lineageTag: 74464994-4a1b-44b4-bd6b-d2aa09279f06
+		summarizeBy: sum
+		sourceColumn: NonHispBlack
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonHispBlack
+		dataType: double
+		lineageTag: 778604b3-e611-4b58-befa-224bb679303d
+		summarizeBy: sum
+		sourceColumn: pctNonHispBlack
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonHispAmInd
+		dataType: int64
+		formatString: 0
+		lineageTag: 85c0d16b-68ff-456c-af6d-1c74857fe74c
+		summarizeBy: sum
+		sourceColumn: NonHispAmInd
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonHispAmInd
+		dataType: double
+		lineageTag: 55da35da-ffb8-4a88-9697-b4f851d27971
+		summarizeBy: sum
+		sourceColumn: pctNonHispAmInd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonHispAsian
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ac44f3d-8aa5-43c9-9e34-23555fc08691
+		summarizeBy: sum
+		sourceColumn: NonHispAsian
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonHispAsian
+		dataType: double
+		lineageTag: 61720957-141a-430d-a847-ff45872361fa
+		summarizeBy: sum
+		sourceColumn: pctNonHispAsian
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonHispHawnPI
+		dataType: int64
+		formatString: 0
+		lineageTag: a117cdee-1e8d-4620-ba90-52036f615ca3
+		summarizeBy: sum
+		sourceColumn: NonHispHawnPI
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonHispHawnPI
+		dataType: double
+		lineageTag: 96974e54-4583-45d7-a232-73802dc81524
+		summarizeBy: sum
+		sourceColumn: pctNonHispHawnPI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotHHs
+		dataType: int64
+		formatString: 0
+		lineageTag: 5190657a-d80c-4fe7-bea0-6280edceaca6
+		summarizeBy: sum
+		sourceColumn: TotHHs
+
+		annotation SummarizationSetBy = Automatic
+
+	column HHInc0
+		dataType: int64
+		formatString: 0
+		lineageTag: 10f853e0-c76a-4d9e-902c-c33cae9cbbbe
+		summarizeBy: sum
+		sourceColumn: HHInc0
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc0
+		dataType: double
+		lineageTag: 51e38111-6a3c-4522-b970-d96b482fda55
+		summarizeBy: sum
+		sourceColumn: pctHHInc0
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHInc10
+		dataType: int64
+		formatString: 0
+		lineageTag: a7b6183d-6513-4eab-880c-9fcafa82b08d
+		summarizeBy: sum
+		sourceColumn: HHInc10
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc10
+		dataType: double
+		lineageTag: 98ab0759-96d8-4cde-a931-8e1286f98770
+		summarizeBy: sum
+		sourceColumn: pctHHInc10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHInc15
+		dataType: int64
+		formatString: 0
+		lineageTag: f1be257e-fcf5-4728-8a93-30e9dacb2880
+		summarizeBy: sum
+		sourceColumn: HHInc15
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc15
+		dataType: double
+		lineageTag: d8fbf998-c0b5-43e1-96d1-8a3963be48c3
+		summarizeBy: sum
+		sourceColumn: pctHHInc15
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHInc25
+		dataType: int64
+		formatString: 0
+		lineageTag: 10849d4b-feed-430f-a327-aa104f2da25f
+		summarizeBy: sum
+		sourceColumn: HHInc25
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc25
+		dataType: double
+		lineageTag: ae16d88f-e7db-4fab-92bb-4b50bef15ef9
+		summarizeBy: sum
+		sourceColumn: pctHHInc25
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHInc35
+		dataType: int64
+		formatString: 0
+		lineageTag: 41b6907c-c350-4115-8e12-e39812a6cee5
+		summarizeBy: sum
+		sourceColumn: HHInc35
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc35
+		dataType: double
+		lineageTag: 8d98e12b-da72-4bef-b692-9165349d696d
+		summarizeBy: sum
+		sourceColumn: pctHHInc35
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHInc50
+		dataType: int64
+		formatString: 0
+		lineageTag: bfee4e8f-8795-4f95-9051-0661c1961b3b
+		summarizeBy: sum
+		sourceColumn: HHInc50
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc50
+		dataType: double
+		lineageTag: b8fd280c-4abd-4bc8-8900-b047b08f3ec3
+		summarizeBy: sum
+		sourceColumn: pctHHInc50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHInc75
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bca6dd5-41b9-483e-a4d3-23f1456d311e
+		summarizeBy: sum
+		sourceColumn: HHInc75
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc75
+		dataType: double
+		lineageTag: 9ada1ce8-6236-408b-aa20-3d1e87b26f3b
+		summarizeBy: sum
+		sourceColumn: pctHHInc75
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHInc100
+		dataType: int64
+		formatString: 0
+		lineageTag: 45a6f2f8-c268-48ac-a436-76b94b6679c4
+		summarizeBy: sum
+		sourceColumn: HHInc100
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc100
+		dataType: double
+		lineageTag: bfc5dfcb-02bf-4fe9-b5a7-5bd64a9533b0
+		summarizeBy: sum
+		sourceColumn: pctHHInc100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHInc150
+		dataType: int64
+		formatString: 0
+		lineageTag: 663699d0-7ed1-40d2-a8d5-3789afdc663d
+		summarizeBy: sum
+		sourceColumn: HHInc150
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc150
+		dataType: double
+		lineageTag: 2fa78833-f6c2-4790-b1b4-1b104b71554e
+		summarizeBy: sum
+		sourceColumn: pctHHInc150
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHInc200
+		dataType: int64
+		formatString: 0
+		lineageTag: 71a5f65c-2720-4c29-a5c9-074913771dba
+		summarizeBy: sum
+		sourceColumn: HHInc200
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHInc200
+		dataType: double
+		lineageTag: 60e7d236-2c73-430a-bcce-469d71f133a8
+		summarizeBy: sum
+		sourceColumn: pctHHInc200
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianHHInc
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 6bc52479-85c9-41d0-b6d2-5a98e6874e76
+		summarizeBy: sum
+		sourceColumn: MedianHHInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column AvgHHInc
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 53ecf6ff-410d-4bfe-a30f-7f4d21fcee4a
+		summarizeBy: sum
+		sourceColumn: AvgHHInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column NumHHEarnings
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b03cb6b-0a3e-41dc-9002-d78a85385c88
+		summarizeBy: sum
+		sourceColumn: NumHHEarnings
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNumHHEarnings
+		dataType: double
+		lineageTag: 07c27916-0cb7-43a8-a6ea-7fec60135ebe
+		summarizeBy: sum
+		sourceColumn: pctNumHHEarnings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgHHEarnings
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 7c768898-7cd0-4470-9b59-0dacd71fbfe3
+		summarizeBy: sum
+		sourceColumn: AvgHHEarnings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column NumHHSocSec
+		dataType: int64
+		formatString: 0
+		lineageTag: e4c4487c-7325-445d-9ae0-4c92c305608c
+		summarizeBy: sum
+		sourceColumn: NumHHSocSec
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNumHHSocSec
+		dataType: double
+		lineageTag: 5751c2f6-7285-4ce9-bc9e-844b9c4bf247
+		summarizeBy: sum
+		sourceColumn: pctNumHHSocSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgHHSocSec
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 4d9799cb-48bd-4fb5-9d5c-c125470de04a
+		summarizeBy: sum
+		sourceColumn: AvgHHSocSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column NumHHRetInc
+		dataType: int64
+		formatString: 0
+		lineageTag: a84efdf2-f840-4d70-a836-b27c6356798b
+		summarizeBy: sum
+		sourceColumn: NumHHRetInc
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNumHHRetInc
+		dataType: double
+		lineageTag: fe523da8-0a0e-4a8a-a04c-9f88d5cbc2cc
+		summarizeBy: sum
+		sourceColumn: pctNumHHRetInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgHHRetInc
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 69e8a349-da1c-416f-b7bb-ca5dcb1ce901
+		summarizeBy: sum
+		sourceColumn: AvgHHRetInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column NumHHSuppSecInc
+		dataType: int64
+		formatString: 0
+		lineageTag: 73a5a1db-6474-4e95-8665-6f6d05210c18
+		summarizeBy: sum
+		sourceColumn: NumHHSuppSecInc
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNumHHSuppSecInc
+		dataType: double
+		lineageTag: 8db52df6-b06a-45d3-84bb-3f2dcaf24c01
+		summarizeBy: sum
+		sourceColumn: pctNumHHSuppSecInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgHHSuppSecInc
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 88e4bff1-5f3d-49db-8d6d-b1cf8ffaf873
+		summarizeBy: sum
+		sourceColumn: AvgHHSuppSecInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column NumHHPubAssist
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ed26308-0f18-44f3-8230-f3883eff3854
+		summarizeBy: sum
+		sourceColumn: NumHHPubAssist
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNumHHPubAssist
+		dataType: double
+		lineageTag: 2c8819c0-d957-4bea-849b-6bdef680f99a
+		summarizeBy: sum
+		sourceColumn: pctNumHHPubAssist
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgHHPubAssist
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: f78b4dba-fe3a-46ac-af29-890a0847795d
+		summarizeBy: sum
+		sourceColumn: AvgHHPubAssist
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column NumHHFoodStmp
+		dataType: int64
+		formatString: 0
+		lineageTag: 88715b68-7805-4cfe-a0f5-aab5b15433e0
+		summarizeBy: sum
+		sourceColumn: NumHHFoodStmp
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNumHHFoodStmp
+		dataType: double
+		lineageTag: 1216180d-e1f6-4885-b252-48dd4d98aeb9
+		summarizeBy: sum
+		sourceColumn: pctNumHHFoodStmp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHs
+		dataType: int64
+		formatString: 0
+		lineageTag: 98093e7e-2448-4581-8e1b-c794d44f4415
+		summarizeBy: sum
+		sourceColumn: FamHHs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHs
+		dataType: double
+		lineageTag: 0b1edf5d-d416-43b4-94e0-75893f3e607a
+		summarizeBy: sum
+		sourceColumn: pctFamHHs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc0
+		dataType: int64
+		formatString: 0
+		lineageTag: 006b72ca-db1a-47e8-bc75-768732a44fe2
+		summarizeBy: sum
+		sourceColumn: FamHHInc0
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc0
+		dataType: double
+		lineageTag: ecf5e914-903f-4336-9a4f-eed46c0ce897
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc0
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc10
+		dataType: int64
+		formatString: 0
+		lineageTag: 44f1da3b-64e2-485f-b394-27e3d9c751c7
+		summarizeBy: sum
+		sourceColumn: FamHHInc10
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc10
+		dataType: double
+		lineageTag: ffbbc335-cac8-41ee-9ce8-1147f939ee81
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc15
+		dataType: int64
+		formatString: 0
+		lineageTag: 497e674a-346c-4ae8-974e-0684e13507d3
+		summarizeBy: sum
+		sourceColumn: FamHHInc15
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc15
+		dataType: double
+		lineageTag: 8e1cb032-d2fe-468e-a1d4-544684380d9f
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc15
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc25
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c77f1bc-f681-43c3-acb9-628f5950ac10
+		summarizeBy: sum
+		sourceColumn: FamHHInc25
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc25
+		dataType: double
+		lineageTag: c6e23d88-cf39-4574-a579-26b871c6a623
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc25
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc35
+		dataType: int64
+		formatString: 0
+		lineageTag: 57c778ed-2f56-4bfe-a131-eb2f2c1fee82
+		summarizeBy: sum
+		sourceColumn: FamHHInc35
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc35
+		dataType: double
+		lineageTag: 846fe064-1447-403d-b272-c671ec16b9d4
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc35
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc50
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bb4b16a-4c65-4c50-b300-a2e172b39b30
+		summarizeBy: sum
+		sourceColumn: FamHHInc50
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc50
+		dataType: double
+		lineageTag: 43001950-a19f-43ca-a62b-0c9b0615251e
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc75
+		dataType: int64
+		formatString: 0
+		lineageTag: c1721d22-8c82-4781-ac56-513965eafee5
+		summarizeBy: sum
+		sourceColumn: FamHHInc75
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc75
+		dataType: double
+		lineageTag: be20e9f2-1b0c-45b8-bd68-80fecb9bdbd6
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc75
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc100
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b1438ab-dcbe-435c-8451-740f6cd9187c
+		summarizeBy: sum
+		sourceColumn: FamHHInc100
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc100
+		dataType: double
+		lineageTag: 1266871a-d8aa-4686-9e73-b684c2a78558
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc150
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a114826-7ba0-48ff-a966-b856b358f58d
+		summarizeBy: sum
+		sourceColumn: FamHHInc150
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc150
+		dataType: double
+		lineageTag: de155264-c90f-4b21-b2cd-84be25898874
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc150
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHInc200
+		dataType: int64
+		formatString: 0
+		lineageTag: c9306b82-fd25-442f-bc83-44960dc4bc6a
+		summarizeBy: sum
+		sourceColumn: FamHHInc200
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHInc200
+		dataType: double
+		lineageTag: 55909f33-701e-47f6-b7d9-703aca87ceb6
+		summarizeBy: sum
+		sourceColumn: pctFamHHInc200
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianFamInc
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 96ef7de3-fcf2-4ccc-93b3-168e052ee2f5
+		summarizeBy: sum
+		sourceColumn: MedianFamInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column AvgFamInc
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: a337b070-655b-455e-86a2-c68f8ab31006
+		summarizeBy: sum
+		sourceColumn: AvgFamInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column PCI
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 7392de82-a0b6-42a2-98c3-b5d17dabe2ac
+		summarizeBy: sum
+		sourceColumn: PCI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column NonFamHHs
+		dataType: int64
+		formatString: 0
+		lineageTag: cccad502-daa5-4112-b982-f90ec29a9fbf
+		summarizeBy: sum
+		sourceColumn: NonFamHHs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonFamHHs
+		dataType: double
+		lineageTag: e106bcfa-1ef4-47e1-aa25-58cf1f71eb27
+		summarizeBy: sum
+		sourceColumn: pctNonFamHHs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianNonFamInc
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: de2db94a-f024-465b-9693-01f4318f6228
+		summarizeBy: sum
+		sourceColumn: MedianNonFamInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column AvgNonFamInc
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: ac50a820-f104-4723-b5bb-2b39554728fb
+		summarizeBy: sum
+		sourceColumn: AvgNonFamInc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column FullTimeWorkers
+		dataType: int64
+		formatString: 0
+		lineageTag: e09b2950-648e-4a3f-9502-97d7e4b383eb
+		summarizeBy: sum
+		sourceColumn: FullTimeWorkers
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullTimeWorkersMale
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c943e7b-edc7-4b11-a12e-47a064e2423d
+		summarizeBy: sum
+		sourceColumn: FullTimeWorkersMale
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFullTimeWorkersMale
+		dataType: double
+		lineageTag: 89e24b67-ce1b-4043-946d-69d2388a1d94
+		summarizeBy: sum
+		sourceColumn: pctFullTimeWorkersMale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FullTimeWorkersFemale
+		dataType: int64
+		formatString: 0
+		lineageTag: 359035b0-4865-4023-aa25-2c72c122b086
+		summarizeBy: sum
+		sourceColumn: FullTimeWorkersFemale
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFullTimeWorkersFemale
+		dataType: double
+		lineageTag: 75d3f825-1554-4867-891e-b229bbdf36f3
+		summarizeBy: sum
+		sourceColumn: pctFullTimeWorkersFemale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianEarnings
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 1530a2cb-b38f-473f-b540-b8b499eee724
+		summarizeBy: sum
+		sourceColumn: MedianEarnings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column MedianEarningsMale
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 69c3b39f-8992-4ce5-b837-db83e4cc84e5
+		summarizeBy: sum
+		sourceColumn: MedianEarningsMale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column MedianEarningsFemale
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: ebced712-512c-49d3-a383-c25c02c04c90
+		summarizeBy: sum
+		sourceColumn: MedianEarningsFemale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column PovUniverse
+		dataType: int64
+		formatString: 0
+		lineageTag: ed7dd3c9-cd8e-47f9-8dd7-9e2fd5e10b92
+		summarizeBy: sum
+		sourceColumn: PovUniverse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Poor
+		dataType: int64
+		formatString: 0
+		lineageTag: ebfa3bd8-2a06-4047-8f0a-f03f99aba7cc
+		summarizeBy: sum
+		sourceColumn: Poor
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPoor
+		dataType: double
+		lineageTag: 16305e22-f7ce-491f-acad-b04e811d8908
+		summarizeBy: sum
+		sourceColumn: pctPoor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PovUniverseUnder18
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f2ecaf5-1bc6-493c-b724-e5005138558c
+		summarizeBy: sum
+		sourceColumn: PovUniverseUnder18
+
+		annotation SummarizationSetBy = Automatic
+
+	column PoorUnder18
+		dataType: int64
+		formatString: 0
+		lineageTag: 843103c0-9ceb-4343-9b4b-5048d7c03388
+		summarizeBy: sum
+		sourceColumn: PoorUnder18
+
+		annotation SummarizationSetBy = Automatic
+
+	column PctPoorUnder18
+		dataType: double
+		lineageTag: bfb1301f-f478-48ec-a6ed-f867a9e9ed25
+		summarizeBy: sum
+		sourceColumn: PctPoorUnder18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PovUniverse18_64
+		dataType: int64
+		formatString: 0
+		lineageTag: e2b6c134-7411-4e50-aecf-efca9dcfa222
+		summarizeBy: sum
+		sourceColumn: PovUniverse18_64
+
+		annotation SummarizationSetBy = Automatic
+
+	column Poor18to64
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fb80238-0d1c-4a8f-87c5-1af64c19f38f
+		summarizeBy: sum
+		sourceColumn: Poor18to64
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPoor18to64
+		dataType: double
+		lineageTag: c1c94b0d-d961-49d4-9ecf-e65a04c3d094
+		summarizeBy: sum
+		sourceColumn: pctPoor18to64
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PovUniverseOver65
+		dataType: int64
+		formatString: 0
+		lineageTag: bb53380e-41ae-4b65-89f2-d49ebbe1ce8f
+		summarizeBy: sum
+		sourceColumn: PovUniverseOver65
+
+		annotation SummarizationSetBy = Automatic
+
+	column PoorOver65
+		dataType: int64
+		formatString: 0
+		lineageTag: b61c7d87-3d14-4420-8517-973286100878
+		summarizeBy: sum
+		sourceColumn: PoorOver65
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPoorOver65
+		dataType: double
+		lineageTag: 50745b86-5d4c-4716-9c76-8638ad8648d2
+		summarizeBy: sum
+		sourceColumn: pctPoorOver65
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PovUniverseFamilyPop
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e039cfd-24be-481a-b32c-2936b1ac5491
+		summarizeBy: sum
+		sourceColumn: PovUniverseFamilyPop
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamilyPopPoor
+		dataType: double
+		lineageTag: 0fdb2857-f636-493a-9e8b-84deedbf99c8
+		summarizeBy: sum
+		sourceColumn: pctFamilyPopPoor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PovUniverseUnrelated
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f9c7e07-f8e0-42a4-b74f-c688725ba9fe
+		summarizeBy: sum
+		sourceColumn: PovUniverseUnrelated
+
+		annotation SummarizationSetBy = Automatic
+
+	column PoorInFamily
+		dataType: int64
+		formatString: 0
+		lineageTag: 96e35cd9-ad7e-4ea6-a94a-608691829eb7
+		summarizeBy: sum
+		sourceColumn: PoorInFamily
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPoorInFamily
+		dataType: double
+		lineageTag: 86e42a70-b263-416d-8603-7bfa0fad3533
+		summarizeBy: sum
+		sourceColumn: pctPoorInFamily
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PoorUnrelated
+		dataType: int64
+		formatString: 0
+		lineageTag: 8522e336-f530-410b-b4d4-80cbd0f7d85c
+		summarizeBy: sum
+		sourceColumn: PoorUnrelated
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPoorUnrelated
+		dataType: double
+		lineageTag: 0dc95490-d0b4-4594-8a52-4f32ec81ea26
+		summarizeBy: sum
+		sourceColumn: pctPoorUnrelated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PovRatioUnderHalf
+		dataType: int64
+		formatString: 0
+		lineageTag: 58133d04-dc58-4116-ad09-93e340bac208
+		summarizeBy: sum
+		sourceColumn: PovRatioUnderHalf
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPovRatioUnderHalf
+		dataType: double
+		lineageTag: ee59015b-0386-4d74-9546-f5d3334bdb85
+		summarizeBy: sum
+		sourceColumn: pctPovRatioUnderHalf
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PovRatiov5tov99
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cfaeaba-e4e7-4a61-8148-000b816990d5
+		summarizeBy: sum
+		sourceColumn: PovRatiov5tov99
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPovRatiov5tov99
+		dataType: double
+		lineageTag: 5fab80fb-bc82-4d11-9676-0ce539853fde
+		summarizeBy: sum
+		sourceColumn: pctPovRatiov5tov99
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PovRatio1to2
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a64aca4-a365-49b1-9a88-c610a5b60a1f
+		summarizeBy: sum
+		sourceColumn: PovRatio1to2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPovRatio1to2
+		dataType: double
+		lineageTag: 77ba640c-9caa-4b04-96c8-70205062e007
+		summarizeBy: sum
+		sourceColumn: pctPovRatio1to2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PovRatioOver2
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bae6223-e573-42ed-be69-f60098d459a9
+		summarizeBy: sum
+		sourceColumn: PovRatioOver2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPovRatioOver2
+		dataType: double
+		lineageTag: 21f14e4e-8078-4aea-a5a9-481b8cdb82dc
+		summarizeBy: sum
+		sourceColumn: pctPovRatioOver2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over16
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ceadbfa-5c19-4af7-9f13-1cd57a833558
+		summarizeBy: sum
+		sourceColumn: Over16
+
+		annotation SummarizationSetBy = Automatic
+
+	column LaborForce
+		dataType: int64
+		formatString: 0
+		lineageTag: 17f10da3-25dd-486e-8aac-694b9b3b1535
+		summarizeBy: sum
+		sourceColumn: LaborForce
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctLaborForce
+		dataType: double
+		lineageTag: 29759fad-8a73-445d-8727-121ec9639c23
+		summarizeBy: sum
+		sourceColumn: pctLaborForce
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CivLabForce
+		dataType: int64
+		formatString: 0
+		lineageTag: 189beefc-2d43-4182-a55a-2face4c55c6c
+		summarizeBy: sum
+		sourceColumn: CivLabForce
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctCivLabForce
+		dataType: double
+		lineageTag: 3956475c-698e-4518-9671-2afc96da235b
+		summarizeBy: sum
+		sourceColumn: pctCivLabForce
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EmployedCLF
+		dataType: int64
+		formatString: 0
+		lineageTag: 46c6e89e-5d06-4b10-a9fc-7ae3d87fc580
+		summarizeBy: sum
+		sourceColumn: EmployedCLF
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctEmployedCLF
+		dataType: double
+		lineageTag: 6a6333d1-e2d4-4738-a19d-2e871ea68375
+		summarizeBy: sum
+		sourceColumn: pctEmployedCLF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnemployedCLF
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e0b6286-464b-4f3f-9608-f1087e252117
+		summarizeBy: sum
+		sourceColumn: UnemployedCLF
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnemployedCLF
+		dataType: double
+		lineageTag: d3a7ac61-2a79-4b42-a34f-40648bef0528
+		summarizeBy: sum
+		sourceColumn: pctUnemployedCLF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Military
+		dataType: int64
+		formatString: 0
+		lineageTag: ed2065fb-adb8-4e17-9094-6a9265e99908
+		summarizeBy: sum
+		sourceColumn: Military
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMilitary
+		dataType: double
+		lineageTag: 8edc6307-e37c-40da-a820-2907feafe15b
+		summarizeBy: sum
+		sourceColumn: pctMilitary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NotInLF
+		dataType: int64
+		formatString: 0
+		lineageTag: d2c4fcca-f89e-444b-a8a4-8858edfce072
+		summarizeBy: sum
+		sourceColumn: NotInLF
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNotInLF
+		dataType: double
+		lineageTag: b6033f73-5900-46e4-b13d-4a03e76f3b64
+		summarizeBy: sum
+		sourceColumn: pctNotInLF
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over16Females
+		dataType: int64
+		formatString: 0
+		lineageTag: 32e10ecf-1539-4ccd-bc57-03b40f677e5a
+		summarizeBy: sum
+		sourceColumn: Over16Females
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver16Females
+		dataType: double
+		lineageTag: 477f2dbe-ca8b-40d3-9ebf-5e237854f9e1
+		summarizeBy: sum
+		sourceColumn: pctOver16Females
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LaborForceFemales
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ed141df-4eec-4d68-92f9-f6f3f8f1c6a2
+		summarizeBy: sum
+		sourceColumn: LaborForceFemales
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctLaborForceFemales
+		dataType: double
+		lineageTag: 72768896-2375-4765-afca-c72029e094c3
+		summarizeBy: sum
+		sourceColumn: pctLaborForceFemales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CivLabForceFemales
+		dataType: int64
+		formatString: 0
+		lineageTag: f5b7985f-897f-4964-aa2c-025b888b2bbf
+		summarizeBy: sum
+		sourceColumn: CivLabForceFemales
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctCivLabForceFemales
+		dataType: double
+		lineageTag: 42f35889-0c46-4198-963c-484a1c80e818
+		summarizeBy: sum
+		sourceColumn: pctCivLabForceFemales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EmployedFemales
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e4d7fec-1cc5-4cd6-b0b3-e883156ce9a1
+		summarizeBy: sum
+		sourceColumn: EmployedFemales
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctEmployedFemales
+		dataType: double
+		lineageTag: d74e0692-ac45-45c4-bd99-464e298184e4
+		summarizeBy: sum
+		sourceColumn: pctEmployedFemales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OwnKidsUnder6
+		dataType: int64
+		formatString: 0
+		lineageTag: 21b4b562-cfdf-455f-af86-1c4baf1f31a7
+		summarizeBy: sum
+		sourceColumn: OwnKidsUnder6
+
+		annotation SummarizationSetBy = Automatic
+
+	column OwnKidsU6AllPrntsWk
+		dataType: int64
+		formatString: 0
+		lineageTag: 060eae56-dd0b-43be-b27a-2f08324a6563
+		summarizeBy: sum
+		sourceColumn: OwnKidsU6AllPrntsWk
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOwnKidsU6AllPrntsWk
+		dataType: double
+		lineageTag: d5e9657c-b04a-48e2-8e8d-66fe50d63206
+		summarizeBy: sum
+		sourceColumn: pctOwnKidsU6AllPrntsWk
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OwnKidsOver6
+		dataType: int64
+		formatString: 0
+		lineageTag: f1405a9a-ac07-4ab0-8d29-0a934abc3440
+		summarizeBy: sum
+		sourceColumn: OwnKidsOver6
+
+		annotation SummarizationSetBy = Automatic
+
+	column OwnKidsO6AllPrntsWk
+		dataType: int64
+		formatString: 0
+		lineageTag: 5902d4c8-1fb7-472e-b7d9-fb614f5c79bb
+		summarizeBy: sum
+		sourceColumn: OwnKidsO6AllPrntsWk
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOwnKidsO6AllPrntsWk
+		dataType: double
+		lineageTag: 63cd73d9-7c49-4fd8-a087-fc7f26be87f5
+		summarizeBy: sum
+		sourceColumn: pctOwnKidsO6AllPrntsWk
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Worker16
+		dataType: int64
+		formatString: 0
+		lineageTag: eebab717-18c2-44f8-9f13-5ce8b7cde70f
+		summarizeBy: sum
+		sourceColumn: Worker16
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commuters
+		dataType: int64
+		formatString: 0
+		lineageTag: d7cf77f4-fc7f-46cd-8041-e7fbf23d1346
+		summarizeBy: sum
+		sourceColumn: Commuters
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctCommuters
+		dataType: double
+		lineageTag: 3d6203f8-3933-4d7a-ae9c-6f858464e376
+		summarizeBy: sum
+		sourceColumn: pctCommuters
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DriveAlone
+		dataType: int64
+		formatString: 0
+		lineageTag: a9ae4a98-2e20-47bb-ad50-64ce5cbb2991
+		summarizeBy: sum
+		sourceColumn: DriveAlone
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDriveAlone
+		dataType: double
+		lineageTag: 55427372-278d-4433-a261-aa8ca1ebbc91
+		summarizeBy: sum
+		sourceColumn: pctDriveAlone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Carpool
+		dataType: int64
+		formatString: 0
+		lineageTag: ff6ebfb9-c078-435b-85b8-af7519e4a79f
+		summarizeBy: sum
+		sourceColumn: Carpool
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctCarpool
+		dataType: double
+		lineageTag: 8b8bb843-d5c8-4d4e-a078-f91eb226e2ee
+		summarizeBy: sum
+		sourceColumn: pctCarpool
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PublicTrans
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b8d3fad-4057-4ecd-a846-2bb4b19a4e27
+		summarizeBy: sum
+		sourceColumn: PublicTrans
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPublicTrans
+		dataType: double
+		lineageTag: acd6399c-4db6-468f-9726-937ecef1fa95
+		summarizeBy: sum
+		sourceColumn: pctPublicTrans
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WalkToWork
+		dataType: int64
+		formatString: 0
+		lineageTag: dc56810c-1316-4bb1-b340-3b47a74f305c
+		summarizeBy: sum
+		sourceColumn: WalkToWork
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWalkToWork
+		dataType: double
+		lineageTag: 7d320269-1a55-4975-948a-8dbcdd6904c1
+		summarizeBy: sum
+		sourceColumn: pctWalkToWork
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OtherCommute
+		dataType: int64
+		formatString: 0
+		lineageTag: 104df797-ae40-4a4c-9755-50ea0d892ca3
+		summarizeBy: sum
+		sourceColumn: OtherCommute
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOtherCommute
+		dataType: double
+		lineageTag: 0baf6316-8ad9-48bd-b67f-14de6cc8aa79
+		summarizeBy: sum
+		sourceColumn: pctOtherCommute
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WorkAtHome
+		dataType: int64
+		formatString: 0
+		lineageTag: ea4bda4b-fd62-4c92-85fd-54a56c065fd2
+		summarizeBy: sum
+		sourceColumn: WorkAtHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWorkAtHome
+		dataType: double
+		lineageTag: 49d47af1-8a3f-48ab-8ccc-0e90696c6c3d
+		summarizeBy: sum
+		sourceColumn: pctWorkAtHome
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgCommute
+		dataType: double
+		lineageTag: c691bb59-b2d2-4546-ac83-c80e3349c8f6
+		summarizeBy: sum
+		sourceColumn: AvgCommute
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ManProfOccs
+		dataType: int64
+		formatString: 0
+		lineageTag: ad26d11d-bdcd-4f09-8b50-fefee5828f22
+		summarizeBy: sum
+		sourceColumn: ManProfOccs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctManProfOccs
+		dataType: double
+		lineageTag: aa05e8ed-f359-4549-adba-febc7cee4f61
+		summarizeBy: sum
+		sourceColumn: pctManProfOccs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ServiceOccs
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ab9f1a8-922f-49df-819c-78a8be6ff25a
+		summarizeBy: sum
+		sourceColumn: ServiceOccs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctServiceOccs
+		dataType: double
+		lineageTag: 2804bdb0-fb77-45e8-84df-d8564bf507c7
+		summarizeBy: sum
+		sourceColumn: pctServiceOccs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesOffOccs
+		dataType: int64
+		formatString: 0
+		lineageTag: 8105cea2-c2fc-401c-96ee-40f8447156bf
+		summarizeBy: sum
+		sourceColumn: SalesOffOccs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSalesOffOccs
+		dataType: double
+		lineageTag: 78cf9406-392e-46d5-8671-24b9b2afdd93
+		summarizeBy: sum
+		sourceColumn: pctSalesOffOccs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FarmFishOccs
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b8eb63b-7fff-4d33-a1c3-34425738b18a
+		summarizeBy: sum
+		sourceColumn: FarmFishOccs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFarmFishOccs
+		dataType: double
+		lineageTag: 94ba64f3-12b7-44f2-b54c-8ad7f71bcbbf
+		summarizeBy: sum
+		sourceColumn: pctFarmFishOccs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ConsOccs
+		dataType: int64
+		formatString: 0
+		lineageTag: 3314da9b-1a2b-4075-83ce-4e4433b19d8b
+		summarizeBy: sum
+		sourceColumn: ConsOccs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctConsOccs
+		dataType: double
+		lineageTag: 412a9f5d-155b-4e62-9670-6fd0b8c1f6c8
+		summarizeBy: sum
+		sourceColumn: pctConsOccs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TransOccs
+		dataType: int64
+		formatString: 0
+		lineageTag: 0040ca49-39cf-4786-bdf7-fba69b172036
+		summarizeBy: sum
+		sourceColumn: TransOccs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctTransOccs
+		dataType: double
+		lineageTag: 071e4570-cd5c-40a7-8436-5cae8abc44e4
+		summarizeBy: sum
+		sourceColumn: pctTransOccs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Agriculture
+		dataType: int64
+		formatString: 0
+		lineageTag: d3d779e3-bd16-461c-90f4-a32aa6303597
+		summarizeBy: sum
+		sourceColumn: Agriculture
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAgriculture
+		dataType: double
+		lineageTag: 024dde11-66e5-4014-8fba-e537736aad60
+		summarizeBy: sum
+		sourceColumn: pctAgriculture
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Construction
+		dataType: int64
+		formatString: 0
+		lineageTag: 4602e170-1d88-4030-a95b-8db194d74b29
+		summarizeBy: sum
+		sourceColumn: Construction
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctConstruction
+		dataType: double
+		lineageTag: 6d74613a-8c91-43da-8809-e0270baf7b79
+		summarizeBy: sum
+		sourceColumn: pctConstruction
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Manufacturing
+		dataType: int64
+		formatString: 0
+		lineageTag: 93aabcfa-42d6-493a-a9b9-668c6e489ca3
+		summarizeBy: sum
+		sourceColumn: Manufacturing
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctManufacturing
+		dataType: double
+		lineageTag: 4b55c11e-1e25-4bd1-b04d-f54ffee954ef
+		summarizeBy: sum
+		sourceColumn: pctManufacturing
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WholesaleTrade
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fa95739-f2d7-4e0b-b2d4-60e89ece29d7
+		summarizeBy: sum
+		sourceColumn: WholesaleTrade
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWholesaleTrade
+		dataType: double
+		lineageTag: 28ca560c-27f8-4709-8a35-e86ab261252b
+		summarizeBy: sum
+		sourceColumn: pctWholesaleTrade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RetailTrade
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b3464d9-323f-49a9-bb4e-98c785b14d20
+		summarizeBy: sum
+		sourceColumn: RetailTrade
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctRetailTrade
+		dataType: double
+		lineageTag: 095aa2c5-2683-4fba-8b6c-7ec003be386a
+		summarizeBy: sum
+		sourceColumn: pctRetailTrade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Transportation
+		dataType: int64
+		formatString: 0
+		lineageTag: e6f07b69-4956-446b-a324-18ab5e20bb2b
+		summarizeBy: sum
+		sourceColumn: Transportation
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctTransportation
+		dataType: double
+		lineageTag: eb1fd4cb-c607-440f-8b68-c9a2c2acb897
+		summarizeBy: sum
+		sourceColumn: pctTransportation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Information
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c5b7562-e2c8-4658-a950-3984c45a5a54
+		summarizeBy: sum
+		sourceColumn: Information
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctInformation
+		dataType: double
+		lineageTag: 50ccf981-9e21-4718-85d8-f11b3a114f4b
+		summarizeBy: sum
+		sourceColumn: pctInformation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Finance_Ins
+		dataType: int64
+		formatString: 0
+		lineageTag: 28291e9c-9e55-449b-b3de-0e29efae271f
+		summarizeBy: sum
+		sourceColumn: Finance_Ins
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFinance_Ins
+		dataType: double
+		lineageTag: 2bfdc945-e59b-4f3c-b0fa-e0af97ed9022
+		summarizeBy: sum
+		sourceColumn: pctFinance_Ins
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Professional
+		dataType: int64
+		formatString: 0
+		lineageTag: f45cb515-7ed5-4f26-902e-0b8368a5e1e7
+		summarizeBy: sum
+		sourceColumn: Professional
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctProfessional
+		dataType: double
+		lineageTag: d400e025-3549-4e91-90b6-ab9f0fce727d
+		summarizeBy: sum
+		sourceColumn: pctProfessional
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Educ_Health_SocSvcs
+		dataType: int64
+		formatString: 0
+		lineageTag: e1613b6f-8dd7-4dc8-9536-50de9b07bc8b
+		summarizeBy: sum
+		sourceColumn: Educ_Health_SocSvcs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctEduc_Health_SocSvcs
+		dataType: double
+		lineageTag: e94fa1db-b00e-401f-b142-ecc970f3f02d
+		summarizeBy: sum
+		sourceColumn: pctEduc_Health_SocSvcs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RecreationEtc
+		dataType: int64
+		formatString: 0
+		lineageTag: 01324ffc-9994-4292-a8bd-94937555f25f
+		summarizeBy: sum
+		sourceColumn: RecreationEtc
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctRecreationEtc
+		dataType: double
+		lineageTag: 8179d00f-e016-42e7-86f7-3490e35ee473
+		summarizeBy: sum
+		sourceColumn: pctRecreationEtc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OtherIndustries
+		dataType: int64
+		formatString: 0
+		lineageTag: cd5aea04-682d-4a34-835f-9906defbc49a
+		summarizeBy: sum
+		sourceColumn: OtherIndustries
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOtherIndustries
+		dataType: double
+		lineageTag: ef2c97d7-fa7c-4a32-b483-411c2b01bf84
+		summarizeBy: sum
+		sourceColumn: pctOtherIndustries
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PublicAdmin
+		dataType: int64
+		formatString: 0
+		lineageTag: 5beaa697-062b-4dc6-8270-995b3ec60f1f
+		summarizeBy: sum
+		sourceColumn: PublicAdmin
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPublicAdmin
+		dataType: double
+		lineageTag: 5996c828-ebc6-4389-9b03-4a529df7238c
+		summarizeBy: sum
+		sourceColumn: pctPublicAdmin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PrivWageWorkers
+		dataType: int64
+		formatString: 0
+		lineageTag: f6a416f6-68ea-4ba9-9caf-77c53a53b8d7
+		summarizeBy: sum
+		sourceColumn: PrivWageWorkers
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPrivWageWorkers
+		dataType: double
+		lineageTag: b5511f91-3897-46cd-88c4-9244e6225b4c
+		summarizeBy: sum
+		sourceColumn: pctPrivWageWorkers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GovWorkers
+		dataType: int64
+		formatString: 0
+		lineageTag: 4249031b-d18f-49d8-b588-be937da07ad2
+		summarizeBy: sum
+		sourceColumn: GovWorkers
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctGovWorkers
+		dataType: double
+		lineageTag: c36e9414-b6ac-4553-bcdb-faed0ddea36a
+		summarizeBy: sum
+		sourceColumn: pctGovWorkers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SelfEmpWorkers
+		dataType: int64
+		formatString: 0
+		lineageTag: d71072cb-eb3f-4d7b-ad6c-48acf8a8e322
+		summarizeBy: sum
+		sourceColumn: SelfEmpWorkers
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSelfEmpWorkers
+		dataType: double
+		lineageTag: c24e3a54-e717-423e-b662-44e9579aea39
+		summarizeBy: sum
+		sourceColumn: pctSelfEmpWorkers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnpaidFamWorkers
+		dataType: int64
+		formatString: 0
+		lineageTag: 41f036ea-cac8-473b-af85-a28e457d183c
+		summarizeBy: sum
+		sourceColumn: UnpaidFamWorkers
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnpaidFamWorkers
+		dataType: double
+		lineageTag: 4c87e96a-a48b-4d7d-b591-4351d1e29751
+		summarizeBy: sum
+		sourceColumn: pctUnpaidFamWorkers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Families
+		dataType: int64
+		formatString: 0
+		lineageTag: f184b3f7-5551-4585-bed2-da72047c183e
+		summarizeBy: sum
+		sourceColumn: Families
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamilies
+		dataType: double
+		lineageTag: 3f1f0c20-629e-4957-8dc7-84f2c61586e2
+		summarizeBy: sum
+		sourceColumn: pctFamilies
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamsWithKids
+		dataType: int64
+		formatString: 0
+		lineageTag: f15d76b6-9f77-4d82-a77b-2f0f23a0ddf5
+		summarizeBy: sum
+		sourceColumn: FamsWithKids
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamsWithKids
+		dataType: double
+		lineageTag: 80ec6f0f-eee6-4c91-b7ab-28d50715cdc2
+		summarizeBy: sum
+		sourceColumn: pctFamsWithKids
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MarriedCouples
+		dataType: int64
+		formatString: 0
+		lineageTag: df8ec0fe-5132-49f6-8dcb-87f8c0bd213c
+		summarizeBy: sum
+		sourceColumn: MarriedCouples
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMarriedCouples
+		dataType: double
+		lineageTag: 8f2d2912-cf5f-42d4-a58a-0abf96a466f3
+		summarizeBy: sum
+		sourceColumn: pctMarriedCouples
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CouplesWithKids
+		dataType: int64
+		formatString: 0
+		lineageTag: 95c560df-fd9e-45e2-a68c-f2b810889bec
+		summarizeBy: sum
+		sourceColumn: CouplesWithKids
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctCouplesWithKids
+		dataType: double
+		lineageTag: e38bc041-18e5-464e-86b8-da2265546322
+		summarizeBy: sum
+		sourceColumn: pctCouplesWithKids
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SingleMaleFamilies
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b13166a-1f1c-49af-9d4e-a974a9a1a23e
+		summarizeBy: sum
+		sourceColumn: SingleMaleFamilies
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSingleMaleFamilies
+		dataType: double
+		lineageTag: 757c1f1f-104d-44f9-acf8-08b432bfcd10
+		summarizeBy: sum
+		sourceColumn: pctSingleMaleFamilies
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SingleFathers
+		dataType: int64
+		formatString: 0
+		lineageTag: 579e5ffd-bec4-4e75-b58f-5a46fe7b4853
+		summarizeBy: sum
+		sourceColumn: SingleFathers
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSingleFathers
+		dataType: double
+		lineageTag: 8ca41b3a-0c01-4f6e-a05e-1539eea99fa8
+		summarizeBy: sum
+		sourceColumn: pctSingleFathers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SingleFemaleFamilies
+		dataType: int64
+		formatString: 0
+		lineageTag: 4984e833-771c-4ab8-bc10-45a2e7fcab55
+		summarizeBy: sum
+		sourceColumn: SingleFemaleFamilies
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSingleFemaleFamilies
+		dataType: double
+		lineageTag: 5ea669f0-2e7f-4b00-bf48-c15b133a4793
+		summarizeBy: sum
+		sourceColumn: pctSingleFemaleFamilies
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SingleMothers
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b483d77-8936-458e-9151-68a50c984dde
+		summarizeBy: sum
+		sourceColumn: SingleMothers
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSingleMothers
+		dataType: double
+		lineageTag: e7b8a4a2-31a7-4b22-81d5-367c53cc813b
+		summarizeBy: sum
+		sourceColumn: pctSingleMothers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LivingAlone
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fab6e65-70a8-462e-9505-f95eea2f83a9
+		summarizeBy: sum
+		sourceColumn: LivingAlone
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctLivingAlone
+		dataType: double
+		lineageTag: 42c8c2b3-09d3-480c-bc41-74976c669498
+		summarizeBy: sum
+		sourceColumn: pctLivingAlone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over65Alone
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f310a06-a947-42d3-9685-343fb0351a6f
+		summarizeBy: sum
+		sourceColumn: Over65Alone
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOver65Alone
+		dataType: double
+		lineageTag: a2e3caf1-559e-4c9a-875d-cdbaf1be318d
+		summarizeBy: sum
+		sourceColumn: pctOver65Alone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHsWithKids
+		dataType: int64
+		formatString: 0
+		lineageTag: 067a998f-fc8a-48d0-a2c7-efc12bb0d3d9
+		summarizeBy: sum
+		sourceColumn: HHsWithKids
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHsWithKids
+		dataType: double
+		lineageTag: 3de71808-af9c-4c26-9084-81cf1a5002c7
+		summarizeBy: sum
+		sourceColumn: pctHHsWithKids
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHsWithElders
+		dataType: int64
+		formatString: 0
+		lineageTag: 83d165d6-d9ad-4468-bc2c-7c8bb2982418
+		summarizeBy: sum
+		sourceColumn: HHsWithElders
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHsWithElders
+		dataType: double
+		lineageTag: 4039b970-7bb3-468f-bc4b-d8376755b609
+		summarizeBy: sum
+		sourceColumn: pctHHsWithElders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgHHSize
+		dataType: double
+		lineageTag: 0311de37-42d1-48e9-843a-78b46a5a1f67
+		summarizeBy: sum
+		sourceColumn: AvgHHSize
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgFamSize
+		dataType: double
+		lineageTag: aaaa3846-15f2-468e-a4aa-ca8d70ed5770
+		summarizeBy: sum
+		sourceColumn: AvgFamSize
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHPop
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cfcd41e-0b04-448c-ace8-0b7ded820e1b
+		summarizeBy: sum
+		sourceColumn: HHPop
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHPop
+		dataType: double
+		lineageTag: 39e92b77-4584-40d7-b67a-d7f66f582205
+		summarizeBy: sum
+		sourceColumn: pctHHPop
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamHHpop
+		dataType: int64
+		formatString: 0
+		lineageTag: 97410285-7df3-483f-b061-4def1f3cd12f
+		summarizeBy: sum
+		sourceColumn: FamHHpop
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFamHHpop
+		dataType: double
+		lineageTag: 45e0d178-4d42-4055-b433-678f77a0dcb9
+		summarizeBy: sum
+		sourceColumn: pctFamHHpop
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonFamHHpop
+		dataType: int64
+		formatString: 0
+		lineageTag: 8feef5ae-4b0b-4198-9afb-830d8535b433
+		summarizeBy: sum
+		sourceColumn: NonFamHHpop
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonFamHHpop
+		dataType: double
+		lineageTag: 6bb2b579-9a61-4d12-a858-8a0be1982937
+		summarizeBy: sum
+		sourceColumn: pctNonFamHHpop
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrpQuarters
+		dataType: int64
+		formatString: 0
+		lineageTag: 6201a77a-bec8-4a53-9bc6-912df18f1e93
+		summarizeBy: sum
+		sourceColumn: GrpQuarters
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctGrpQuarters
+		dataType: double
+		lineageTag: 12172a60-d828-4d24-8140-3e132888fe83
+		summarizeBy: sum
+		sourceColumn: pctGrpQuarters
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Householder
+		dataType: int64
+		formatString: 0
+		lineageTag: b7bf24a5-b0e7-460b-b8fb-b2a09083b617
+		summarizeBy: sum
+		sourceColumn: Householder
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHouseholder
+		dataType: double
+		lineageTag: 94a2bba7-dfd6-4c36-9530-1bddf44ecec1
+		summarizeBy: sum
+		sourceColumn: pctHouseholder
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Spouse
+		dataType: int64
+		formatString: 0
+		lineageTag: d935c122-2b77-4d11-a78a-7c4fbd7a78d3
+		summarizeBy: sum
+		sourceColumn: Spouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSpouse
+		dataType: double
+		lineageTag: 893a3bf6-9870-4664-a9bc-c7d8545e9220
+		summarizeBy: sum
+		sourceColumn: pctSpouse
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Child
+		dataType: int64
+		formatString: 0
+		lineageTag: def05c9d-a9f3-4fdb-953f-8561195dd746
+		summarizeBy: sum
+		sourceColumn: Child
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctChild
+		dataType: double
+		lineageTag: 7a86f24e-e41f-4824-9803-dec52cf7f412
+		summarizeBy: sum
+		sourceColumn: pctChild
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OtherRelative
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c3c25a5-232d-4cc1-9fa6-aca3ad3fdfad
+		summarizeBy: sum
+		sourceColumn: OtherRelative
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOtherRelative
+		dataType: double
+		lineageTag: e4f12823-1b67-49db-9ee0-764c5735329f
+		summarizeBy: sum
+		sourceColumn: pctOtherRelative
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonRelative
+		dataType: int64
+		formatString: 0
+		lineageTag: 23782b22-b52c-4f1d-ad72-be835ab90d43
+		summarizeBy: sum
+		sourceColumn: NonRelative
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonRelative
+		dataType: double
+		lineageTag: 3d7e2efd-67d0-498d-a022-fd79ba1f44cf
+		summarizeBy: sum
+		sourceColumn: pctNonRelative
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnmarriedPartner
+		dataType: int64
+		formatString: 0
+		lineageTag: 94c24c27-02fe-45a6-8cc1-49c515660dcd
+		summarizeBy: sum
+		sourceColumn: UnmarriedPartner
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnmarriedPartner
+		dataType: double
+		lineageTag: 6144a97a-00ab-4c09-97c0-451b38016705
+		summarizeBy: sum
+		sourceColumn: pctUnmarriedPartner
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UMPartnerHHsPerK
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a732c63-c4c5-4371-b796-4e65e635fcd8
+		summarizeBy: sum
+		sourceColumn: UMPartnerHHsPerK
+
+		annotation SummarizationSetBy = Automatic
+
+	column NeverMarried
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bd50c1e-e087-43d8-9969-75c2512f5f83
+		summarizeBy: sum
+		sourceColumn: NeverMarried
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNeverMarried
+		dataType: double
+		lineageTag: 71758df7-753f-411c-91a3-1a09bd30e889
+		summarizeBy: sum
+		sourceColumn: pctNeverMarried
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Married
+		dataType: int64
+		formatString: 0
+		lineageTag: 833db043-4533-4895-b7f8-0c5dfc7c7ecd
+		summarizeBy: sum
+		sourceColumn: Married
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMarried
+		dataType: double
+		lineageTag: 0aed31d4-9a9d-4fb1-b1a5-62c55563e85a
+		summarizeBy: sum
+		sourceColumn: pctMarried
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Separated
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e3b9c03-bc02-46a8-b548-f866977ae4fd
+		summarizeBy: sum
+		sourceColumn: Separated
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSeparated
+		dataType: double
+		lineageTag: c26a5023-fdce-4b78-99aa-ef1cdf465f3f
+		summarizeBy: sum
+		sourceColumn: pctSeparated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Widowed
+		dataType: int64
+		formatString: 0
+		lineageTag: 77339d8b-1497-4807-b87c-71bb13683278
+		summarizeBy: sum
+		sourceColumn: Widowed
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWidowed
+		dataType: double
+		lineageTag: 392bc9f9-c12b-4fd9-9340-4e1866dc297e
+		summarizeBy: sum
+		sourceColumn: pctWidowed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Divorced
+		dataType: int64
+		formatString: 0
+		lineageTag: 710347fd-75df-4ff7-b9ab-8832d1007b45
+		summarizeBy: sum
+		sourceColumn: Divorced
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDivorced
+		dataType: double
+		lineageTag: f6894754-32ab-48c5-8980-0b2a0dcdb96e
+		summarizeBy: sum
+		sourceColumn: pctDivorced
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Women15to50
+		dataType: int64
+		formatString: 0
+		lineageTag: 4167d82b-0f2b-4d1d-8931-256ad9470127
+		summarizeBy: sum
+		sourceColumn: Women15to50
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnmarriedWomen15to50
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c308588-0856-481a-8f0d-fc27c83a76c2
+		summarizeBy: sum
+		sourceColumn: UnmarriedWomen15to50
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnmarriedWomen15to50
+		dataType: double
+		lineageTag: 7eeafb07-6be7-4d0b-95c1-c628760b9008
+		summarizeBy: sum
+		sourceColumn: pctUnmarriedWomen15to50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WomenGivingBirth
+		dataType: int64
+		formatString: 0
+		lineageTag: c2dadc74-5716-42ff-9ebe-1451218447ad
+		summarizeBy: sum
+		sourceColumn: WomenGivingBirth
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWomenGivingBirth
+		dataType: double
+		lineageTag: 7ed10f88-f7fb-4ccd-9934-64125dd8b113
+		summarizeBy: sum
+		sourceColumn: pctWomenGivingBirth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnmarriedGivingBirth
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e6ec904-bca3-4e3a-b14e-afe948bbb3aa
+		summarizeBy: sum
+		sourceColumn: UnmarriedGivingBirth
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnmarriedGivingBirth
+		dataType: double
+		lineageTag: b8e17366-0730-4a93-a1a6-d75801407ffb
+		summarizeBy: sum
+		sourceColumn: pctUnmarriedGivingBirth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Women15to19
+		dataType: int64
+		formatString: 0
+		lineageTag: 53ddec0c-7018-4290-8eae-ac791236e7c2
+		summarizeBy: sum
+		sourceColumn: Women15to19
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWomen15to19
+		dataType: double
+		lineageTag: 6b67218b-a881-4392-8db9-129bbddc7cdf
+		summarizeBy: sum
+		sourceColumn: pctWomen15to19
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Women20to34
+		dataType: int64
+		formatString: 0
+		lineageTag: 525ba096-bcbe-40d4-94ae-a47aecc25fbc
+		summarizeBy: sum
+		sourceColumn: Women20to34
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWomen20to34
+		dataType: double
+		lineageTag: b4fce5b5-7920-4740-a1e3-999a1d9406d1
+		summarizeBy: sum
+		sourceColumn: pctWomen20to34
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Women35to50
+		dataType: int64
+		formatString: 0
+		lineageTag: b28febe8-967e-43ff-af1b-55607f5c1c5e
+		summarizeBy: sum
+		sourceColumn: Women35to50
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctWomen35to50
+		dataType: double
+		lineageTag: f55bd948-225d-48ee-8066-b28daf264f47
+		summarizeBy: sum
+		sourceColumn: pctWomen35to50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnmarriedGivingBirthPerk
+		dataType: int64
+		formatString: 0
+		lineageTag: a158e8eb-2be9-4b1a-ba79-49924fc8e678
+		summarizeBy: sum
+		sourceColumn: UnmarriedGivingBirthPerk
+
+		annotation SummarizationSetBy = Automatic
+
+	column GivingBirthPerk
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d7443e8-f3fd-443c-9bdd-b5e7e541f4e8
+		summarizeBy: sum
+		sourceColumn: GivingBirthPerk
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthRate15_19
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cd36d64-1270-447a-8831-0d6a6b55cf4e
+		summarizeBy: sum
+		sourceColumn: BirthRate15_19
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthRate20_34
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e7ada4f-f216-4f88-8a1d-0c37a93d6f61
+		summarizeBy: sum
+		sourceColumn: BirthRate20_34
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthRate35_50
+		dataType: int64
+		formatString: 0
+		lineageTag: 775e39f8-8bce-4d36-af80-f2bc01070258
+		summarizeBy: sum
+		sourceColumn: BirthRate35_50
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrandPrntsLvngWithGrndkid
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d1057a7-7705-4fd5-8ff1-1993588dcb15
+		summarizeBy: sum
+		sourceColumn: GrandPrntsLvngWithGrndkid
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrandPrntsCaring
+		dataType: int64
+		formatString: 0
+		lineageTag: ccc5fad4-ce0b-4788-abbc-e7c70ded0565
+		summarizeBy: sum
+		sourceColumn: GrandPrntsCaring
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctGrandPrntsCaring
+		dataType: double
+		lineageTag: 95e05a16-4823-4aaf-adcc-64027099248f
+		summarizeBy: sum
+		sourceColumn: pctGrandPrntsCaring
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrandPrntsCaringLT1
+		dataType: int64
+		formatString: 0
+		lineageTag: 82645a32-4800-4b88-9fb3-df384140c81d
+		summarizeBy: sum
+		sourceColumn: GrandPrntsCaringLT1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctGrandPrntsCaringLT1
+		dataType: double
+		lineageTag: 17efa758-26c3-4d5e-afa5-08e756e43a3f
+		summarizeBy: sum
+		sourceColumn: pctGrandPrntsCaringLT1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrandPrntsCaring1or2
+		dataType: int64
+		formatString: 0
+		lineageTag: 3702d96b-85e6-442d-b4d2-5ccb348cbce8
+		summarizeBy: sum
+		sourceColumn: GrandPrntsCaring1or2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctGrandPrntsCaring1or2
+		dataType: double
+		lineageTag: d456db0d-bcb9-4841-89d0-da251cd7c548
+		summarizeBy: sum
+		sourceColumn: pctGrandPrntsCaring1or2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrandPrntsCaring3or4
+		dataType: int64
+		formatString: 0
+		lineageTag: 419d1f21-07f0-41ea-975d-f46de64d73ba
+		summarizeBy: sum
+		sourceColumn: GrandPrntsCaring3or4
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctGrandPrntsCaring3or4
+		dataType: double
+		lineageTag: 08962be6-262d-4854-aab2-e8d5dcbf8543
+		summarizeBy: sum
+		sourceColumn: pctGrandPrntsCaring3or4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrandPrntsCaring5orMore
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c69568d-1164-4ca3-ad94-dbd429af54c3
+		summarizeBy: sum
+		sourceColumn: GrandPrntsCaring5orMore
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctGrandPrntsCaring5orMore
+		dataType: double
+		lineageTag: 4abf7551-9ac4-4eff-97a2-869142a7c26a
+		summarizeBy: sum
+		sourceColumn: pctGrandPrntsCaring5orMore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over3
+		dataType: int64
+		formatString: 0
+		lineageTag: 354931d0-9baa-44a2-9c8b-1afd0069ab2b
+		summarizeBy: sum
+		sourceColumn: Over3
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrolledOver3
+		dataType: int64
+		formatString: 0
+		lineageTag: 34eb5b2a-0e30-455a-becb-24f804a31878
+		summarizeBy: sum
+		sourceColumn: EnrolledOver3
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctEnrolledOver3
+		dataType: double
+		lineageTag: 5023437f-6e11-4ac3-8709-9b1f01dcd717
+		summarizeBy: sum
+		sourceColumn: pctEnrolledOver3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InNursery
+		dataType: int64
+		formatString: 0
+		lineageTag: 8896728e-8766-49c3-9ceb-fd533d79526d
+		summarizeBy: sum
+		sourceColumn: InNursery
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctInNursery
+		dataType: double
+		lineageTag: 9d310ce5-322a-45c9-9ace-62f12de6a8fc
+		summarizeBy: sum
+		sourceColumn: pctInNursery
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InKindergarten
+		dataType: int64
+		formatString: 0
+		lineageTag: 265e46b9-3d82-4e78-8881-564d4d3417bf
+		summarizeBy: sum
+		sourceColumn: InKindergarten
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctInKindergarten
+		dataType: double
+		lineageTag: 1fe924b4-e7a1-473f-b4ae-fcf73799c634
+		summarizeBy: sum
+		sourceColumn: pctInKindergarten
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InElementary
+		dataType: int64
+		formatString: 0
+		lineageTag: c727aad7-f573-4a88-aa88-f3520b0583b0
+		summarizeBy: sum
+		sourceColumn: InElementary
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctInElementary
+		dataType: double
+		lineageTag: 6c0af310-e77c-4be7-b9bd-0ad1be06eb93
+		summarizeBy: sum
+		sourceColumn: pctInElementary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InHighSchool
+		dataType: int64
+		formatString: 0
+		lineageTag: 73d2639e-18f8-41a3-8c47-0149901d5fe3
+		summarizeBy: sum
+		sourceColumn: InHighSchool
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctInHighSchool
+		dataType: double
+		lineageTag: e896a61f-af24-4f59-b188-76272f2fac80
+		summarizeBy: sum
+		sourceColumn: pctInHighSchool
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InCollege
+		dataType: int64
+		formatString: 0
+		lineageTag: e4eab144-1df7-462c-84ea-0e04f4aa2d47
+		summarizeBy: sum
+		sourceColumn: InCollege
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctInCollege
+		dataType: double
+		lineageTag: 0f8719c2-d49d-4504-9635-8191e6ca773a
+		summarizeBy: sum
+		sourceColumn: pctInCollege
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LessThan9th
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fb67ffe-9d84-4754-bdea-2a201e9180a2
+		summarizeBy: sum
+		sourceColumn: LessThan9th
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctLessThan9th
+		dataType: double
+		lineageTag: 6695071e-3e79-4a99-a0af-dc39f902816f
+		summarizeBy: sum
+		sourceColumn: pctLessThan9th
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SomeHighSchool
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dcf4311-f25d-43ee-a143-df671422258f
+		summarizeBy: sum
+		sourceColumn: SomeHighSchool
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSomeHighSchool
+		dataType: double
+		lineageTag: 26810720-f003-4a09-88b4-4f7f0ffe536c
+		summarizeBy: sum
+		sourceColumn: pctSomeHighSchool
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HighSchool
+		dataType: int64
+		formatString: 0
+		lineageTag: b38bf82e-b72b-46d7-ad4a-f8f191bb558a
+		summarizeBy: sum
+		sourceColumn: HighSchool
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHighSchool
+		dataType: double
+		lineageTag: a4ce892f-d12a-4fb5-809e-70d35027e6bd
+		summarizeBy: sum
+		sourceColumn: pctHighSchool
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SomeCollege
+		dataType: int64
+		formatString: 0
+		lineageTag: bb303f04-ebe9-4bd7-89ae-82ae216ee297
+		summarizeBy: sum
+		sourceColumn: SomeCollege
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSomeCollege
+		dataType: double
+		lineageTag: 8b546a29-69e2-41ea-9888-c76ee2714f09
+		summarizeBy: sum
+		sourceColumn: pctSomeCollege
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Associates
+		dataType: int64
+		formatString: 0
+		lineageTag: d1e881ba-c197-4a39-9b8c-5163cee5e900
+		summarizeBy: sum
+		sourceColumn: Associates
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctAssociates
+		dataType: double
+		lineageTag: 38395d7c-ded4-4e61-8e22-ff447f77055d
+		summarizeBy: sum
+		sourceColumn: pctAssociates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Bachelors
+		dataType: int64
+		formatString: 0
+		lineageTag: 74ecc88f-6d2a-4d67-abd9-e4c46e7fae13
+		summarizeBy: sum
+		sourceColumn: Bachelors
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBachelors
+		dataType: double
+		lineageTag: 65b97aa7-a266-4cec-883f-780a68a2a6da
+		summarizeBy: sum
+		sourceColumn: pctBachelors
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GradProf
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e3e8a27-dc2d-434e-9e4f-fda1b94d4245
+		summarizeBy: sum
+		sourceColumn: GradProf
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctGradProf
+		dataType: double
+		lineageTag: b6487c35-ec1e-4ab7-8209-e3d7c368fa4c
+		summarizeBy: sum
+		sourceColumn: pctGradProf
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HighSchoolOrMore
+		dataType: int64
+		formatString: 0
+		lineageTag: f9af92cb-2089-44be-9bb7-69d899d50705
+		summarizeBy: sum
+		sourceColumn: HighSchoolOrMore
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHighSchoolOrMore
+		dataType: double
+		lineageTag: 4c2562a1-72d8-4f2c-9dea-26368c3e4c3c
+		summarizeBy: sum
+		sourceColumn: pctHighSchoolOrMore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Bachelorsormore
+		dataType: int64
+		formatString: 0
+		lineageTag: b8b8adc1-056d-4269-ba16-eaac5de2edb5
+		summarizeBy: sum
+		sourceColumn: Bachelorsormore
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBachelorsormore
+		dataType: double
+		lineageTag: e53f938e-1b98-42f5-a2e6-2f746e62e9d9
+		summarizeBy: sum
+		sourceColumn: pctBachelorsormore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Civilian
+		dataType: int64
+		formatString: 0
+		lineageTag: cde1232d-775f-4ac7-9603-2db9438fe68c
+		summarizeBy: sum
+		sourceColumn: Civilian
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctCivilian
+		dataType: double
+		lineageTag: 6fa3ba7b-d318-4747-9def-ddda91a32e56
+		summarizeBy: sum
+		sourceColumn: pctCivilian
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Veteran
+		dataType: int64
+		formatString: 0
+		lineageTag: 2aa19742-9b1f-4888-a3c7-28d854fec106
+		summarizeBy: sum
+		sourceColumn: Veteran
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctVeteran
+		dataType: double
+		lineageTag: e75e854e-e969-436e-8d70-6d2955c07dea
+		summarizeBy: sum
+		sourceColumn: pctVeteran
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotPopNonInst
+		dataType: int64
+		formatString: 0
+		lineageTag: d305023c-2900-4ab1-9db9-54e84c31b25f
+		summarizeBy: sum
+		sourceColumn: TotPopNonInst
+
+		annotation SummarizationSetBy = Automatic
+
+	column Disabled
+		dataType: int64
+		formatString: 0
+		lineageTag: 12b6b290-cb57-44aa-87da-c06039337d31
+		summarizeBy: sum
+		sourceColumn: Disabled
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDisabled
+		dataType: double
+		lineageTag: 1a15b045-06bc-4aa3-8265-4c67c13f5f73
+		summarizeBy: sum
+		sourceColumn: pctDisabled
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonInstUnder18
+		dataType: int64
+		formatString: 0
+		lineageTag: 850dd88f-bcba-4d2a-a224-c88e32362a9e
+		summarizeBy: sum
+		sourceColumn: NonInstUnder18
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonInstUnder18
+		dataType: double
+		lineageTag: ae104892-c153-4bdd-a3b3-63b0feacdfae
+		summarizeBy: sum
+		sourceColumn: pctNonInstUnder18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DisabledUnder18
+		dataType: int64
+		formatString: 0
+		lineageTag: b5cddb65-cd05-4c93-98c2-15b5e5c12f20
+		summarizeBy: sum
+		sourceColumn: DisabledUnder18
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDisabledUnder18
+		dataType: double
+		lineageTag: 182ac916-a245-4527-be81-c60a3caca133
+		summarizeBy: sum
+		sourceColumn: pctDisabledUnder18
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonInst18_64
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cb21d37-fd01-46a5-93fc-8776b67b96e7
+		summarizeBy: sum
+		sourceColumn: NonInst18_64
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonInst18_64
+		dataType: double
+		lineageTag: fb29bcfe-b5c6-47b2-80e1-f33304ac8420
+		summarizeBy: sum
+		sourceColumn: pctNonInst18_64
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Disabled18_64
+		dataType: int64
+		formatString: 0
+		lineageTag: 51b2da9e-b268-4c3a-9cd4-645f96e7f33c
+		summarizeBy: sum
+		sourceColumn: Disabled18_64
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDisabled18_64
+		dataType: double
+		lineageTag: 9ff25454-ec4f-4b30-ba15-79de05f04dbd
+		summarizeBy: sum
+		sourceColumn: pctDisabled18_64
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonInstOver65
+		dataType: int64
+		formatString: 0
+		lineageTag: 3788fd8c-9d73-4675-9b87-431055ba9977
+		summarizeBy: sum
+		sourceColumn: NonInstOver65
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonInstOver65
+		dataType: double
+		lineageTag: c9d284be-463d-4777-b0f0-8130c87cf784
+		summarizeBy: sum
+		sourceColumn: pctNonInstOver65
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DisabledElder
+		dataType: int64
+		formatString: 0
+		lineageTag: a6c1953c-5a38-4f3e-b6d4-14535d030e1e
+		summarizeBy: sum
+		sourceColumn: DisabledElder
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDisabledElder
+		dataType: double
+		lineageTag: d6944959-12b0-4d28-8090-606823347342
+		summarizeBy: sum
+		sourceColumn: pctDisabledElder
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Over1
+		dataType: int64
+		formatString: 0
+		lineageTag: b9234d5a-f8fb-4c21-a58e-7863511c3a48
+		summarizeBy: sum
+		sourceColumn: Over1
+
+		annotation SummarizationSetBy = Automatic
+
+	column SameHouse
+		dataType: int64
+		formatString: 0
+		lineageTag: 91efa5bc-b992-414a-aaf6-557b323ca71d
+		summarizeBy: sum
+		sourceColumn: SameHouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSameHouse
+		dataType: double
+		lineageTag: cda6595e-c90f-4388-bd20-6e6fac4dfc19
+		summarizeBy: sum
+		sourceColumn: pctSameHouse
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiffHouse
+		dataType: int64
+		formatString: 0
+		lineageTag: f54e67bc-91e8-4b5b-bca7-9140a0ca1474
+		summarizeBy: sum
+		sourceColumn: DiffHouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDiffHouse
+		dataType: double
+		lineageTag: 25973bd8-5b56-4828-ad5e-14ed7484b522
+		summarizeBy: sum
+		sourceColumn: pctDiffHouse
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiffHouseSameCounty
+		dataType: int64
+		formatString: 0
+		lineageTag: 09040d4a-5372-4b6c-9fd3-330d08c5e84b
+		summarizeBy: sum
+		sourceColumn: DiffHouseSameCounty
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDiffHouseSameCounty
+		dataType: double
+		lineageTag: 864fba1d-c2e8-4969-bf96-28e9b65dc7a6
+		summarizeBy: sum
+		sourceColumn: pctDiffHouseSameCounty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiffCounty
+		dataType: int64
+		formatString: 0
+		lineageTag: 2851be7d-5861-4dae-9d77-7a52567e307a
+		summarizeBy: sum
+		sourceColumn: DiffCounty
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDiffCounty
+		dataType: double
+		lineageTag: 8289989e-e350-47ca-80b4-a95ee69a0b8e
+		summarizeBy: sum
+		sourceColumn: pctDiffCounty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiffCntySameState
+		dataType: int64
+		formatString: 0
+		lineageTag: 71e2451b-8101-4389-9c44-4cbb5e6a07fa
+		summarizeBy: sum
+		sourceColumn: DiffCntySameState
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDiffCntySameState
+		dataType: double
+		lineageTag: 4660bd47-083e-4d62-9aa1-f4235f376c6d
+		summarizeBy: sum
+		sourceColumn: pctDiffCntySameState
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiffState
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c8b1975-9f22-4934-b8a5-739eb5255ca4
+		summarizeBy: sum
+		sourceColumn: DiffState
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctDiffState
+		dataType: double
+		lineageTag: 5522982b-9419-4385-b09e-98910597f69c
+		summarizeBy: sum
+		sourceColumn: pctDiffState
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LivedAbroad
+		dataType: int64
+		formatString: 0
+		lineageTag: 09c66807-8aa7-4ea1-8439-d788484af1dd
+		summarizeBy: sum
+		sourceColumn: LivedAbroad
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctLivedAbroad
+		dataType: double
+		lineageTag: d80a1799-a734-4953-bf65-f42f4c271f6c
+		summarizeBy: sum
+		sourceColumn: pctLivedAbroad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column USNative
+		dataType: int64
+		formatString: 0
+		lineageTag: 1528b200-056c-4904-ad8c-d6ded1cfafe2
+		summarizeBy: sum
+		sourceColumn: USNative
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUSNative
+		dataType: double
+		lineageTag: 4528ec0c-aecd-44c9-895c-12c69d44d998
+		summarizeBy: sum
+		sourceColumn: pctUSNative
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BornInUS
+		dataType: int64
+		formatString: 0
+		lineageTag: f3553e0b-05be-40c5-b470-3b5a53f49c32
+		summarizeBy: sum
+		sourceColumn: BornInUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBornInUS
+		dataType: double
+		lineageTag: ac34b638-0397-43c7-8131-05783d4b816f
+		summarizeBy: sum
+		sourceColumn: pctBornInUS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BornInCurrState
+		dataType: int64
+		formatString: 0
+		lineageTag: 025dfa54-7d6d-4a1b-8ff7-c422ddceb01f
+		summarizeBy: sum
+		sourceColumn: BornInCurrState
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBornInCurrState
+		dataType: double
+		lineageTag: d0f6d534-241b-429a-a3e9-3c261379c5a6
+		summarizeBy: sum
+		sourceColumn: pctBornInCurrState
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BornInDiffState
+		dataType: int64
+		formatString: 0
+		lineageTag: e7ee9525-dd77-4390-9e00-fed16f3fc32c
+		summarizeBy: sum
+		sourceColumn: BornInDiffState
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBornInDiffState
+		dataType: double
+		lineageTag: 651b7f04-eb02-4ef2-b6cf-a88ee86a488f
+		summarizeBy: sum
+		sourceColumn: pctBornInDiffState
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BornAbroad
+		dataType: int64
+		formatString: 0
+		lineageTag: e68222b3-8d1b-4ec6-89b6-826064f978f4
+		summarizeBy: sum
+		sourceColumn: BornAbroad
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBornAbroad
+		dataType: double
+		lineageTag: cc56b95a-c358-4ac7-bb28-0deea96fa7f4
+		summarizeBy: sum
+		sourceColumn: pctBornAbroad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForeignBorn
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c21b347-d4c4-4357-88a6-74e5c42e2ee0
+		summarizeBy: sum
+		sourceColumn: ForeignBorn
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctForeignBorn
+		dataType: double
+		lineageTag: 4546adef-371c-4374-8b1d-1b32ff1b2d82
+		summarizeBy: sum
+		sourceColumn: pctForeignBorn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Naturalized
+		dataType: int64
+		formatString: 0
+		lineageTag: 5aeb4307-7121-4bd4-860a-1331407149c8
+		summarizeBy: sum
+		sourceColumn: Naturalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNaturalized
+		dataType: double
+		lineageTag: 169c90a8-5d94-4284-b13c-427b385ecd60
+		summarizeBy: sum
+		sourceColumn: pctNaturalized
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NonCitizen
+		dataType: int64
+		formatString: 0
+		lineageTag: 207b92ea-d3c4-468b-a4b6-65807c008398
+		summarizeBy: sum
+		sourceColumn: NonCitizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNonCitizen
+		dataType: double
+		lineageTag: 2cecc715-4e6f-4f4a-980c-2f37e9adbcd6
+		summarizeBy: sum
+		sourceColumn: pctNonCitizen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BornOutsideUS
+		dataType: int64
+		formatString: 0
+		lineageTag: e5c59cf3-519d-48ec-9238-48e8807f0e76
+		summarizeBy: sum
+		sourceColumn: BornOutsideUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBornOutsideUS
+		dataType: double
+		lineageTag: 014246fd-7772-4e98-a3e3-c092c9a89e92
+		summarizeBy: sum
+		sourceColumn: pctBornOutsideUS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BornOutsideUSNative
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d75b358-37c0-407e-9110-c0b93870ec24
+		summarizeBy: sum
+		sourceColumn: BornOutsideUSNative
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBornOutsideUSNative
+		dataType: double
+		lineageTag: b627b896-114f-4bfb-8ebc-a2f7c6a41cab
+		summarizeBy: sum
+		sourceColumn: pctBornOutsideUSNative
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NativeEnteredGE2000
+		dataType: int64
+		formatString: 0
+		lineageTag: e39356fb-8b80-4595-b4b2-78ffdf01e963
+		summarizeBy: sum
+		sourceColumn: NativeEnteredGE2000
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNativeEnteredGE2000
+		dataType: double
+		lineageTag: 5b7bfe14-3fa9-49c5-b276-3bdbcef45a5a
+		summarizeBy: sum
+		sourceColumn: pctNativeEnteredGE2000
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NativeEnteredLT2000
+		dataType: int64
+		formatString: 0
+		lineageTag: ffb49f9b-23d7-4bd2-aa61-804caa587507
+		summarizeBy: sum
+		sourceColumn: NativeEnteredLT2000
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNativeEnteredLT2000
+		dataType: double
+		lineageTag: ac52bfe4-4bdf-4f05-af6f-7168aa0057a6
+		summarizeBy: sum
+		sourceColumn: pctNativeEnteredLT2000
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FBEnteredGE2000
+		dataType: int64
+		formatString: 0
+		lineageTag: 5668f6ab-dd0e-4cc8-973b-d8ba7e718120
+		summarizeBy: sum
+		sourceColumn: FBEnteredGE2000
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFBEnteredGE2000
+		dataType: double
+		lineageTag: 215e43a2-ea79-446f-b7bc-57595d0e1267
+		summarizeBy: sum
+		sourceColumn: pctFBEnteredGE2000
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FBEnteredLT2000
+		dataType: int64
+		formatString: 0
+		lineageTag: e2c0ad00-ba58-4fc5-b70f-dd2d3ef6fcf3
+		summarizeBy: sum
+		sourceColumn: FBEnteredLT2000
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFBEnteredLT2000
+		dataType: double
+		lineageTag: fb97e84e-bebd-4425-a4a7-e409e6dbabb9
+		summarizeBy: sum
+		sourceColumn: pctFBEnteredLT2000
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FBMinusSea
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cb0f1db-2217-4758-a3c3-cdb4e64f1116
+		summarizeBy: sum
+		sourceColumn: FBMinusSea
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFBMinusSea
+		dataType: double
+		lineageTag: 51074ea4-ef59-4368-a34e-078d975ec34a
+		summarizeBy: sum
+		sourceColumn: pctFBMinusSea
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FBEurope
+		dataType: int64
+		formatString: 0
+		lineageTag: 39ebf7bd-c8d0-4a41-bb80-a41488b116fe
+		summarizeBy: sum
+		sourceColumn: FBEurope
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFBEurope
+		dataType: double
+		lineageTag: ed4f2d53-ba5b-4f7d-b655-100fd02b902b
+		summarizeBy: sum
+		sourceColumn: pctFBEurope
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FBAsia
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b151d6f-b4a5-474e-bbfa-0c69e01fbc2c
+		summarizeBy: sum
+		sourceColumn: FBAsia
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFBAsia
+		dataType: double
+		lineageTag: 13d4c010-a78c-4b50-af2d-6624711c6263
+		summarizeBy: sum
+		sourceColumn: pctFBAsia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FBAfrica
+		dataType: int64
+		formatString: 0
+		lineageTag: 63498238-bd89-4f9a-999c-9f1800c3c097
+		summarizeBy: sum
+		sourceColumn: FBAfrica
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFBAfrica
+		dataType: double
+		lineageTag: 0ea8172b-1acf-4fb4-a82a-a78d7e4b1ccf
+		summarizeBy: sum
+		sourceColumn: pctFBAfrica
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FBOceania
+		dataType: int64
+		formatString: 0
+		lineageTag: e360c557-3e84-4b7f-9f8f-24482efca1bd
+		summarizeBy: sum
+		sourceColumn: FBOceania
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFBOceania
+		dataType: double
+		lineageTag: 393d5d89-93da-441f-abb1-f11e6b26477d
+		summarizeBy: sum
+		sourceColumn: pctFBOceania
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FBLatinAmerica
+		dataType: int64
+		formatString: 0
+		lineageTag: 8270b309-1f81-42ad-b325-73428d7424f9
+		summarizeBy: sum
+		sourceColumn: FBLatinAmerica
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFBLatinAmerica
+		dataType: double
+		lineageTag: 9dee4223-df8e-49c1-ac12-77e98a07fb27
+		summarizeBy: sum
+		sourceColumn: pctFBLatinAmerica
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FBNorthAmerica
+		dataType: int64
+		formatString: 0
+		lineageTag: ecca23ff-9453-4e37-a9e6-9a792126eb24
+		summarizeBy: sum
+		sourceColumn: FBNorthAmerica
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctFBNorthAmerica
+		dataType: double
+		lineageTag: 2853cb5d-3bcb-4ae1-9287-d524354f86f4
+		summarizeBy: sum
+		sourceColumn: pctFBNorthAmerica
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EnglishOnly
+		dataType: int64
+		formatString: 0
+		lineageTag: ca6fa1a4-234e-417c-a54a-6023b642f6d1
+		summarizeBy: sum
+		sourceColumn: EnglishOnly
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctEnglishOnly
+		dataType: double
+		lineageTag: 405bcfbd-c0de-4049-85ea-20faed493afd
+		summarizeBy: sum
+		sourceColumn: pctEnglishOnly
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OthLang
+		dataType: int64
+		formatString: 0
+		lineageTag: 48d0a9ba-ee8e-4c86-aa13-8b92e7d1e081
+		summarizeBy: sum
+		sourceColumn: OthLang
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOthLang
+		dataType: double
+		lineageTag: d616f47d-45e8-4c59-89c3-01651b05bec5
+		summarizeBy: sum
+		sourceColumn: pctOthLang
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OthLangEnglishLTD
+		dataType: int64
+		formatString: 0
+		lineageTag: 5585c8ce-954d-4ad1-a162-6fe6f289d09f
+		summarizeBy: sum
+		sourceColumn: OthLangEnglishLTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOthLangEnglishLTD
+		dataType: double
+		lineageTag: 39bcf447-c34a-4ac7-ae36-dbe2b434505f
+		summarizeBy: sum
+		sourceColumn: pctOthLangEnglishLTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Spanish
+		dataType: int64
+		formatString: 0
+		lineageTag: e3d0d2a4-ba73-4678-98aa-515e9faba44c
+		summarizeBy: sum
+		sourceColumn: Spanish
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSpanish
+		dataType: double
+		lineageTag: c926676c-ab1b-4367-bdbf-caf5d4906577
+		summarizeBy: sum
+		sourceColumn: pctSpanish
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SpanishEnglishLTD
+		dataType: int64
+		formatString: 0
+		lineageTag: 407c3322-cb02-46fe-86cc-10665f706001
+		summarizeBy: sum
+		sourceColumn: SpanishEnglishLTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctSpanishEnglishLTD
+		dataType: double
+		lineageTag: 58b198fc-333f-4b2e-aac8-545993a5a445
+		summarizeBy: sum
+		sourceColumn: pctSpanishEnglishLTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotHUs
+		dataType: int64
+		formatString: 0
+		lineageTag: e25216c8-0150-4324-9746-d5e223d78eed
+		summarizeBy: sum
+		sourceColumn: TotHUs
+
+		annotation SummarizationSetBy = Automatic
+
+	column OccHUs
+		dataType: int64
+		formatString: 0
+		lineageTag: 228756e9-e65e-489b-a012-578551f72a39
+		summarizeBy: sum
+		sourceColumn: OccHUs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOccHUs
+		dataType: double
+		lineageTag: 859016e9-d3d5-4377-9173-38748e6b9f98
+		summarizeBy: sum
+		sourceColumn: pctOccHUs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OwnerOcc
+		dataType: int64
+		formatString: 0
+		lineageTag: a9cf57b0-2e66-4582-a9bf-6964ddeb5afb
+		summarizeBy: sum
+		sourceColumn: OwnerOcc
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctOwnerOcc
+		dataType: double
+		lineageTag: aeb33eef-53b2-4f87-903d-871529b0cdda
+		summarizeBy: sum
+		sourceColumn: pctOwnerOcc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RenterOcc
+		dataType: int64
+		formatString: 0
+		lineageTag: c8ccce4e-72d7-4381-9bb0-e33e07f6664e
+		summarizeBy: sum
+		sourceColumn: RenterOcc
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctRenterOcc
+		dataType: double
+		lineageTag: 44141f73-7470-403b-a917-25b7f2218674
+		summarizeBy: sum
+		sourceColumn: pctRenterOcc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgOwnerHHSize
+		dataType: double
+		lineageTag: dcaf5fd5-9acb-4fe1-b31c-4e6b70c0ba69
+		summarizeBy: sum
+		sourceColumn: AvgOwnerHHSize
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgRenterHHSize
+		dataType: double
+		lineageTag: bbd190ba-4630-4d52-99b4-4253d0870fd9
+		summarizeBy: sum
+		sourceColumn: AvgRenterHHSize
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VacHUs
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b7c0a6f-77a3-4890-9f1c-15bd129c1788
+		summarizeBy: sum
+		sourceColumn: VacHUs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctVacHUs
+		dataType: double
+		lineageTag: 52d8ac44-98fd-483a-8923-a540ee12fc04
+		summarizeBy: sum
+		sourceColumn: pctVacHUs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VacantForSale
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a58af7f-d299-4844-b918-38503b7374ad
+		summarizeBy: sum
+		sourceColumn: VacantForSale
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctVacantForSale
+		dataType: double
+		lineageTag: d9c23004-1f08-413f-abe4-3450e1b96dbd
+		summarizeBy: sum
+		sourceColumn: pctVacantForSale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VacantForRent
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ba0f27d-7642-4ffa-bd22-65671e68427f
+		summarizeBy: sum
+		sourceColumn: VacantForRent
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctVacantForRent
+		dataType: double
+		lineageTag: 1f8b700c-b00e-4488-a36c-c71f4431a346
+		summarizeBy: sum
+		sourceColumn: pctVacantForRent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VacantSeasonal
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e75c1d0-1349-4c00-b8c3-ffcf35e625b8
+		summarizeBy: sum
+		sourceColumn: VacantSeasonal
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctVacantSeasonal
+		dataType: double
+		lineageTag: 7c15a975-37d3-4188-a1f9-00c5c9c12e64
+		summarizeBy: sum
+		sourceColumn: pctVacantSeasonal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalOwnerUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: 00917767-ec31-4e80-ac23-3faf38f57e40
+		summarizeBy: sum
+		sourceColumn: TotalOwnerUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OwnerVacRate
+		dataType: double
+		lineageTag: 35a5a0b5-8752-44dd-bb53-032e2367eacc
+		summarizeBy: sum
+		sourceColumn: OwnerVacRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalRentalUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: b8a8b933-177d-40ab-b358-e2ac2215f6ee
+		summarizeBy: sum
+		sourceColumn: TotalRentalUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column RenterVacRate
+		dataType: double
+		lineageTag: 39aa67e0-31ce-41cb-a861-4bcf569c61de
+		summarizeBy: sum
+		sourceColumn: RenterVacRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PersonsInOwnerUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: 2aed7f0d-5f91-40ac-b2dc-e26958e7a0b2
+		summarizeBy: sum
+		sourceColumn: PersonsInOwnerUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPersonsInOwnerUnits
+		dataType: double
+		lineageTag: 4d8db414-aef5-4c3c-89f6-55f8237c202a
+		summarizeBy: sum
+		sourceColumn: pctPersonsInOwnerUnits
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PersonsInRenterUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: a98a4c11-3b87-4aff-ad4c-58e3273c034b
+		summarizeBy: sum
+		sourceColumn: PersonsInRenterUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPersonsInRenterUnits
+		dataType: double
+		lineageTag: 20b5697b-a6f8-4989-a6ea-51c9968a129a
+		summarizeBy: sum
+		sourceColumn: pctPersonsInRenterUnits
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Units1
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a41f47d-e792-4144-9601-2ebe64514e98
+		summarizeBy: sum
+		sourceColumn: Units1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnits1
+		dataType: double
+		lineageTag: 08da4c96-5dea-4fe7-8165-42002b784631
+		summarizeBy: sum
+		sourceColumn: pctUnits1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Units1Detached
+		dataType: int64
+		formatString: 0
+		lineageTag: cd787557-8e47-4380-9c04-0ec696fd86b9
+		summarizeBy: sum
+		sourceColumn: Units1Detached
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnits1Detached
+		dataType: double
+		lineageTag: 8eb518e4-2b32-4796-8c44-d5f567c84f2c
+		summarizeBy: sum
+		sourceColumn: pctUnits1Detached
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Units1Attached
+		dataType: int64
+		formatString: 0
+		lineageTag: c7a75bc8-cf93-4052-8531-d654dc89f168
+		summarizeBy: sum
+		sourceColumn: Units1Attached
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnits1Attached
+		dataType: double
+		lineageTag: 2da0f234-01c7-40ce-81f9-e051b718ffec
+		summarizeBy: sum
+		sourceColumn: pctUnits1Attached
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Units2
+		dataType: int64
+		formatString: 0
+		lineageTag: da0c6738-b85d-4e88-a46e-bf31a90febdb
+		summarizeBy: sum
+		sourceColumn: Units2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnits2
+		dataType: double
+		lineageTag: bf24896b-bf2c-47ec-9bef-8be4ea554ae1
+		summarizeBy: sum
+		sourceColumn: pctUnits2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Units3_4
+		dataType: int64
+		formatString: 0
+		lineageTag: 225e20ec-e9b3-47b3-9c6d-3024ded090cd
+		summarizeBy: sum
+		sourceColumn: Units3_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnits3_4
+		dataType: double
+		lineageTag: a7c62eba-8380-4226-bf13-a3c08adc9bb3
+		summarizeBy: sum
+		sourceColumn: pctUnits3_4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Units5_9
+		dataType: int64
+		formatString: 0
+		lineageTag: dcbdf3a7-05ad-4508-a579-23f9dd1ec608
+		summarizeBy: sum
+		sourceColumn: Units5_9
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnits5_9
+		dataType: double
+		lineageTag: 1350e8f9-0327-4f5a-8959-57e86d3fafd0
+		summarizeBy: sum
+		sourceColumn: pctUnits5_9
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Units10_19
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ba4c50a-2a7f-4c6c-8bb7-b7f4dbdf4635
+		summarizeBy: sum
+		sourceColumn: Units10_19
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnits10_19
+		dataType: double
+		lineageTag: 27f322fc-0c26-4534-ba84-2e3427a27b42
+		summarizeBy: sum
+		sourceColumn: pctUnits10_19
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Units20up
+		dataType: int64
+		formatString: 0
+		lineageTag: a2447c09-3d5d-46f2-b8b2-06cb1e2afea2
+		summarizeBy: sum
+		sourceColumn: Units20up
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctUnits20up
+		dataType: double
+		lineageTag: 647cf85f-b225-4e42-ac0e-516d27192568
+		summarizeBy: sum
+		sourceColumn: pctUnits20up
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MobileHomes
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f28edbb-757e-4edd-bece-99cee5d4da15
+		summarizeBy: sum
+		sourceColumn: MobileHomes
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMobileHomes
+		dataType: double
+		lineageTag: f1168259-dfca-4470-836c-83b96468cdb4
+		summarizeBy: sum
+		sourceColumn: pctMobileHomes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BoatRV
+		dataType: int64
+		formatString: 0
+		lineageTag: 89c24334-fb5a-424a-a776-2bad620bca87
+		summarizeBy: sum
+		sourceColumn: BoatRV
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBoatRV
+		dataType: double
+		lineageTag: e3d0e055-661b-4568-a7f7-5c7e2b5ad709
+		summarizeBy: sum
+		sourceColumn: pctBoatRV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MobileHomesPerK
+		dataType: int64
+		formatString: 0
+		lineageTag: f9f54be4-fb1a-4c5d-a7a5-90923d01817d
+		summarizeBy: sum
+		sourceColumn: MobileHomesPerK
+
+		annotation SummarizationSetBy = Automatic
+
+	column Built2010orLater
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cecebf7-c3de-4bf0-8d55-41bd21466d45
+		summarizeBy: sum
+		sourceColumn: Built2010orLater
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBuilt2010orLater
+		dataType: double
+		lineageTag: ea4709ee-8260-471a-9d0d-69a8653fc5b8
+		summarizeBy: sum
+		sourceColumn: pctBuilt2010orLater
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Built2000_2009
+		dataType: int64
+		formatString: 0
+		lineageTag: 69c9782a-a94c-483e-9a47-f217d43e8eb2
+		summarizeBy: sum
+		sourceColumn: Built2000_2009
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBuilt2000_2009
+		dataType: double
+		lineageTag: 544ace9d-b963-4480-9838-fa100f314a45
+		summarizeBy: sum
+		sourceColumn: pctBuilt2000_2009
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Built1990_1999
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dc02609-1e04-4d14-a02e-702f2a96e5a2
+		summarizeBy: sum
+		sourceColumn: Built1990_1999
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBuilt1990_1999
+		dataType: double
+		lineageTag: 66782482-5b28-40d3-b2d3-92b72ff73c87
+		summarizeBy: sum
+		sourceColumn: pctBuilt1990_1999
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Built1980_1989
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e0c5db9-1b0d-45a5-9be0-7633427b34e8
+		summarizeBy: sum
+		sourceColumn: Built1980_1989
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBuilt1980_1989
+		dataType: double
+		lineageTag: 0fa6cf49-95bf-47d1-a0fb-2a1828673e19
+		summarizeBy: sum
+		sourceColumn: pctBuilt1980_1989
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Built1970_1979
+		dataType: int64
+		formatString: 0
+		lineageTag: d5bb7fdd-c235-4056-90b5-4079039668f6
+		summarizeBy: sum
+		sourceColumn: Built1970_1979
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBuilt1970_1979
+		dataType: double
+		lineageTag: 8e015a35-7931-4776-b87a-99cf7a8f9d68
+		summarizeBy: sum
+		sourceColumn: pctBuilt1970_1979
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Built1960_1969
+		dataType: int64
+		formatString: 0
+		lineageTag: d0d4fc38-ee1a-4595-b443-d438f330f166
+		summarizeBy: sum
+		sourceColumn: Built1960_1969
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBuilt1960_1969
+		dataType: double
+		lineageTag: 087dec40-7714-4984-8bf7-2543d5fe1602
+		summarizeBy: sum
+		sourceColumn: pctBuilt1960_1969
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Built1950_1959
+		dataType: int64
+		formatString: 0
+		lineageTag: 1172fa61-3f47-4765-83a8-9a623f2b893d
+		summarizeBy: sum
+		sourceColumn: Built1950_1959
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBuilt1950_1959
+		dataType: double
+		lineageTag: 48603f5b-10aa-4632-8e15-f5b0198a71a6
+		summarizeBy: sum
+		sourceColumn: pctBuilt1950_1959
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Built1940_1949
+		dataType: int64
+		formatString: 0
+		lineageTag: 35faddfb-52ef-4544-bfb7-e6177385fa1a
+		summarizeBy: sum
+		sourceColumn: Built1940_1949
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBuilt1940_1949
+		dataType: double
+		lineageTag: 0a3e1814-0333-40e0-8fee-a43310ae2c51
+		summarizeBy: sum
+		sourceColumn: pctBuilt1940_1949
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BuiltBefore1940
+		dataType: int64
+		formatString: 0
+		lineageTag: e33e45b4-aabf-44c7-82a6-df3c580b8ab6
+		summarizeBy: sum
+		sourceColumn: BuiltBefore1940
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctBuiltBefore1940
+		dataType: double
+		lineageTag: 3794a7e8-23b2-4e0e-9f26-be1ea2241b2b
+		summarizeBy: sum
+		sourceColumn: pctBuiltBefore1940
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MovedIn2010orLater
+		dataType: int64
+		formatString: 0
+		lineageTag: 38db03a7-b96f-463c-a0b2-ea6041cf6ce9
+		summarizeBy: sum
+		sourceColumn: MovedIn2010orLater
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMovedIn2010orLater
+		dataType: double
+		lineageTag: deebc035-c98b-45b4-8a3e-7d8802462788
+		summarizeBy: sum
+		sourceColumn: pctMovedIn2010orLater
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MovedIn2000_2009
+		dataType: int64
+		formatString: 0
+		lineageTag: 6538a0ab-6cb7-41c2-bb44-e4f455cc9492
+		summarizeBy: sum
+		sourceColumn: MovedIn2000_2009
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMovedIn2000_2009
+		dataType: double
+		lineageTag: d154a7a9-91db-48aa-b492-f8135e116422
+		summarizeBy: sum
+		sourceColumn: pctMovedIn2000_2009
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MovedIn1990_1999
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a97d362-ace9-4993-a0ac-ac76f1839e31
+		summarizeBy: sum
+		sourceColumn: MovedIn1990_1999
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMovedIn1990_1999
+		dataType: double
+		lineageTag: 8e7e79b7-fb5a-4124-8355-7c03b4988a19
+		summarizeBy: sum
+		sourceColumn: pctMovedIn1990_1999
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MovedIn1980_1989
+		dataType: int64
+		formatString: 0
+		lineageTag: b9b69f0d-9d34-42a6-ab3f-dd67313b6c6a
+		summarizeBy: sum
+		sourceColumn: MovedIn1980_1989
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMovedIn1980_1989
+		dataType: double
+		lineageTag: 7df20f81-d94b-4ba3-9ecd-28d7b94b255c
+		summarizeBy: sum
+		sourceColumn: pctMovedIn1980_1989
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MovedIn1970_1979
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d5c331b-443f-4757-b862-6ac44026b922
+		summarizeBy: sum
+		sourceColumn: MovedIn1970_1979
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMovedIn1970_1979
+		dataType: double
+		lineageTag: b015ba80-733b-4b59-8e3f-b0f660997694
+		summarizeBy: sum
+		sourceColumn: pctMovedIn1970_1979
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MovedInBefore1969
+		dataType: int64
+		formatString: 0
+		lineageTag: f286226d-35e4-427e-a3ff-c960a1d048b8
+		summarizeBy: sum
+		sourceColumn: MovedInBefore1969
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctMovedInBefore1969
+		dataType: double
+		lineageTag: 61ecb181-4f03-4352-8733-8159e95d8d92
+		summarizeBy: sum
+		sourceColumn: pctMovedInBefore1969
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NoVehicles
+		dataType: int64
+		formatString: 0
+		lineageTag: bfe95db9-37de-4f22-9b34-953073ca09b6
+		summarizeBy: sum
+		sourceColumn: NoVehicles
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNoVehicles
+		dataType: double
+		lineageTag: 7bdb1267-0768-4881-9d08-5ad7d46cdc15
+		summarizeBy: sum
+		sourceColumn: pctNoVehicles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Vehicles1
+		dataType: int64
+		formatString: 0
+		lineageTag: ab797b3d-399d-41a5-a4fe-bb7f8068662f
+		summarizeBy: sum
+		sourceColumn: Vehicles1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctVehicles1
+		dataType: double
+		lineageTag: 4b242378-0e91-4ad6-b587-1f145d1945d5
+		summarizeBy: sum
+		sourceColumn: pctVehicles1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Vehicles2
+		dataType: int64
+		formatString: 0
+		lineageTag: dcb70a61-9577-4fc4-b1c7-47998c0e94ac
+		summarizeBy: sum
+		sourceColumn: Vehicles2
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctVehicles2
+		dataType: double
+		lineageTag: 60c24b3a-d8a7-4daf-b79c-cbed32055e86
+		summarizeBy: sum
+		sourceColumn: pctVehicles2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VehiclesGE3
+		dataType: int64
+		formatString: 0
+		lineageTag: 745366cc-eb75-46dd-b083-23d8d794d9a5
+		summarizeBy: sum
+		sourceColumn: VehiclesGE3
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctVehiclesGE3
+		dataType: double
+		lineageTag: f178c1b3-7b47-40b8-8905-810ef7603299
+		summarizeBy: sum
+		sourceColumn: pctVehiclesGE3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHFUtilGas
+		dataType: int64
+		formatString: 0
+		lineageTag: 7de0a87d-98aa-442c-9110-90410ef1bf20
+		summarizeBy: sum
+		sourceColumn: HHFUtilGas
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHFUtilGas
+		dataType: double
+		lineageTag: b4083849-8635-44f9-a9c4-21c692c537f8
+		summarizeBy: sum
+		sourceColumn: pctHHFUtilGas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHFLPGas
+		dataType: int64
+		formatString: 0
+		lineageTag: 13872cc8-89ab-4578-92f3-9e41256d4331
+		summarizeBy: sum
+		sourceColumn: HHFLPGas
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHFLPGas
+		dataType: double
+		lineageTag: 1a0597b8-30cb-49ed-8c48-fa9202be9b5f
+		summarizeBy: sum
+		sourceColumn: pctHHFLPGas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHFElectric
+		dataType: int64
+		formatString: 0
+		lineageTag: b87cd75d-fff1-49d5-a600-d22ce6904f06
+		summarizeBy: sum
+		sourceColumn: HHFElectric
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHFElectric
+		dataType: double
+		lineageTag: 9f1e2c85-1637-49d8-b98a-ce47740cd77e
+		summarizeBy: sum
+		sourceColumn: pctHHFElectric
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHFKerosene
+		dataType: int64
+		formatString: 0
+		lineageTag: 431849ad-b37a-43ad-a101-627110813afd
+		summarizeBy: sum
+		sourceColumn: HHFKerosene
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHFKerosene
+		dataType: double
+		lineageTag: 99421341-eb92-420f-ac91-fe16ae5d2b4b
+		summarizeBy: sum
+		sourceColumn: pctHHFKerosene
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHFCoal
+		dataType: int64
+		formatString: 0
+		lineageTag: b00934c0-6309-469f-b871-bd4ff2d76d50
+		summarizeBy: sum
+		sourceColumn: HHFCoal
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHFCoal
+		dataType: double
+		lineageTag: 1b1c7b9d-04c5-48fc-afc3-4080a39405b9
+		summarizeBy: sum
+		sourceColumn: pctHHFCoal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHFWood
+		dataType: int64
+		formatString: 0
+		lineageTag: e255ee1e-f55f-4d81-bfd0-537945d51aaf
+		summarizeBy: sum
+		sourceColumn: HHFWood
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHFWood
+		dataType: double
+		lineageTag: baf3627b-2c3c-41d4-9d19-1c03a220a3bd
+		summarizeBy: sum
+		sourceColumn: pctHHFWood
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHFSolar
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fe6a1cc-a1b2-4653-87f2-15f565f3676b
+		summarizeBy: sum
+		sourceColumn: HHFSolar
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHFSolar
+		dataType: double
+		lineageTag: e9711ade-f2ad-4d23-863c-cf98b509e0f7
+		summarizeBy: sum
+		sourceColumn: pctHHFSolar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHFOther
+		dataType: int64
+		formatString: 0
+		lineageTag: 8eea2ebf-2fb5-492d-b1a6-a215c8a63cfd
+		summarizeBy: sum
+		sourceColumn: HHFOther
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHFOther
+		dataType: double
+		lineageTag: f97bb18e-2683-4f08-97c2-6cdeb3f9c845
+		summarizeBy: sum
+		sourceColumn: pctHHFOther
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HHFNoFuel
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d1d55be-1b03-4022-b714-92e445791cf9
+		summarizeBy: sum
+		sourceColumn: HHFNoFuel
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHHFNoFuel
+		dataType: double
+		lineageTag: 952b0e0b-634b-490f-8135-c811c86f044b
+		summarizeBy: sum
+		sourceColumn: pctHHFNoFuel
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NoPlumbing
+		dataType: int64
+		formatString: 0
+		lineageTag: 347361f3-334d-4b1b-901f-bd25f81e1f65
+		summarizeBy: sum
+		sourceColumn: NoPlumbing
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNoPlumbing
+		dataType: double
+		lineageTag: 4866e6d7-bb9b-4a7d-aa89-d178b792ab84
+		summarizeBy: sum
+		sourceColumn: pctNoPlumbing
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NoKitchen
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d36671b-a20b-49f4-acd7-e46ff6e2ed16
+		summarizeBy: sum
+		sourceColumn: NoKitchen
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNoKitchen
+		dataType: double
+		lineageTag: b512cf8c-ac98-4015-8206-64fdbb4c0664
+		summarizeBy: sum
+		sourceColumn: pctNoKitchen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NoPhone
+		dataType: int64
+		formatString: 0
+		lineageTag: 76338873-13f2-423d-924c-9fab4e216a03
+		summarizeBy: sum
+		sourceColumn: NoPhone
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNoPhone
+		dataType: double
+		lineageTag: dc4aa674-a3dd-447a-b9ef-73a9eac2becf
+		summarizeBy: sum
+		sourceColumn: pctNoPhone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PersonsPerRoomLow
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a87d343-7af8-4d19-8119-58584cecf176
+		summarizeBy: sum
+		sourceColumn: PersonsPerRoomLow
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPersonsPerRoomLow
+		dataType: double
+		lineageTag: b248d4aa-4728-4048-94e3-c6eb2f405732
+		summarizeBy: sum
+		sourceColumn: pctPersonsPerRoomLow
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PersonsPerRoomMedium
+		dataType: int64
+		formatString: 0
+		lineageTag: eb545ded-5253-4d91-a959-9c32965a5ecd
+		summarizeBy: sum
+		sourceColumn: PersonsPerRoomMedium
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPersonsPerRoomMedium
+		dataType: double
+		lineageTag: b3579bb1-daca-4545-b306-f01a7c6f2a89
+		summarizeBy: sum
+		sourceColumn: pctPersonsPerRoomMedium
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PersonsPerRoomHigh
+		dataType: int64
+		formatString: 0
+		lineageTag: 0de1290e-8d5c-4f33-b5a1-f50d89e7d3f8
+		summarizeBy: sum
+		sourceColumn: PersonsPerRoomHigh
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctPersonsPerRoomHigh
+		dataType: double
+		lineageTag: 4c452699-8619-43c7-8026-963b55870336
+		summarizeBy: sum
+		sourceColumn: pctPersonsPerRoomHigh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HvalUnder50
+		dataType: int64
+		formatString: 0
+		lineageTag: eb35abca-e071-4b8d-8d50-12e16abc347c
+		summarizeBy: sum
+		sourceColumn: HvalUnder50
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHvalUnder50
+		dataType: double
+		lineageTag: 2abbc1cc-23b8-4419-bdf7-f48e441ea381
+		summarizeBy: sum
+		sourceColumn: pctHvalUnder50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hval50
+		dataType: int64
+		formatString: 0
+		lineageTag: 5363b3c8-25cf-476e-b32a-9d9361091742
+		summarizeBy: sum
+		sourceColumn: Hval50
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHval50
+		dataType: double
+		lineageTag: f65816a7-fd86-4994-a1c6-dc30d2cfa80a
+		summarizeBy: sum
+		sourceColumn: pctHval50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hval100
+		dataType: int64
+		formatString: 0
+		lineageTag: 40dd00ee-04f3-4670-b17f-30242f4ed52f
+		summarizeBy: sum
+		sourceColumn: Hval100
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHval100
+		dataType: double
+		lineageTag: 0cf09f7f-8dbb-442b-8823-92ada8d4aef1
+		summarizeBy: sum
+		sourceColumn: pctHval100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hval150
+		dataType: int64
+		formatString: 0
+		lineageTag: 377e0edd-279c-4b90-9b10-a07f6350d20c
+		summarizeBy: sum
+		sourceColumn: Hval150
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHval150
+		dataType: double
+		lineageTag: b345e044-ab54-458f-bab1-a026052182aa
+		summarizeBy: sum
+		sourceColumn: pctHval150
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hval200
+		dataType: int64
+		formatString: 0
+		lineageTag: acd99222-54ed-4549-a865-2bb392c742cf
+		summarizeBy: sum
+		sourceColumn: Hval200
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHval200
+		dataType: double
+		lineageTag: 01606760-ef27-48b5-8976-be4f258f9f7c
+		summarizeBy: sum
+		sourceColumn: pctHval200
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hval300
+		dataType: int64
+		formatString: 0
+		lineageTag: e8e83092-051f-48b7-85bb-43010f162595
+		summarizeBy: sum
+		sourceColumn: Hval300
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHval300
+		dataType: double
+		lineageTag: 5c854c0d-c85e-452a-8b68-5d3fec53b6e1
+		summarizeBy: sum
+		sourceColumn: pctHval300
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hval500
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b4abbfe-a689-4117-974f-97b1fb11802c
+		summarizeBy: sum
+		sourceColumn: Hval500
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHval500
+		dataType: double
+		lineageTag: 38ed3bee-dacf-426d-a61e-fc6a425e7d19
+		summarizeBy: sum
+		sourceColumn: pctHval500
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HvalOverMillion
+		dataType: int64
+		formatString: 0
+		lineageTag: 411630f0-12f2-406d-9b3d-c3cd8d3e2beb
+		summarizeBy: sum
+		sourceColumn: HvalOverMillion
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHvalOverMillion
+		dataType: double
+		lineageTag: ba978835-e79e-49f4-80ad-9b6544bc6a97
+		summarizeBy: sum
+		sourceColumn: pctHvalOverMillion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianHValue
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: abf42b72-2370-49ec-989c-443a0b7fe9f8
+		summarizeBy: sum
+		sourceColumn: MedianHValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column AvgHValue
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: b34aed0e-6fb5-4be3-957b-e1442a325739
+		summarizeBy: sum
+		sourceColumn: AvgHValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column HUsMort
+		dataType: int64
+		formatString: 0
+		lineageTag: 71e425c2-53bc-4b72-9b29-1196716fdb7a
+		summarizeBy: sum
+		sourceColumn: HUsMort
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHUsMort
+		dataType: double
+		lineageTag: a2daf5a5-983e-4fa2-951d-50d38141b151
+		summarizeBy: sum
+		sourceColumn: pctHUsMort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HUsMortOver30Pct
+		dataType: int64
+		formatString: 0
+		lineageTag: f50fd690-54ca-4c1f-acdf-75cd399e7315
+		summarizeBy: sum
+		sourceColumn: HUsMortOver30Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHUsMortOver30Pct
+		dataType: double
+		lineageTag: da184cd0-9244-460b-9eae-78e9fba359d8
+		summarizeBy: sum
+		sourceColumn: pctHUsMortOver30Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianOwnerCostsMort
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: a9670c25-99b8-48a2-9c12-e14a1fb25cf1
+		summarizeBy: sum
+		sourceColumn: MedianOwnerCostsMort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column HUsNoMort
+		dataType: int64
+		formatString: 0
+		lineageTag: d4f1f1ed-c9e3-4f4f-83f8-a2e69f73e340
+		summarizeBy: sum
+		sourceColumn: HUsNoMort
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHUsNoMort
+		dataType: double
+		lineageTag: 1a112598-5b77-40e0-b205-ef4bafd49c90
+		summarizeBy: sum
+		sourceColumn: pctHUsNoMort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HUsNoMortOver30Pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dff9f3f-156e-4ffa-a348-ae40dc9fc73d
+		summarizeBy: sum
+		sourceColumn: HUsNoMortOver30Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctHUsNoMortOver30Pct
+		dataType: double
+		lineageTag: 916ca7e7-6375-42ec-9ed8-966b85ca16ea
+		summarizeBy: sum
+		sourceColumn: pctHUsNoMortOver30Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianOwnerCostsNoMort
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 9d719e89-b4ea-4170-80f6-474f383e90d9
+		summarizeBy: sum
+		sourceColumn: MedianOwnerCostsNoMort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column CashRenter
+		dataType: int64
+		formatString: 0
+		lineageTag: ce946d93-73ac-4420-bfc4-9e51096769b7
+		summarizeBy: sum
+		sourceColumn: CashRenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctCashRenter
+		dataType: double
+		lineageTag: ac1de90a-68cc-4deb-8ed4-c3fdd9ae413f
+		summarizeBy: sum
+		sourceColumn: pctCashRenter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NoCashRenter
+		dataType: int64
+		formatString: 0
+		lineageTag: 885c343a-499b-4906-93f0-a2bad0d502db
+		summarizeBy: sum
+		sourceColumn: NoCashRenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctNoCashRenter
+		dataType: double
+		lineageTag: 768dc92a-a2b1-4b71-a50c-e05d607caaf5
+		summarizeBy: sum
+		sourceColumn: pctNoCashRenter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedianGrossRent
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: fb437cb4-8dd2-4aed-913e-168f8d6a9a85
+		summarizeBy: sum
+		sourceColumn: MedianGrossRent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column AvgGrossRent
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 8fb276c1-be01-4349-94eb-d0e8b29a4ccb
+		summarizeBy: sum
+		sourceColumn: AvgGrossRent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column CashRenterOver30Pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d254039-107c-43b4-9ee9-1c45deed7ef2
+		summarizeBy: sum
+		sourceColumn: CashRenterOver30Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctCashRenterOver30Pct
+		dataType: double
+		lineageTag: a4c1a4a9-57f9-4ebc-854f-9ca747aef5c0
+		summarizeBy: sum
+		sourceColumn: pctCashRenterOver30Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CashRenterOver750
+		dataType: int64
+		formatString: 0
+		lineageTag: 55452d76-59d6-4fbc-be2c-202d6336b9bc
+		summarizeBy: sum
+		sourceColumn: CashRenterOver750
+
+		annotation SummarizationSetBy = Automatic
+
+	column pctCashRenterOver750
+		dataType: double
+		lineageTag: cc07e2fe-182f-416b-aa2f-0323ef4fc0e5
+		summarizeBy: sum
+		sourceColumn: pctCashRenterOver750
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ZipCensus = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "SQLBook"),
+				    dbo_ZipCensus = Source{[Schema="dbo",Item="ZipCensus"]}[Data]
+				in
+				    dbo_ZipCensus
+

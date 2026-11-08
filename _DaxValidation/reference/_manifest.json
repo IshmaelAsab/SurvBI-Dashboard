@@ -1,0 +1,128 @@
+{
+  "files": {
+    "R01_overall.csv": {
+      "query": "R01_overall.dax",
+      "query_sha256": "b1075a3992dad3dc8f967303a61d4857ac60e6fd4fb7db49dbac5bfd75e10c3f",
+      "rows": 1,
+      "sha256": "fa9e09e62cbb3e809798c49ce43625b55e4733025a19861c1a9c8886e2aa5a97",
+      "extracted_utc": "2026-11-08T16:24:16+00:00",
+      "seconds": 3.6
+    },
+    "R02_by_year.csv": {
+      "query": "R02_by_year.dax",
+      "query_sha256": "49e08beaec68ab5882f0c2506e728d5ce8dc0b81fbf912f3fa6240683b0e4413",
+      "rows": 6,
+      "sha256": "2ef44f85168b2b256e67f1c8d7aceeae32b08e17b0065abcc7267af2143f68f9",
+      "extracted_utc": "2026-11-08T16:24:20+00:00",
+      "seconds": 4.6
+    },
+    "R03_by_month.csv": {
+      "query": "R03_by_month.dax",
+      "query_sha256": "d7fee56c3bd33ced41d0ee39e4f87638ef3969276df2a99f2a3b1445feba2884",
+      "rows": 38,
+      "sha256": "6467f231c14268b8f825b61102f8e53f058723b90fc1ab50b8d10a598638b577",
+      "extracted_utc": "2026-11-08T16:24:46+00:00",
+      "seconds": 25.2
+    },
+    "R04_by_segment.csv": {
+      "query": "R04_by_segment.dax",
+      "query_sha256": "11061a12d4fc1226bbd717ba477fb6b655d90e88964073da421d5db06ddbb4b4",
+      "rows": 36,
+      "sha256": "3d16716ee37059df49fae60f802f6910c0e34a128dda17fb34d5f9a9f1a2e11f",
+      "extracted_utc": "2026-11-08T16:24:49+00:00",
+      "seconds": 3.0
+    },
+    "R05_by_feeband_cohort_stoptype.csv": {
+      "query": "R05_by_feeband_cohort_stoptype.dax",
+      "query_sha256": "7664b74c42a86be07c1f39db3519d0d20780f41a09aa318e152dad7e32bad259",
+      "rows": 144,
+      "sha256": "bfdd8a810002e466eeceae2bf21ca92bb6867d7e1d19dd5847937d4de004992c",
+      "extracted_utc": "2026-11-08T16:24:51+00:00",
+      "seconds": 2.1
+    },
+    "R06_by_tenure.csv": {
+      "query": "R06_by_tenure.dax",
+      "query_sha256": "bfbe27e6e48994c7774fccbae179f290234f5e8b1568bc172a755f628f1611f2",
+      "rows": 104,
+      "sha256": "d7cc084126d19965eda2df4973781c6182279f72e1ffa5fb15e164774cfb071c",
+      "extracted_utc": "2026-11-08T16:25:31+00:00",
+      "seconds": 40.2
+    },
+    "R07_tenure_market_window.csv": {
+      "query": "R07_tenure_market_window.dax",
+      "query_sha256": "be857fc2f6e0d5e4376272085ef209b1bb1a8f928e8ee886623a082e4b4d50ff",
+      "rows": 285,
+      "sha256": "1fbefbba775007c4326ae4f204b38ce7773bb0a4fbf9c02676d2bfbbe9200bc8",
+      "extracted_utc": "2026-11-08T16:25:42+00:00",
+      "seconds": 11.4
+    },
+    "R08_band_market_channel.csv": {
+      "query": "R08_band_market_channel.dax",
+      "query_sha256": "500c1ffa46a4a1833dd78c3026f4b3931a3d9be0a43784ef16b01b66e5be5819",
+      "rows": 72,
+      "sha256": "666405210fac0dbb2b2b3c5ba3cd61c4d1a75771f5f9f3bfac3e0b96269dce06",
+      "extracted_utc": "2026-11-08T16:25:45+00:00",
+      "seconds": 2.4
+    },
+    "R09_group_window.csv": {
+      "query": "R09_group_window.dax",
+      "query_sha256": "40b9ce26c200c1d293b244a562aadea202bc9c5dfaf4245f0783858d77fc2dfa",
+      "rows": 175,
+      "sha256": "4defdb1a24a9a380fa0bf4f6a0cfc45fb96a41c87e789c17944903d204162b61",
+      "extracted_utc": "2026-11-08T16:25:47+00:00",
+      "seconds": 2.7
+    },
+    "R10_group_tenure.csv": {
+      "query": "R10_group_tenure.dax",
+      "query_sha256": "e0b1dd96f024d91cc8673d2c466c665a3288f4164d37626428dd50e50214a6d3",
+      "rows": 627,
+      "sha256": "844496ea64a70a41efe4af6a40b8a245ad0d144952d2870baed0479856755f4a",
+      "extracted_utc": "2026-11-08T16:25:55+00:00",
+      "seconds": 7.3
+    },
+    "R11_parameters.csv": {
+      "query": "R11_parameters.dax",
+      "query_sha256": "d4c0d475db78a6fd2d21dfe34c520c535ea62474609be38abe7898f316a73591",
+      "rows": 160,
+      "sha256": "39c507c993f2ed1a36f81b3ddd4824fbdbb8af889c05374ca9fecd62775390b1",
+      "extracted_utc": "2026-11-08T16:25:56+00:00",
+      "seconds": 1.7
+    },
+    "R12_min_at_risk_and_text.csv": {
+      "query": "R12_min_at_risk_and_text.dax",
+      "query_sha256": "ffb8707ec16cdcf5c21770917f4a49e70b276f1df4178feed258631636b0f7eb",
+      "rows": 90,
+      "sha256": "9957704371a362ef91474d1443f33d53d7a127298a41178689be0baa59c37983",
+      "extracted_utc": "2026-11-08T16:25:58+00:00",
+      "seconds": 1.7
+    },
+    "R00_table_totals.csv": {
+      "query": "R00_table_totals.dax",
+      "query_sha256": "47cbf330c063326f66447fdbad2228a9f16fc4d6d3000d4bb8583b14e78aa675",
+      "rows": 18,
+      "sha256": "8e0813a4c4569c3e8558e4fe3067f99a5cd400f7437c3a21de15a42adafc4edd",
+      "extracted_utc": "2026-11-08T16:24:12+00:00",
+      "seconds": 5.0
+    },
+    "R13_subscriber_analytics.csv": {
+      "query": "R13_subscriber_analytics.dax",
+      "query_sha256": "4a68c4021baaea553740497733d49a76448d67e4e9dc63eb10749b5831d5118f",
+      "rows": 11,
+      "sha256": "870337064f05f9859376e5d6f2891629e711111fbf710241aa18a3ad8c30b500",
+      "extracted_utc": "2026-11-08T16:26:00+00:00",
+      "seconds": 1.8
+    },
+    "R14_forecast_verdicts.csv": {
+      "query": "R14_forecast_verdicts.dax",
+      "query_sha256": "7d1e3630604e178bc9f55b0b28ff3dfdea9f5adf9d10afcbaaee2e61fbf27621",
+      "rows": 4,
+      "sha256": "ecdad926a780937c794d755a5c2c8474fdbeb9816e85fe839e301d1a267ca93e",
+      "extracted_utc": "2026-11-08T16:26:01+00:00",
+      "seconds": 1.5
+    }
+  },
+  "model_tmdl": "SurvBIDashboard.SemanticModel\\definition\\tables\\_Measures.tmdl",
+  "model_tmdl_sha256": "957b61af1bc68ccb3f385c840bee8299b03ae22bf5b9d8a7bc5c5169425b9243",
+  "measure_count": 131,
+  "source": "Power BI Desktop via DAX Studio dscmd"
+}

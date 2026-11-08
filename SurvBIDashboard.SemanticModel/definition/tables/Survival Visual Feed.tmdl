@@ -1,0 +1,69 @@
+/// Weighted rows for the custom survival visual (window 'All', 30.4-day months). Filter to one GroupDim per visual; SubscriberCount is the row weight.
+table 'Survival Visual Feed'
+	lineageTag: 1ac62c4b-49ed-4636-84d0-9df2116b0437
+
+	/// Row key for the visual's ID role.
+	column FeedRowId
+		dataType: int64
+		lineageTag: eb33b619-22b1-4271-90e1-b241091f280f
+		summarizeBy: none
+		sourceColumn: FeedRowId
+
+	column GroupDim
+		dataType: string
+		lineageTag: 133ce2b2-c308-401f-a43c-ce9f8d35bacd
+		sourceColumn: GroupDim
+
+	column GroupMember
+		dataType: string
+		lineageTag: 4922eab2-4f64-44f5-9d6f-99a063b3ce57
+		sourceColumn: GroupMember
+
+	column GroupKey
+		dataType: string
+		isHidden
+		lineageTag: 73fc1f6a-82e1-47b9-b939-f7f75ff9b835
+		sourceColumn: GroupKey
+
+	/// Delayed-entry month (left truncation).
+	column EntryMonth
+		dataType: int64
+		lineageTag: 20898b24-9010-4f4b-9cae-0da4f9eaf99e
+		summarizeBy: none
+		sourceColumn: EntryMonth
+
+	column TenureMonth
+		dataType: int64
+		lineageTag: 75edafb6-0772-4724-bf59-efc68b444879
+		summarizeBy: none
+		sourceColumn: TenureMonth
+
+	column StopFlag
+		dataType: int64
+		lineageTag: d6b2084a-6dbe-4af5-abe5-d9356d615bbf
+		summarizeBy: none
+		sourceColumn: StopFlag
+
+	column StopStatus
+		dataType: string
+		lineageTag: 055eb95f-3696-4d6e-a508-ba3bfdff139a
+		sourceColumn: StopStatus
+
+	/// Number of subscribers represented by the row (weight).
+	column SubscriberCount
+		dataType: int64
+		lineageTag: 2e1c6e3b-9abc-4456-988c-9b6ba74cae03
+		summarizeBy: sum
+		sourceColumn: SubscriberCount
+
+	partition 'Survival Visual Feed' = m
+		mode: import
+		source =
+				let
+				    // Validated Python output (decision D12): _PythonNotebook\outputs\model, built by Notebook 13 from data\raw
+				    Source = Parquet.Document(File.Contents(DataFolder & "\model\survival_visual_feed.parquet")),
+				    Selected = Table.SelectColumns(Source, {"FeedRowId", "GroupDim", "GroupMember", "GroupKey", "EntryMonth", "TenureMonth", "StopFlag", "StopStatus", "SubscriberCount"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"FeedRowId", Int64.Type}, {"GroupDim", type text}, {"GroupMember", type text}, {"GroupKey", type text}, {"EntryMonth", Int64.Type}, {"TenureMonth", Int64.Type}, {"StopFlag", Int64.Type}, {"StopStatus", type text}, {"SubscriberCount", Int64.Type}})
+				in
+				    Typed
+

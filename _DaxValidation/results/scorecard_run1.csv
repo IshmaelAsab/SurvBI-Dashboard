@@ -1,0 +1,109 @@
+measure,displayFolder,isHidden,checks,passed,max_abs_diff,max_rel_diff,queries,pass_rate,covered,status,nonblank_checks
+Involuntary Stops,01 Base Performance,False,7,1,0.0,0.0,"R01_overall, R02_by_year",0.14285714285714285,True,FAIL,4
+Migration Stops,01 Base Performance,False,7,1,0.0,0.0,"R01_overall, R02_by_year",0.14285714285714285,True,FAIL,4
+Voluntary Stop Share %,01 Base Performance,False,7,1,0.0,0.0,"R01_overall, R02_by_year",0.14285714285714285,True,FAIL,4
+Voluntary Stops,01 Base Performance,False,81,2,0.0,0.0,"R01_overall, R02_by_year, R03_by_month, R04_by_segment",0.024691358024691357,True,FAIL,76
+Cumulative Hazard,03 Survival and Hazard,False,802,799,2.6790907270424213e-09,1.1560077157748396e-08,"R09_group_window, R10_group_tenure",0.9962593516209476,True,FAIL,480
+Half-Life (Days),03 Survival and Hazard,False,176,152,2.7143671104568057e-05,4.450701108643448e-09,"R01_overall, R09_group_window",0.8636363636363636,True,FAIL,156
+"Stops Avoided per 1,000",09 Prescriptive,False,336,318,4.839569101022789e-08,4.2753102246697525e-09,"R01_overall, R09_group_window, R11_parameters",0.9464285714285714,True,FAIL,318
+Area Under Survival,99 Helpers,True,802,790,5.470907126436941e-06,1.3347931715946975e-09,"R09_group_window, R10_group_tenure",0.9850374064837906,True,FAIL,459
+Headline Text,00 Narrative,False,91,91,0.0,0.0,"R01_overall, R12_min_at_risk_and_text",1.0,True,PASS,91
+Selection Context Text,00 Narrative,False,176,176,0.0,0.0,"R01_overall, R09_group_window",1.0,True,PASS,176
+Survival Sentence,00 Narrative,False,176,176,0.0,0.0,"R01_overall, R09_group_window",1.0,True,PASS,158
+Active Base (End of Period),01 Base Performance,False,81,81,0.0,0.0,"R01_overall, R02_by_year, R03_by_month, R04_by_segment",1.0,True,PASS,78
+Active Rate %,01 Base Performance,False,37,37,1.1102230246251565e-16,2.35338111079281e-16,"R01_overall, R04_by_segment",1.0,True,PASS,37
+Active Subscribers,01 Base Performance,False,147,147,0.0,0.0,"R01_overall, R02_by_year, R04_by_segment, R06_by_tenure",1.0,True,PASS,140
+Monthly Fee Run-Rate,01 Base Performance,False,187,187,0.0,0.0,"R01_overall, R02_by_year, R04_by_segment, R05_by_feeband_cohort_stoptype",1.0,True,PASS,78
+Net Adds,01 Base Performance,False,45,45,0.0,0.0,"R01_overall, R02_by_year, R03_by_month",1.0,True,PASS,40
+Starts,01 Base Performance,False,81,81,0.0,0.0,"R01_overall, R02_by_year, R03_by_month, R04_by_segment",1.0,True,PASS,79
+Stop-to-Start Ratio,01 Base Performance,False,45,45,2.220446049250313e-16,2.101726179471388e-16,"R01_overall, R02_by_year, R03_by_month",1.0,True,PASS,40
+Stopped Subscribers,01 Base Performance,False,37,37,0.0,0.0,"R01_overall, R04_by_segment",1.0,True,PASS,37
+Stops,01 Base Performance,False,225,225,0.0,0.0,"R01_overall, R02_by_year, R03_by_month, R04_by_segment, R05_by_feeband_cohort_stoptype",1.0,True,PASS,184
+Subscribers,01 Base Performance,False,363,363,0.0,0.0,"R01_overall, R02_by_year, R04_by_segment, R05_by_feeband_cohort_stoptype, R06_by_tenure, R08_band_market_channel",1.0,True,PASS,357
+Active Base (Start of Period),02 Acquisition and Growth,False,45,45,0.0,0.0,"R01_overall, R02_by_year, R03_by_month",1.0,True,PASS,39
+Net Growth Rate %,02 Acquisition and Growth,False,45,45,9.71445146547012e-17,1.9882623373257455e-14,"R01_overall, R02_by_year, R03_by_month",1.0,True,PASS,39
+Starts PY,02 Acquisition and Growth,False,45,45,0.0,0.0,"R01_overall, R02_by_year, R03_by_month",1.0,True,PASS,44
+Starts Share of Selection %,02 Acquisition and Growth,False,43,43,9.454242944073599e-17,4.798862713430114e-14,"R01_overall, R02_by_year, R04_by_segment",1.0,True,PASS,42
+Starts YoY %,02 Acquisition and Growth,False,45,45,1.1102230246251565e-16,3.961933233006137e-15,"R01_overall, R02_by_year, R03_by_month",1.0,True,PASS,42
+Stops PY,02 Acquisition and Growth,False,45,45,0.0,0.0,"R01_overall, R02_by_year, R03_by_month",1.0,True,PASS,28
+Stops YoY %,02 Acquisition and Growth,False,45,45,1.1102230246251565e-16,8.977217549789238e-15,"R01_overall, R02_by_year, R03_by_month",1.0,True,PASS,26
+At Risk (Group),03 Survival and Hazard,False,627,627,0.0,0.0,R10_group_tenure,1.0,True,PASS,436
+Constant-Hazard Equivalent,03 Survival and Hazard,False,176,176,5.3840737207142e-13,4.4511018025439615e-09,"R01_overall, R09_group_window",1.0,True,PASS,158
+Cumulative Churn %,03 Survival and Hazard,False,627,627,3.580981067230482e-10,1.1559810840590909e-08,R10_group_tenure,1.0,True,PASS,459
+Expected Customer-Days in Year 1,03 Survival and Hazard,False,176,176,3.497984835121315e-08,9.985657050386574e-11,"R01_overall, R09_group_window",1.0,True,PASS,158
+Expected Customer-Days to Horizon,03 Survival and Hazard,False,336,336,1.320166802543099e-07,2.1146781262425232e-10,"R01_overall, R09_group_window, R11_parameters",1.0,True,PASS,318
+Hazard,03 Survival and Hazard,False,461,461,9.952975943416931e-17,9.186735844710888e-13,"R06_by_tenure, R07_tenure_market_window, R08_band_market_channel",1.0,True,PASS,382
+Hazard (Group),03 Survival and Hazard,False,627,627,9.974659986866641e-17,5.062211041979848e-13,R10_group_tenure,1.0,True,PASS,459
+Hazard (Group) Lower 95,03 Survival and Hazard,False,627,627,9.985502008591496e-17,9.333135370215324e-13,R10_group_tenure,1.0,True,PASS,459
+Hazard (Group) Upper 95,03 Survival and Hazard,False,627,627,9.93129189996722e-17,6.904855088397287e-13,R10_group_tenure,1.0,True,PASS,459
+Hazard Lower 95,03 Survival and Hazard,False,104,104,9.73613550891983e-17,2.953021842567128e-13,R06_by_tenure,1.0,True,PASS,100
+Hazard Upper 95,03 Survival and Hazard,False,104,104,9.80118763926896e-17,4.3029156276937893e-13,R06_by_tenure,1.0,True,PASS,100
+Median Tenure (Days),03 Survival and Hazard,False,176,176,0.0,0.0,"R01_overall, R09_group_window",1.0,True,PASS,164
+Naive Hazard,03 Survival and Hazard,False,389,389,9.985502008591496e-17,3.3171248224126154e-13,"R06_by_tenure, R07_tenure_market_window",1.0,True,PASS,384
+Population at Risk,03 Survival and Hazard,False,588,588,0.0,0.0,"R01_overall, R04_by_segment, R06_by_tenure, R07_tenure_market_window, R08_band_market_channel, R12_min_at_risk_and_text",1.0,True,PASS,588
+"Stop Rate per 1,000 Subscriber-Days",03 Survival and Hazard,False,213,213,1.7763568394002505e-15,3.3456603629255027e-16,"R01_overall, R04_by_segment, R06_by_tenure, R08_band_market_channel",1.0,True,PASS,209
+Stops in Tenure Range,03 Survival and Hazard,False,498,498,0.0,0.0,"R01_overall, R04_by_segment, R06_by_tenure, R07_tenure_market_window, R08_band_market_channel",1.0,True,PASS,491
+Subscriber-Days at Risk,03 Survival and Hazard,False,213,213,0.0,0.0,"R01_overall, R04_by_segment, R06_by_tenure, R08_band_market_channel",1.0,True,PASS,213
+Survival,03 Survival and Hazard,False,802,802,3.580981067230482e-10,2.6810682469889207e-09,"R09_group_window, R10_group_tenure",1.0,True,PASS,480
+Survival Lower 95,03 Survival and Hazard,False,627,627,3.554901928382037e-10,2.678555845436312e-09,R10_group_tenure,1.0,True,PASS,459
+Survival Upper 95,03 Survival and Hazard,False,627,627,3.6067027142649977e-10,2.678697591794774e-09,R10_group_tenure,1.0,True,PASS,459
+Survival at 1 Year,03 Survival and Hazard,False,176,176,1.8381318689364434e-10,1.9657709033599825e-10,"R01_overall, R09_group_window",1.0,True,PASS,158
+Survival at 2 Years,03 Survival and Hazard,False,176,176,3.2299507513045e-10,3.867335817609986e-10,"R01_overall, R09_group_window",1.0,True,PASS,156
+Survival at 3 Years,03 Survival and Hazard,False,176,176,4.468180270222888e-10,5.699297508919586e-10,"R01_overall, R09_group_window",1.0,True,PASS,155
+Survival at 90 Days,03 Survival and Hazard,False,176,176,5.064748620497994e-11,5.4963632386004375e-11,"R01_overall, R09_group_window",1.0,True,PASS,162
+Survival at Horizon,03 Survival and Hazard,False,336,336,1.8381318689364434e-10,5.591988797209974e-10,"R01_overall, R09_group_window, R11_parameters",1.0,True,PASS,318
+Truncation Bias %,03 Survival and Hazard,False,389,389,1.1102230246251565e-16,4.2983217726195124e-16,"R06_by_tenure, R07_tenure_market_window",1.0,True,PASS,368
+Cumulative Incidence Involuntary,04 Stop Reasons,False,627,627,8.841238852141942e-11,6.094324062572406e-10,R10_group_tenure,1.0,True,PASS,459
+Cumulative Incidence Migration,04 Stop Reasons,False,627,627,7.396089816980034e-12,9.73931435071275e-10,R10_group_tenure,1.0,True,PASS,459
+Cumulative Incidence Voluntary,04 Stop Reasons,False,627,627,8.22103718434164e-10,8.861517686040655e-10,R10_group_tenure,1.0,True,PASS,459
+Hazard Involuntary,04 Stop Reasons,False,104,104,9.84455572616838e-17,8.590412760106476e-13,R06_by_tenure,1.0,True,PASS,100
+Hazard Involuntary (Group),04 Stop Reasons,False,627,627,9.974659986866641e-17,8.96070646197442e-13,R10_group_tenure,1.0,True,PASS,436
+Hazard Migration,04 Stop Reasons,False,104,104,4.3069931301986664e-17,3.066698302233204e-13,R06_by_tenure,1.0,True,PASS,100
+Hazard Voluntary,04 Stop Reasons,False,389,389,9.963817965141786e-17,7.542104148254013e-13,"R06_by_tenure, R07_tenure_market_window",1.0,True,PASS,382
+Hazard Voluntary (Group),04 Stop Reasons,False,627,627,9.985502008591496e-17,6.673230900782808e-13,R10_group_tenure,1.0,True,PASS,436
+Voluntary Share of Stops at Tenure,04 Stop Reasons,False,213,213,2.220446049250313e-16,5.48219359273915e-16,"R01_overall, R04_by_segment, R06_by_tenure, R08_band_market_channel",1.0,True,PASS,207
+Hazard Ratio vs All Segments,05 Markets and Channels,False,394,394,4.440892098500626e-16,1.0717481382821211e-15,"R01_overall, R04_by_segment, R07_tenure_market_window, R08_band_market_channel",1.0,True,PASS,379
+Median Tenure Gap vs All (Days),05 Markets and Channels,False,176,176,0.0,0.0,"R01_overall, R09_group_window",1.0,True,PASS,164
+Segment Survival Rank,05 Markets and Channels,False,176,176,0.0,0.0,"R01_overall, R09_group_window",1.0,True,PASS,157
+Survival Gap vs All at 1 Year,05 Markets and Channels,False,176,176,1.4126233516265074e-10,2.1879781325828956e-08,"R01_overall, R09_group_window",1.0,True,PASS,158
+Average Monthly Fee,06 Price and Rate Plan,False,187,187,1.4210854715202004e-14,2.1898288283480584e-16,"R01_overall, R02_by_year, R04_by_segment, R05_by_feeband_cohort_stoptype",1.0,True,PASS,186
+Avg Fee of Stoppers,06 Price and Rate Plan,False,462,462,7.105427357601002e-15,2.217046916773096e-16,"R01_overall, R06_by_tenure, R07_tenure_market_window, R08_band_market_channel",1.0,True,PASS,441
+Avg Fee of Subscribers at Risk,06 Price and Rate Plan,False,105,105,7.105427357601002e-15,1.8555566282818072e-16,"R01_overall, R06_by_tenure",1.0,True,PASS,102
+Avg Fee of Survivors,06 Price and Rate Plan,False,104,104,7.105427357601002e-15,1.8556460957887798e-16,R06_by_tenure,1.0,True,PASS,100
+Fee Gap (Stoppers minus Survivors),06 Price and Rate Plan,False,389,389,3.552713678800501e-15,2.5282843791486622e-15,"R06_by_tenure, R07_tenure_market_window",1.0,True,PASS,367
+Fee Gap Lower 95,06 Price and Rate Plan,False,104,104,1.7763568394002505e-15,5.561774376566207e-16,R06_by_tenure,1.0,True,PASS,97
+Fee Gap Upper 95,06 Price and Rate Plan,False,104,104,1.7763568394002505e-15,6.267132300389516e-16,R06_by_tenure,1.0,True,PASS,97
+Conditional Survival Next Year,07 Customer Value,False,803,803,1.8319423755741582e-10,1.9642077008605165e-10,"R01_overall, R09_group_window, R10_group_tenure",1.0,True,PASS,586
+Discounted Revenue per Start to Horizon,07 Customer Value,False,336,336,1.7062973256543046e-07,2.1146765690479077e-10,"R01_overall, R09_group_window, R11_parameters",1.0,True,PASS,318
+Expected Days Active Next Year,07 Customer Value,False,803,803,3.4792492442647927e-08,9.970019663418708e-11,"R01_overall, R09_group_window, R10_group_tenure",1.0,True,PASS,567
+Expected Revenue per Start to Horizon,07 Customer Value,False,336,336,1.7062973256543046e-07,2.1146765690479077e-10,"R01_overall, R09_group_window, R11_parameters",1.0,True,PASS,318
+Group Average Monthly Fee,07 Customer Value,False,176,176,1.4210854715202004e-14,1.9057421379118965e-16,"R01_overall, R09_group_window",1.0,True,PASS,176
+Year-Two Revenue per Start,07 Customer Value,False,176,176,2.777228473860305e-07,2.840628874312465e-10,"R01_overall, R09_group_window",1.0,True,PASS,154
+Censor Date,08 Statistics and Quality,False,1,1,0.0,0.0,R01_overall,1.0,True,PASS,1
+Excluded Subscribers (DQ),08 Statistics and Quality,False,1,1,0.0,0.0,R01_overall,1.0,True,PASS,1
+Fee Gap Standard Error,08 Statistics and Quality,False,104,104,8.881784197001252e-16,1.102882759806128e-15,R06_by_tenure,1.0,True,PASS,97
+Hazard Standard Error,08 Statistics and Quality,False,104,104,3.0357660829594124e-18,1.5755026217335843e-14,R06_by_tenure,1.0,True,PASS,100
+Last Data Date,08 Statistics and Quality,False,1,1,0.0,0.0,R01_overall,1.0,True,PASS,1
+Left-Truncated Share %,08 Statistics and Quality,False,37,37,1.1102230246251565e-16,3.3230546025570334e-16,"R01_overall, R04_by_segment",1.0,True,PASS,37
+Left-Truncated Subscribers,08 Statistics and Quality,False,181,181,0.0,0.0,"R01_overall, R04_by_segment, R05_by_feeband_cohort_stoptype",1.0,True,PASS,109
+Low At-Risk Flag,08 Statistics and Quality,False,194,194,0.0,0.0,"R06_by_tenure, R12_min_at_risk_and_text",1.0,True,PASS,194
+Survival Check (DAX Accumulated),08 Statistics and Quality,False,627,627,3.5809816223419944e-10,2.6810749735616074e-09,R10_group_tenure,1.0,True,PASS,459
+Truncation Date,08 Statistics and Quality,False,1,1,0.0,0.0,R01_overall,1.0,True,PASS,1
+Control Stop Probability,09 Prescriptive,False,336,336,1.8381318689364434e-10,4.359025524107903e-09,"R01_overall, R09_group_window, R11_parameters",1.0,True,PASS,318
+Required Stops for Test,09 Prescriptive,False,161,161,0.0,0.0,"R01_overall, R11_parameters",1.0,True,PASS,161
+Required Subscribers for Test,09 Prescriptive,False,336,336,0.0,0.0,"R01_overall, R09_group_window, R11_parameters",1.0,True,PASS,316
+Treatment Stop Probability,09 Prescriptive,False,336,336,1.6621084369949912e-10,4.3681359431694446e-09,"R01_overall, R09_group_window, R11_parameters",1.0,True,PASS,318
+Fee Squared at Risk,99 Helpers,True,105,105,0.0,0.0,"R01_overall, R06_by_tenure",1.0,True,PASS,105
+Fee at Risk,99 Helpers,True,105,105,0.0,0.0,"R01_overall, R06_by_tenure",1.0,True,PASS,105
+Greenwood Variance Sum,99 Helpers,True,627,627,1.0061396160665481e-16,7.775958692648038e-13,R10_group_tenure,1.0,True,PASS,627
+Selected Discount Rate,99 Helpers,False,161,161,0.0,0.0,"R01_overall, R11_parameters",1.0,True,PASS,161
+Selected Group Key,99 Helpers,False,176,176,0.0,0.0,"R01_overall, R09_group_window",1.0,True,PASS,176
+Selected Horizon (Days),99 Helpers,False,161,161,0.0,0.0,"R01_overall, R11_parameters",1.0,True,PASS,161
+Selected Min At Risk,99 Helpers,False,91,91,0.0,0.0,"R01_overall, R12_min_at_risk_and_text",1.0,True,PASS,91
+Selected Target Hazard Ratio,99 Helpers,False,161,161,0.0,0.0,"R01_overall, R11_parameters",1.0,True,PASS,161
+Selected Window Key,99 Helpers,False,286,286,0.0,0.0,"R01_overall, R07_tenure_market_window",1.0,True,PASS,286
+Survival (Stored),99 Helpers,True,627,627,3.580981067230482e-10,2.6810682469889207e-09,R10_group_tenure,1.0,True,PASS,459
+Tenure Range End,99 Helpers,False,177,177,0.0,0.0,"R01_overall, R06_by_tenure, R08_band_market_channel",1.0,True,PASS,177
+Tenure Range Start,99 Helpers,False,177,177,0.0,0.0,"R01_overall, R06_by_tenure, R08_band_market_channel",1.0,True,PASS,177
+Test Alpha,99 Helpers,False,1,1,0.0,0.0,R01_overall,1.0,True,PASS,1
+Test Power,99 Helpers,False,1,1,0.0,0.0,R01_overall,1.0,True,PASS,1

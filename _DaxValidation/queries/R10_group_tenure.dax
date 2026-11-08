@@ -1,0 +1,16 @@
+// R10 Compare By group x tenure day (window All): curve measures incl. confidence bands, competing risks and gap lookups
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Compare By'[GroupDim], 'Compare By'[GroupMember], Tenure[Tenure],
+    TREATAS ( { "All", "Market", "Rate Plan", "Start Cohort", "Fee Band" }, 'Compare By'[GroupDim] ),
+    TREATAS ( { 0, 1, 2, 7, 30, 90, 100, 152, 180, 364, 365, 366, 400, 500, 729, 730, 731, 1000, 1095, 1096, 1460, 1461, 1462, 1463, 2000, 3000, 5000, 7000, 10000, 15000, 16800, 17000, 17703 }, Tenure[Tenure] ),
+    "Survival", [Survival], "Survival Lower 95", [Survival Lower 95], "Survival Upper 95", [Survival Upper 95],
+    "Survival Check (DAX Accumulated)", [Survival Check (DAX Accumulated)], "Survival (Stored)", [Survival (Stored)],
+    "Cumulative Churn %", [Cumulative Churn %], "Cumulative Hazard", [Cumulative Hazard], "Greenwood Variance Sum", [Greenwood Variance Sum],
+    "Cumulative Incidence Voluntary", [Cumulative Incidence Voluntary], "Cumulative Incidence Involuntary", [Cumulative Incidence Involuntary],
+    "Cumulative Incidence Migration", [Cumulative Incidence Migration],
+    "Hazard (Group)", [Hazard (Group)], "Hazard (Group) Lower 95", [Hazard (Group) Lower 95], "Hazard (Group) Upper 95", [Hazard (Group) Upper 95],
+    "At Risk (Group)", [At Risk (Group)], "Hazard Voluntary (Group)", [Hazard Voluntary (Group)], "Hazard Involuntary (Group)", [Hazard Involuntary (Group)],
+    "Area Under Survival", [Area Under Survival], "Conditional Survival Next Year", [Conditional Survival Next Year],
+    "Expected Days Active Next Year", [Expected Days Active Next Year]
+)

@@ -1,0 +1,13 @@
+// R13 Subscriber analytics (folder 10) by market x risk tier
+EVALUATE
+SUMMARIZECOLUMNS (
+    Market[Market], 'Subscriber Analytics'[RiskTier],
+    "Scored Subscribers", [Scored Subscribers], "Avg 12m Stop Probability", [Avg 12m Stop Probability],
+    "Expected Stops 12m", [Expected Stops 12m], "Expected Revenue 12m", [Expected Revenue 12m],
+    "Revenue at Risk 12m", [Revenue at Risk 12m], "Revenue at Risk Share %", [Revenue at Risk Share %],
+    "Expected Days Active 12m", [Expected Days Active 12m], "High-Risk Subscribers", [High-Risk Subscribers],
+    "Very-High-Risk Subscribers", [Very-High-Risk Subscribers], "High-Risk Share %", [High-Risk Share %],
+    "High-Risk Revenue at Risk", [High-Risk Revenue at Risk], "Protect Now Subscribers", [Protect Now Subscribers],
+    "Protect Now Revenue at Risk", [Protect Now Revenue at Risk],
+    "Avg 12m Stop Probability (Segment Curve)", [Avg 12m Stop Probability (Segment Curve)], "Active Subscribers", [Active Subscribers]
+)

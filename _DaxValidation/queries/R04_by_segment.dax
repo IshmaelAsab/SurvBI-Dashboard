@@ -1,0 +1,13 @@
+// R04 Market x Channel x Rate Plan grain (all tenures, window All)
+EVALUATE
+SUMMARIZECOLUMNS (
+    Market[Market], Channel[Channel], 'Rate Plan'[RatePlan],
+    "Subscribers", [Subscribers], "Active Subscribers", [Active Subscribers], "Stopped Subscribers", [Stopped Subscribers],
+    "Active Rate %", [Active Rate %], "Starts", [Starts], "Stops", [Stops], "Voluntary Stops", [Voluntary Stops],
+    "Monthly Fee Run-Rate", [Monthly Fee Run-Rate], "Average Monthly Fee", [Average Monthly Fee],
+    "Left-Truncated Subscribers", [Left-Truncated Subscribers], "Left-Truncated Share %", [Left-Truncated Share %],
+    "Starts Share of Selection %", [Starts Share of Selection %], "Active Base (End of Period)", [Active Base (End of Period)],
+    "Population at Risk", [Population at Risk], "Subscriber-Days at Risk", [Subscriber-Days at Risk],
+    "Stops in Tenure Range", [Stops in Tenure Range], "Stop Rate per 1,000 Subscriber-Days", [Stop Rate per 1,000 Subscriber-Days],
+    "Hazard Ratio vs All Segments", [Hazard Ratio vs All Segments], "Voluntary Share of Stops at Tenure", [Voluntary Share of Stops at Tenure]
+)

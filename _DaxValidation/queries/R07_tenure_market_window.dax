@@ -1,0 +1,10 @@
+// R07 Tenure day x market x observation window (all five windows)
+EVALUATE
+SUMMARIZECOLUMNS (
+    Tenure[Tenure], Market[Market], 'Survival Window'[WindowKey],
+    TREATAS ( { 0, 1, 7, 30, 90, 100, 180, 364, 365, 366, 500, 729, 730, 731, 1000, 1095, 1462, 2000, 5000 }, Tenure[Tenure] ),
+    "Population at Risk", [Population at Risk], "Stops in Tenure Range", [Stops in Tenure Range], "Hazard", [Hazard],
+    "Naive Hazard", [Naive Hazard], "Truncation Bias %", [Truncation Bias %], "Hazard Voluntary", [Hazard Voluntary],
+    "Avg Fee of Stoppers", [Avg Fee of Stoppers], "Fee Gap (Stoppers minus Survivors)", [Fee Gap (Stoppers minus Survivors)],
+    "Hazard Ratio vs All Segments", [Hazard Ratio vs All Segments], "Selected Window Key", [Selected Window Key]
+)

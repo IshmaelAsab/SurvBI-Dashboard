@@ -1,0 +1,1136 @@
+/// Home table for all measures, organised in numbered display folders.
+table _Measures
+	lineageTag: c0e476f1-db01-444c-b0cd-69d71556bed6
+
+	/// Observation window in use: the single selected Survival Window, otherwise 'All' (2004-01-01 to 2006-12-28).
+	measure 'Selected Window Key' = SELECTEDVALUE ( 'Survival Window'[WindowKey], "All" )
+		displayFolder: 99 Helpers
+		lineageTag: c2589cf8-8ccc-4736-a6b4-037df17b6d1f
+
+	/// Compare By group in use: the single GroupKey in context; 'All|All' when Compare By is not filtered; blank when several groups are in context.
+	measure 'Selected Group Key' =
+			VAR _key = SELECTEDVALUE ( 'Compare By'[GroupKey] )
+			RETURN
+			    IF ( NOT ISBLANK ( _key ), _key, IF ( NOT ISFILTERED ( 'Compare By' ), "All|All" ) )
+		displayFolder: 99 Helpers
+		lineageTag: d1fbfe11-3a8f-440c-abf8-eb18e85e869d
+
+	/// First tenure day in the current filter context.
+	measure 'Tenure Range Start' = MIN ( Tenure[Tenure] )
+		formatString: #,0
+		displayFolder: 99 Helpers
+		lineageTag: 5fcc7f39-768b-4383-8689-92a9fb662553
+
+	/// Last tenure day in the current filter context.
+	measure 'Tenure Range End' = MAX ( Tenure[Tenure] )
+		formatString: #,0
+		displayFolder: 99 Helpers
+		lineageTag: daeca726-5170-4485-b14f-0e3fac436ac6
+
+	/// Horizon in days from Param Horizon (default 365).
+	measure 'Selected Horizon (Days)' = SELECTEDVALUE ( 'Param Horizon'[Horizon Days], 365 )
+		formatString: #,0
+		displayFolder: 99 Helpers
+		lineageTag: e814eb07-56ee-4ff1-b510-aeb702bf0b87
+
+	/// Target hazard ratio for test design (default 0.90).
+	measure 'Selected Target Hazard Ratio' = SELECTEDVALUE ( 'Param Target Hazard Ratio'[Target Hazard Ratio], 0.9 )
+		formatString: 0.00
+		displayFolder: 99 Helpers
+		lineageTag: 8fe11e34-c001-4093-927b-4d1b95b03efd
+
+	/// Annual discount rate for value measures (default 10%).
+	measure 'Selected Discount Rate' = SELECTEDVALUE ( 'Param Discount Rate'[Discount Rate], 0.1 )
+		formatString: 0%
+		displayFolder: 99 Helpers
+		lineageTag: 5bb4d56c-2aae-48b6-a65e-3eb04009af1c
+
+	/// Minimum subscribers at risk for a reliable point (default 100).
+	measure 'Selected Min At Risk' = SELECTEDVALUE ( 'Param Min At Risk'[Min At Risk], 100 )
+		formatString: #,0
+		displayFolder: 99 Helpers
+		lineageTag: 25a4bea6-d4af-45c1-b0ba-3e4f5d51b757
+
+	/// Two-sided significance level for test design.
+	measure 'Test Alpha' = LOOKUPVALUE ( 'Param Test Settings'[Value], 'Param Test Settings'[Setting], "Alpha" )
+		formatString: 0.00
+		displayFolder: 99 Helpers
+		lineageTag: 1288d20d-800c-46e3-bd5b-f78fd977bab5
+
+	/// Statistical power for test design.
+	measure 'Test Power' = LOOKUPVALUE ( 'Param Test Settings'[Value], 'Param Test Settings'[Setting], "Power" )
+		formatString: 0%
+		displayFolder: 99 Helpers
+		lineageTag: 20aa5ee9-e6b2-4a4c-bdb1-b424dce9b1b7
+
+	/// Start of the stop-observation window: stops before this date were not recorded (left truncation).
+	measure 'Truncation Date' = DATE ( 2004, 1, 1 )
+		formatString: dd mmm yyyy
+		displayFolder: 08 Statistics and Quality
+		lineageTag: 8445b6f3-e2d0-4968-85d8-bdd22f28792b
+
+	/// Data cut-off: active subscribers are right-censored at this date.
+	measure 'Censor Date' = DATE ( 2006, 12, 28 )
+		formatString: dd mmm yyyy
+		displayFolder: 08 Statistics and Quality
+		lineageTag: 28d686ae-f17e-4100-a8f1-37a8c8652c8b
+
+	/// Latest start or stop date in the data; used to guard time-intelligence measures against empty future dates.
+	measure 'Last Data Date' = CALCULATE ( MAX ( MAX ( Subscribers[StartDate] ), MAX ( Subscribers[StopDate] ) ), REMOVEFILTERS () )
+		formatString: dd mmm yyyy
+		displayFolder: 08 Statistics and Quality
+		lineageTag: 4e91b17a-34c7-4d67-b85d-de69ac0c49a3
+
+	/// Subscribers in context (after data-quality exclusions). With a date filter, counts subscribers who started in the period.
+	measure Subscribers = COUNTROWS ( Subscribers )
+		formatString: #,0
+		displayFolder: 01 Base Performance
+		lineageTag: f134ced9-b89b-4d42-92c7-d980db2ab083
+
+	/// Subscribers still active at the censor date.
+	measure 'Active Subscribers' = CALCULATE ( [Subscribers], Subscribers[IsActive] = 1 )
+		formatString: #,0
+		displayFolder: 01 Base Performance
+		lineageTag: d8d45b15-f932-4bff-bd70-f1eda5b38710
+
+	/// Subscribers who stopped (any reason).
+	measure 'Stopped Subscribers' = CALCULATE ( [Subscribers], Subscribers[StopFlag] = 1 )
+		formatString: #,0
+		displayFolder: 01 Base Performance
+		lineageTag: 01acc81e-29cd-4106-be8f-04901b36d9e7
+
+	/// Share of subscribers still active. Descriptive only: distorted by censoring and left truncation; use survival measures for retention.
+	measure 'Active Rate %' = DIVIDE ( [Active Subscribers], [Subscribers] )
+		formatString: 0.0%
+		displayFolder: 01 Base Performance
+		lineageTag: c4884b8f-3e44-4302-87d6-fd18dc7a72a2
+
+	/// Subscribers starting in the period (StartDate relationship). Pre-2004 starts include only customers who survived to 2004.
+	measure Starts = IF ( MIN ( 'Date'[Date] ) <= [Last Data Date], [Subscribers] )
+		formatString: #,0
+		displayFolder: 01 Base Performance
+		lineageTag: ef9fce6e-ec10-48c3-9121-375acdc21578
+
+	/// Subscribers stopping in the period (StopDate relationship). Stops are recorded from 2004-01-01 only.
+	measure Stops =
+			IF (
+			    MIN ( 'Date'[Date] ) <= [Last Data Date],
+			    CALCULATE ( COUNTROWS ( Subscribers ), USERELATIONSHIP ( Subscribers[StopDate], 'Date'[Date] ), Subscribers[StopFlag] = 1 )
+			)
+		formatString: #,0
+		displayFolder: 01 Base Performance
+		lineageTag: 4bb60fb2-a43f-4810-9225-072e1e646228
+
+	/// Stops with stop type V (customer choice).
+	measure 'Voluntary Stops' = CALCULATE ( [Stops], Subscribers[StopType] = "V" )
+		formatString: #,0
+		displayFolder: 01 Base Performance
+		lineageTag: db7e5912-1b22-491b-9e45-b592a5a5dfb7
+
+	/// Stops with stop type I (company initiated, e.g. non-payment).
+	measure 'Involuntary Stops' = CALCULATE ( [Stops], Subscribers[StopType] = "I" )
+		formatString: #,0
+		displayFolder: 01 Base Performance
+		lineageTag: a58a1986-aa41-4458-9abe-04c3ee79e1da
+
+	/// Stops with stop type M (migration to another product).
+	measure 'Migration Stops' = CALCULATE ( [Stops], Subscribers[StopType] = "M" )
+		formatString: #,0
+		displayFolder: 01 Base Performance
+		lineageTag: be4d8bde-1790-48ee-9884-f18e5104b592
+
+	/// Voluntary stops as a share of all stops.
+	measure 'Voluntary Stop Share %' = DIVIDE ( [Voluntary Stops], [Stops] )
+		formatString: 0.0%
+		displayFolder: 01 Base Performance
+		lineageTag: 1333c13f-21a9-4d8b-b7d6-cc554681b4ef
+
+	/// Starts minus stops. Blank for periods before 2004-01-01, when stops were not recorded.
+	measure 'Net Adds' =
+			IF (
+			    NOT ( ISFILTERED ( 'Date' ) && MIN ( 'Date'[Date] ) < [Truncation Date] ),
+			    [Starts] - [Stops]
+			)
+		formatString: #,0;-#,0
+		displayFolder: 01 Base Performance
+		lineageTag: 4580320f-aca0-412c-9e2f-c81a1799785b
+
+	/// Stops per start. Above 1 means the base is shrinking. Blank before 2004.
+	measure 'Stop-to-Start Ratio' =
+			IF (
+			    NOT ( ISFILTERED ( 'Date' ) && MIN ( 'Date'[Date] ) < [Truncation Date] ),
+			    DIVIDE ( [Stops], [Starts] )
+			)
+		formatString: 0.00
+		displayFolder: 01 Base Performance
+		lineageTag: da9e969f-acea-4343-ae70-58c21d46133f
+
+	/// Sum of monthly fees of subscribers active at the censor date.
+	measure 'Monthly Fee Run-Rate' = CALCULATE ( SUM ( Subscribers[MonthlyFee] ), Subscribers[IsActive] = 1 )
+		formatString: $#,0
+		displayFolder: 01 Base Performance
+		lineageTag: 94ba967e-dfba-4da5-ac52-ff0e9c9b6585
+
+	/// Average monthly fee of subscribers in context.
+	measure 'Average Monthly Fee' = AVERAGE ( Subscribers[MonthlyFee] )
+		formatString: $#,0.00
+		displayFolder: 06 Price and Rate Plan
+		lineageTag: 32eb786e-332f-493a-9fac-a595de0262cc
+
+	/// Subscribers active at the last date in context (capped at the last data date). Exact from 2003-12-31 onwards; blank earlier (pre-2004 stops not recorded) and for periods after the data.
+	measure 'Active Base (End of Period)' =
+			VAR _d = MIN ( MAX ( 'Date'[Date] ), [Last Data Date] )
+			RETURN
+			    IF (
+			        MIN ( 'Date'[Date] ) <= [Last Data Date] && _d >= [Truncation Date] - 1,
+			        CALCULATE (
+			            COUNTROWS ( Subscribers ),
+			            REMOVEFILTERS ( 'Date' ),
+			            Subscribers[StartDate] <= _d,
+			            FILTER ( ALL ( Subscribers[StopDate] ), ISBLANK ( Subscribers[StopDate] ) || Subscribers[StopDate] > _d )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 01 Base Performance
+		lineageTag: 3fd8314f-c0eb-4dde-bf04-90da9d878ee6
+
+	/// Subscribers active on the day before the first date in context. Exact from 2003-12-31 onwards; blank earlier and after the data.
+	measure 'Active Base (Start of Period)' =
+			VAR _d = MIN ( 'Date'[Date] ) - 1
+			RETURN
+			    IF (
+			        _d >= [Truncation Date] - 1 && _d < [Last Data Date],
+			        CALCULATE (
+			            COUNTROWS ( Subscribers ),
+			            REMOVEFILTERS ( 'Date' ),
+			            Subscribers[StartDate] <= _d,
+			            FILTER ( ALL ( Subscribers[StopDate] ), ISBLANK ( Subscribers[StopDate] ) || Subscribers[StopDate] > _d )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 02 Acquisition and Growth
+		lineageTag: d25c9923-87f2-48fa-822b-ce41db8ebad6
+
+	/// Starts in the same period one year earlier.
+	measure 'Starts PY' = IF ( ISFILTERED ( 'Date' ), CALCULATE ( [Starts], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: #,0
+		displayFolder: 02 Acquisition and Growth
+		lineageTag: 7671736c-a0ec-468e-828f-6ce151b80208
+
+	/// Change in starts versus the same period one year earlier.
+	measure 'Starts YoY %' =
+			VAR _py = [Starts PY]
+			RETURN IF ( NOT ISBLANK ( [Starts] ), DIVIDE ( [Starts] - _py, _py ) )
+		formatString: 0.0%;-0.0%
+		displayFolder: 02 Acquisition and Growth
+		lineageTag: 00a475f7-bb5b-4927-87fe-993ec297c238
+
+	/// Stops in the same period one year earlier (blank before 2005, as stops start in 2004).
+	measure 'Stops PY' = IF ( ISFILTERED ( 'Date' ), CALCULATE ( [Stops], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ) )
+		formatString: #,0
+		displayFolder: 02 Acquisition and Growth
+		lineageTag: 20dff9d2-0963-48e8-b54e-4e245e9cc59c
+
+	/// Change in stops versus the same period one year earlier.
+	measure 'Stops YoY %' =
+			VAR _py = [Stops PY]
+			RETURN IF ( NOT ISBLANK ( [Stops] ), DIVIDE ( [Stops] - _py, _py ) )
+		formatString: 0.0%;-0.0%
+		displayFolder: 02 Acquisition and Growth
+		lineageTag: 6bbd8dcf-6e09-4213-a70f-29640af2fb64
+
+	/// Net adds in the period as a share of the active base at the start of the period.
+	measure 'Net Growth Rate %' = DIVIDE ( [Net Adds], [Active Base (Start of Period)] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 02 Acquisition and Growth
+		lineageTag: 15341d06-6aa3-4051-9d71-091bed934437
+
+	/// Starts in context as a share of starts across all selected markets, channels, rate plans and fee bands.
+	measure 'Starts Share of Selection %' = DIVIDE ( [Starts], CALCULATE ( [Starts], ALLSELECTED ( Market ), ALLSELECTED ( Channel ), ALLSELECTED ( 'Rate Plan' ), ALLSELECTED ( 'Fee Band' ) ) )
+		formatString: 0.0%
+		displayFolder: 02 Acquisition and Growth
+		lineageTag: 2ff0ba7d-3d0f-4cf1-b4fd-dc240bf2d353
+
+	/// Subscribers at risk of stopping at the first tenure day in context, corrected for left truncation: entries up to t minus exits (stops or censored) before t, within the selected observation window. Responds to all segment slicers.
+	measure 'Population at Risk' =
+			VAR _w = [Selected Window Key]
+			VAR _t = MIN ( Tenure[Tenure] )
+			VAR _entries = CALCULATE ( SUM ( 'Survival Input'[Entries] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] <= _t )
+			VAR _exits = CALCULATE ( SUM ( 'Survival Input'[Stops] ) + SUM ( 'Survival Input'[Censored] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] < _t )
+			RETURN IF ( NOT ISBLANK ( _entries ), _entries - _exits )
+		formatString: #,0
+		displayFolder: 03 Survival and Hazard
+		lineageTag: f4dcd251-d36a-4f6d-b148-3a73c4222f51
+
+	/// Stops occurring at the tenure days in context, within the selected observation window.
+	measure 'Stops in Tenure Range' =
+			VAR _w = [Selected Window Key]
+			RETURN CALCULATE ( SUM ( 'Survival Input'[Stops] ), 'Survival Window'[WindowKey] = _w )
+		formatString: #,0
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 29ca9ad7-06c1-40d5-85db-48587a51e129
+
+	/// Probability of stopping at a single tenure day, given survival to that day (left-truncation corrected). Blank unless exactly one tenure day is in context.
+	measure Hazard = IF ( HASONEVALUE ( Tenure[Tenure] ), DIVIDE ( [Stops in Tenure Range], [Population at Risk] ) )
+		formatString: 0.000%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 29a1990e-6a3c-4d23-a0a7-79b86489cdbb
+
+	/// Binomial standard error of the hazard: sqrt(h (1 - h) / n).
+	measure 'Hazard Standard Error' =
+			VAR _h = [Hazard]
+			VAR _n = [Population at Risk]
+			RETURN IF ( _n > 0 && NOT ISBLANK ( _h ), SQRT ( _h * ( 1 - _h ) / _n ) )
+		formatString: 0.0000%
+		displayFolder: 08 Statistics and Quality
+		lineageTag: bf7811bc-f37d-42e4-bbfa-77b7e1f6d3f9
+
+	/// Lower 95% confidence limit of the hazard (normal approximation, floored at 0).
+	measure 'Hazard Lower 95' =
+			VAR _h = [Hazard]
+			RETURN IF ( NOT ISBLANK ( _h ), MAX ( 0, _h - 1.959964 * [Hazard Standard Error] ) )
+		formatString: 0.000%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 972c8e6f-76c2-4151-965b-46128b404812
+
+	/// Upper 95% confidence limit of the hazard (normal approximation).
+	measure 'Hazard Upper 95' =
+			VAR _h = [Hazard]
+			RETURN IF ( NOT ISBLANK ( _h ), _h + 1.959964 * [Hazard Standard Error] )
+		formatString: 0.000%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: e96ae9dd-aabf-4a14-b967-20d12f8356b8
+
+	/// Hazard computed WITHOUT the left-truncation correction (every subscriber at risk from day 0). For bias comparison only.
+	measure 'Naive Hazard' = CALCULATE ( [Hazard], 'Survival Window'[WindowKey] = "Naive" )
+		formatString: 0.000%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 862faf9a-fe49-42f2-926e-f3a4b412eaee
+
+	/// How far the naive hazard is from the corrected hazard: (naive - corrected) / corrected. Negative means the naive method understates risk.
+	measure 'Truncation Bias %' =
+			VAR _c = CALCULATE ( [Hazard], 'Survival Window'[WindowKey] = "All" )
+			RETURN DIVIDE ( [Naive Hazard] - _c, _c )
+		formatString: 0.0%;-0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: af9de3f2-1357-48c1-8c71-9eaee3fff4cd
+
+	/// Exposure: total subscriber-days at risk across the tenure days in context (left-truncation corrected), computed exactly from entry and exit counts.
+	measure 'Subscriber-Days at Risk' =
+			VAR _w = [Selected Window Key]
+			VAR _a = MIN ( Tenure[Tenure] )
+			VAR _b = MAX ( Tenure[Tenure] )
+			VAR _eBefore = CALCULATE ( SUM ( 'Survival Input'[Entries] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] < _a )
+			VAR _xBefore = CALCULATE ( SUM ( 'Survival Input'[Stops] ) + SUM ( 'Survival Input'[Censored] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] < _a )
+			VAR _eIn = CALCULATE ( SUM ( 'Survival Input'[Entries] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] >= _a, Tenure[Tenure] <= _b )
+			VAR _eInT = CALCULATE ( SUMX ( 'Survival Input', 'Survival Input'[Entries] * 'Survival Input'[Tenure] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] >= _a, Tenure[Tenure] <= _b )
+			VAR _xIn = CALCULATE ( SUM ( 'Survival Input'[Stops] ) + SUM ( 'Survival Input'[Censored] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] >= _a, Tenure[Tenure] <= _b - 1 )
+			VAR _xInT = CALCULATE ( SUMX ( 'Survival Input', ( 'Survival Input'[Stops] + 'Survival Input'[Censored] ) * 'Survival Input'[Tenure] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] >= _a, Tenure[Tenure] <= _b - 1 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _eBefore ) || NOT ISBLANK ( _eIn ),
+			        ( _b - _a + 1 ) * ( _eBefore - _xBefore ) + ( _b + 1 ) * _eIn - _eInT - _b * _xIn + _xInT
+			    )
+		formatString: #,0
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 430f4c2e-a1c5-4816-8192-395f04158fef
+
+	/// Stops per 1,000 subscriber-days at risk over the tenure range in context. Works for any tenure band and any slicer combination.
+	measure 'Stop Rate per 1,000 Subscriber-Days' = DIVIDE ( [Stops in Tenure Range] * 1000, [Subscriber-Days at Risk] )
+		formatString: #,0.000
+		displayFolder: 03 Survival and Hazard
+		lineageTag: ca6d4452-db0d-411e-835f-0dac63c623e5
+
+	/// Cause-specific hazard of a voluntary stop at a single tenure day.
+	measure 'Hazard Voluntary' =
+			VAR _w = [Selected Window Key]
+			RETURN IF ( HASONEVALUE ( Tenure[Tenure] ), DIVIDE ( CALCULATE ( SUM ( 'Survival Input'[StopsV] ), 'Survival Window'[WindowKey] = _w ), [Population at Risk] ) )
+		formatString: 0.000%
+		displayFolder: 04 Stop Reasons
+		lineageTag: 17fd6767-ab7b-457c-9658-8cc79db60bb4
+
+	/// Cause-specific hazard of an involuntary stop at a single tenure day.
+	measure 'Hazard Involuntary' =
+			VAR _w = [Selected Window Key]
+			RETURN IF ( HASONEVALUE ( Tenure[Tenure] ), DIVIDE ( CALCULATE ( SUM ( 'Survival Input'[StopsI] ), 'Survival Window'[WindowKey] = _w ), [Population at Risk] ) )
+		formatString: 0.000%
+		displayFolder: 04 Stop Reasons
+		lineageTag: ac9746d7-4437-42fb-bd19-8319f5a53c43
+
+	/// Cause-specific hazard of a migration stop at a single tenure day.
+	measure 'Hazard Migration' =
+			VAR _w = [Selected Window Key]
+			RETURN IF ( HASONEVALUE ( Tenure[Tenure] ), DIVIDE ( CALCULATE ( SUM ( 'Survival Input'[StopsM] ), 'Survival Window'[WindowKey] = _w ), [Population at Risk] ) )
+		formatString: 0.000%
+		displayFolder: 04 Stop Reasons
+		lineageTag: 211e91eb-fc21-4ed2-82dd-5c22301cbe45
+
+	/// Voluntary stops as a share of all stops at the tenure days in context.
+	measure 'Voluntary Share of Stops at Tenure' =
+			VAR _w = [Selected Window Key]
+			RETURN DIVIDE ( CALCULATE ( SUM ( 'Survival Input'[StopsV] ), 'Survival Window'[WindowKey] = _w ), CALCULATE ( SUM ( 'Survival Input'[Stops] ), 'Survival Window'[WindowKey] = _w ) )
+		formatString: 0.0%
+		displayFolder: 04 Stop Reasons
+		lineageTag: ed1670f2-4131-4707-b33e-e14b96ff3bb8
+
+	/// Stop rate per subscriber-day for the segment in context divided by the rate for all segments (market, channel, rate plan, fee band and cohort filters removed), over the same tenure range and window.
+	measure 'Hazard Ratio vs All Segments' =
+			DIVIDE (
+			    [Stop Rate per 1,000 Subscriber-Days],
+			    CALCULATE ( [Stop Rate per 1,000 Subscriber-Days], REMOVEFILTERS ( Market ), REMOVEFILTERS ( Channel ), REMOVEFILTERS ( 'Rate Plan' ), REMOVEFILTERS ( 'Fee Band' ), REMOVEFILTERS ( 'Start Cohort' ) )
+			)
+		formatString: 0.00
+		displayFolder: 05 Markets and Channels
+		lineageTag: 8012a11c-95ad-44c1-8375-8284e38c89b9
+
+	/// 1 when fewer subscribers are at risk than the selected minimum: treat the point as unreliable.
+	measure 'Low At-Risk Flag' =
+			VAR _n = [Population at Risk]
+			RETURN IF ( NOT ISBLANK ( _n ), IF ( _n < [Selected Min At Risk], 1, 0 ) )
+		formatString: 0
+		displayFolder: 08 Statistics and Quality
+		lineageTag: 5a46a559-3747-49f0-be70-3d707c55d2c2
+
+	/// Audit check: survival recomputed in DAX as EXP(SUM(LN(1 - h))) over all tenures up to t. Must equal [Survival]; slower, use only for validation.
+	measure 'Survival Check (DAX Accumulated)' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _t = MAX ( Tenure[Tenure] )
+			VAR _minT = CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _maxT = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _zero = CALCULATE ( SUM ( 'Survival Curve'[ZeroFlag] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] <= _t )
+			VAR _log = CALCULATE ( SUM ( 'Survival Curve'[LogSurvTerm] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] <= _t )
+			RETURN IF ( NOT ISBLANK ( _k ) && NOT ISBLANK ( _maxT ) && _t >= _minT && _t <= _maxT, IF ( _zero > 0, 0, EXP ( _log ) ) )
+		formatString: 0.0%
+		displayFolder: 08 Statistics and Quality
+		lineageTag: 2de6ae94-8994-4c09-a04b-8674b8554a6e
+
+	/// Running Greenwood sum d / (n (n - d)) up to the tenure in context, read from the life table.
+	measure 'Greenwood Variance Sum' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _t = MAX ( Tenure[Tenure] )
+			VAR _direct = IF ( HASONEVALUE ( Tenure[Tenure] ), CALCULATE ( MAX ( 'Survival Curve'[CumGreenwood] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _direct ), _direct,
+			        VAR _tt = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] <= _t )
+			        RETURN CALCULATE ( MAX ( 'Survival Curve'[CumGreenwood] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] = _tt ) + 0
+			    )
+		formatString: 0.000000
+		isHidden
+		displayFolder: 99 Helpers
+		lineageTag: fdd52bf8-a46b-47fa-86c6-a8a2e91768b9
+
+	/// Lower 95% confidence limit of survival (Greenwood variance, log-log transform).
+	measure 'Survival Lower 95' =
+			VAR _s = [Survival]
+			VAR _v = [Greenwood Variance Sum]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _s ), BLANK (), _s <= 0, 0, _s >= 1, 1, POWER ( _s, EXP ( 1.959964 * SQRT ( _v ) / ABS ( LN ( _s ) ) ) ) )
+		formatString: 0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 7c28d86a-8774-4b89-9580-b5d203349b05
+
+	/// Upper 95% confidence limit of survival (Greenwood variance, log-log transform).
+	measure 'Survival Upper 95' =
+			VAR _s = [Survival]
+			VAR _v = [Greenwood Variance Sum]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _s ), BLANK (), _s <= 0, 0, _s >= 1, 1, POWER ( _s, EXP ( -1.959964 * SQRT ( _v ) / ABS ( LN ( _s ) ) ) ) )
+		formatString: 0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: e0a07501-b6c6-4857-8748-80502b7f94a0
+
+	/// Share of starters expected to have stopped by the tenure in context: 1 - S(t).
+	measure 'Cumulative Churn %' =
+			VAR _s = [Survival]
+			RETURN IF ( NOT ISBLANK ( _s ), 1 - _s )
+		formatString: 0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 4e54f9b6-8425-44a6-a7fd-2b2c85fe3a83
+
+	/// Nelson-Aalen cumulative hazard H(t) up to the tenure in context, read from the life table.
+	measure 'Cumulative Hazard' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _t = MAX ( Tenure[Tenure] )
+			VAR _minT = CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _maxT = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _direct = IF ( HASONEVALUE ( Tenure[Tenure] ), CALCULATE ( MAX ( 'Survival Curve'[CumHazard] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _k ) && NOT ISBLANK ( _maxT ) && _t >= _minT && _t <= _maxT,
+			        IF (
+			            NOT ISBLANK ( _direct ), _direct,
+			            VAR _tt = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] <= _t )
+			            RETURN CALCULATE ( MAX ( 'Survival Curve'[CumHazard] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] = _tt ) + 0
+			        )
+			    )
+		formatString: 0.000
+		displayFolder: 03 Survival and Hazard
+		lineageTag: f74c1975-c0a3-4b4b-b9f6-f39af277118c
+
+	/// Share of starters expected to have stopped voluntarily by the tenure in context (competing-risks cumulative incidence), read from the life table.
+	measure 'Cumulative Incidence Voluntary' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _t = MAX ( Tenure[Tenure] )
+			VAR _minT = CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _maxT = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _direct = IF ( HASONEVALUE ( Tenure[Tenure] ), CALCULATE ( MAX ( 'Survival Curve'[CifV] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _k ) && NOT ISBLANK ( _maxT ) && _t >= _minT && _t <= _maxT,
+			        IF (
+			            NOT ISBLANK ( _direct ), _direct,
+			            VAR _tt = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] <= _t )
+			            RETURN CALCULATE ( MAX ( 'Survival Curve'[CifV] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] = _tt ) + 0
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: 04 Stop Reasons
+		lineageTag: 75ac68cd-c88c-4918-b041-24f369657801
+
+	/// Share of starters expected to have stopped involuntarily by the tenure in context (competing-risks cumulative incidence), read from the life table.
+	measure 'Cumulative Incidence Involuntary' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _t = MAX ( Tenure[Tenure] )
+			VAR _minT = CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _maxT = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _direct = IF ( HASONEVALUE ( Tenure[Tenure] ), CALCULATE ( MAX ( 'Survival Curve'[CifI] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _k ) && NOT ISBLANK ( _maxT ) && _t >= _minT && _t <= _maxT,
+			        IF (
+			            NOT ISBLANK ( _direct ), _direct,
+			            VAR _tt = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] <= _t )
+			            RETURN CALCULATE ( MAX ( 'Survival Curve'[CifI] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] = _tt ) + 0
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: 04 Stop Reasons
+		lineageTag: dacbf6d3-4f55-48d3-b465-348b72303605
+
+	/// Share of starters expected to have migrated by the tenure in context (competing-risks cumulative incidence), read from the life table.
+	measure 'Cumulative Incidence Migration' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _t = MAX ( Tenure[Tenure] )
+			VAR _minT = CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _maxT = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _direct = IF ( HASONEVALUE ( Tenure[Tenure] ), CALCULATE ( MAX ( 'Survival Curve'[CifM] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _k ) && NOT ISBLANK ( _maxT ) && _t >= _minT && _t <= _maxT,
+			        IF (
+			            NOT ISBLANK ( _direct ), _direct,
+			            VAR _tt = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] <= _t )
+			            RETURN CALCULATE ( MAX ( 'Survival Curve'[CifM] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] = _tt ) + 0
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: 04 Stop Reasons
+		lineageTag: 0e8c1445-7e55-4735-857e-68d03f14b2b4
+
+	/// Survival at the last tenure day in context read from the SQL-computed Survival column (step function lookup). Used by milestones and value measures.
+	measure 'Survival (Stored)' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _t = MAX ( Tenure[Tenure] )
+			VAR _minT = CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _maxT = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _tt = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] <= _t )
+			VAR _s = CALCULATE ( MAX ( 'Survival Curve'[Survival] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] = _tt )
+			RETURN IF ( NOT ISBLANK ( _k ) && NOT ISBLANK ( _maxT ) && _t >= _minT && _t <= _maxT, IF ( ISBLANK ( _tt ), 1, _s ) )
+		formatString: 0.0%
+		isHidden
+		displayFolder: 99 Helpers
+		lineageTag: 5df87ae7-279f-45da-9fdd-71bb805de4e7
+
+	/// Area under the survival curve from day 0 to the last tenure day in context: expected days active within that horizon (restricted mean survival time). Blank for groups not observed from day 0 or 1 (pre-2004 cohorts).
+	measure 'Area Under Survival' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _h = MAX ( Tenure[Tenure] )
+			VAR _minT = CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _maxT = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _rows = CALCULATETABLE ( 'Survival Curve', REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] < _h )
+			VAR _first = MINX ( _rows, 'Survival Curve'[Tenure] )
+			VAR _area = SUMX ( _rows, 'Survival Curve'[Survival] * ( MIN ( IF ( ISBLANK ( 'Survival Curve'[NextTenure] ), _h, 'Survival Curve'[NextTenure] ), _h ) - 'Survival Curve'[Tenure] ) )
+			RETURN IF ( NOT ISBLANK ( _k ) && NOT ISBLANK ( _maxT ) && _minT <= 1 && _h <= _maxT, IF ( ISBLANK ( _first ), _h, MIN ( _first, _h ) + _area ) )
+		formatString: #,0.0
+		isHidden
+		displayFolder: 99 Helpers
+		lineageTag: 9bc65a70-a03a-43f5-a4c6-9bb96c6b7b90
+
+	/// Share of starters still active after 90 days (selected group and window).
+	measure 'Survival at 90 Days' = CALCULATE ( [Survival (Stored)], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = 90 )
+		formatString: 0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 85108ad5-6236-4667-b217-97eef871c198
+
+	/// Share of starters still active after 365 days (selected group and window).
+	measure 'Survival at 1 Year' = CALCULATE ( [Survival (Stored)], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = 365 )
+		formatString: 0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: e2278a58-0c8a-427c-a882-57fa7a270852
+
+	/// Share of starters still active after 730 days (selected group and window).
+	measure 'Survival at 2 Years' = CALCULATE ( [Survival (Stored)], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = 730 )
+		formatString: 0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: b0fc58bc-f357-4520-9967-85a72b936fe0
+
+	/// Share of starters still active after 1,095 days (selected group and window).
+	measure 'Survival at 3 Years' = CALCULATE ( [Survival (Stored)], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = 1095 )
+		formatString: 0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 6d9d2615-443a-4bb6-9bb0-45b0cbf3a5e4
+
+	/// Share of starters still active at the selected horizon (Param Horizon).
+	measure 'Survival at Horizon' =
+			VAR _h = [Selected Horizon (Days)]
+			RETURN CALCULATE ( [Survival (Stored)], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = _h )
+		formatString: 0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 45d26156-c2d3-431c-bc73-e2765c53f0c4
+
+	/// First tenure at which survival falls to 50% or below (selected group and window). Blank if half the starters have not stopped within the observed tenure.
+	measure 'Median Tenure (Days)' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			RETURN IF ( NOT ISBLANK ( _k ), CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Survival] <= 0.5 ) )
+		formatString: #,0
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 7eed8d1b-f9f6-4985-8017-24c7ccdb5a5a
+
+	/// Expected days active in the first 365 days per starter (restricted mean survival time at 365).
+	measure 'Expected Customer-Days in Year 1' = CALCULATE ( [Area Under Survival], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = 365 )
+		formatString: #,0.0
+		displayFolder: 03 Survival and Hazard
+		lineageTag: a9059a48-7dd1-48cb-b269-3abf350d4d1e
+
+	/// Expected days active per starter within the selected horizon (restricted mean survival time).
+	measure 'Expected Customer-Days to Horizon' =
+			VAR _h = [Selected Horizon (Days)]
+			RETURN CALCULATE ( [Area Under Survival], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = _h )
+		formatString: #,0.0
+		displayFolder: 03 Survival and Hazard
+		lineageTag: e417e2be-58c8-4153-bc87-4550c14c2ba8
+
+	/// Daily hazard that would give the same one-year survival if risk were constant: 1 - S(365)^(1/365).
+	measure 'Constant-Hazard Equivalent' =
+			VAR _s = [Survival at 1 Year]
+			RETURN IF ( _s > 0, 1 - POWER ( _s, 1 / 365 ) )
+		formatString: 0.000%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 2cfd2f99-b192-4572-bc31-1abec2e7af18
+
+	/// Days for half of starters to stop under the constant-hazard equivalent: 365 x ln(0.5) / ln(S(365)).
+	measure 'Half-Life (Days)' =
+			VAR _s = [Survival at 1 Year]
+			RETURN IF ( _s > 0 && _s < 1, 365 * LN ( 0.5 ) / LN ( _s ) )
+		formatString: #,0
+		displayFolder: 03 Survival and Hazard
+		lineageTag: ab618550-08a4-4a99-9e2c-02ca7bd0efeb
+
+	/// One-year survival of the selected Compare By group minus one-year survival of all subscribers (percentage points).
+	measure 'Survival Gap vs All at 1 Year' =
+			VAR _all = CALCULATE ( [Survival at 1 Year], REMOVEFILTERS ( 'Compare By' ) )
+			VAR _s = [Survival at 1 Year]
+			RETURN IF ( NOT ISBLANK ( _s ), _s - _all )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 05 Markets and Channels
+		lineageTag: 0424e052-3915-4722-941e-3e8f02ed9dc7
+
+	/// Median tenure of the selected Compare By group minus the overall median tenure.
+	measure 'Median Tenure Gap vs All (Days)' =
+			VAR _m = [Median Tenure (Days)]
+			RETURN IF ( NOT ISBLANK ( _m ), _m - CALCULATE ( [Median Tenure (Days)], REMOVEFILTERS ( 'Compare By' ) ) )
+		formatString: +#,0;-#,0;0
+		displayFolder: 05 Markets and Channels
+		lineageTag: 9fc39d88-3ad4-4318-99fc-ce788440604c
+
+	/// Rank of the Compare By group by one-year survival among the groups selected (1 = best retention).
+	measure 'Segment Survival Rank' = IF ( HASONEVALUE ( 'Compare By'[GroupMember] ) && NOT ISBLANK ( [Survival at 1 Year] ), RANKX ( FILTER ( ALLSELECTED ( 'Compare By'[GroupMember] ), NOT ISBLANK ( [Survival at 1 Year] ) ), [Survival at 1 Year], , DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 05 Markets and Channels
+		lineageTag: 2eda37ef-d446-4271-9a58-47f3eee5f2c3
+
+	/// Sum of monthly fees of subscribers at risk at the first tenure day in context.
+	measure 'Fee at Risk' =
+			VAR _w = [Selected Window Key]
+			VAR _t = MIN ( Tenure[Tenure] )
+			RETURN CALCULATE ( SUM ( 'Survival Input'[FeeEntries] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] <= _t ) - CALCULATE ( SUM ( 'Survival Input'[FeeExits] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] < _t )
+		formatString: $#,0
+		isHidden
+		displayFolder: 99 Helpers
+		lineageTag: f94b4a5c-6b2f-4fd8-ba45-26deb62a1826
+
+	/// Sum of squared monthly fees of subscribers at risk at the first tenure day in context (for variance).
+	measure 'Fee Squared at Risk' =
+			VAR _w = [Selected Window Key]
+			VAR _t = MIN ( Tenure[Tenure] )
+			RETURN CALCULATE ( SUM ( 'Survival Input'[FeeSqEntries] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] <= _t ) - CALCULATE ( SUM ( 'Survival Input'[FeeSqExits] ), 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), Tenure[Tenure] < _t )
+		formatString: #,0
+		isHidden
+		displayFolder: 99 Helpers
+		lineageTag: 66010ae9-f519-49f2-ad79-110aa4b9a660
+
+	/// Average monthly fee of subscribers at risk at the tenure day in context.
+	measure 'Avg Fee of Subscribers at Risk' = DIVIDE ( [Fee at Risk], [Population at Risk] )
+		formatString: $#,0.00
+		displayFolder: 06 Price and Rate Plan
+		lineageTag: 945b2e1c-d6f9-4147-8668-808b4aee35b4
+
+	/// Average monthly fee of subscribers who stopped at the tenure days in context.
+	measure 'Avg Fee of Stoppers' =
+			VAR _w = [Selected Window Key]
+			RETURN DIVIDE ( CALCULATE ( SUM ( 'Survival Input'[FeeStops] ), 'Survival Window'[WindowKey] = _w ), [Stops in Tenure Range] )
+		formatString: $#,0.00
+		displayFolder: 06 Price and Rate Plan
+		lineageTag: 00187311-707b-4e12-9505-6776fc6a272b
+
+	/// Average monthly fee of subscribers at risk at a single tenure day who did not stop that day.
+	measure 'Avg Fee of Survivors' =
+			VAR _w = [Selected Window Key]
+			VAR _feeStops = CALCULATE ( SUM ( 'Survival Input'[FeeStops] ), 'Survival Window'[WindowKey] = _w )
+			RETURN IF ( HASONEVALUE ( Tenure[Tenure] ), DIVIDE ( [Fee at Risk] - _feeStops, [Population at Risk] - [Stops in Tenure Range] ) )
+		formatString: $#,0.00
+		displayFolder: 06 Price and Rate Plan
+		lineageTag: 0ec27013-423c-4cef-ad5e-24246cf9c803
+
+	/// Average fee of subscribers stopping at a tenure day minus the average fee of those who stay that day. Positive means stoppers pay more.
+	measure 'Fee Gap (Stoppers minus Survivors)' =
+			VAR _s = [Avg Fee of Stoppers]
+			VAR _v = [Avg Fee of Survivors]
+			RETURN IF ( NOT ISBLANK ( _s ) && NOT ISBLANK ( _v ), _s - _v )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: 06 Price and Rate Plan
+		lineageTag: 6e3dd740-e79d-4b3a-9c85-74c93bb63858
+
+	/// Standard error of the fee gap (Welch): sqrt(var_stoppers / n_stoppers + var_survivors / n_survivors).
+	measure 'Fee Gap Standard Error' =
+			VAR _w = [Selected Window Key]
+			VAR _ns = [Stops in Tenure Range]
+			VAR _ss = CALCULATE ( SUM ( 'Survival Input'[FeeStops] ), 'Survival Window'[WindowKey] = _w )
+			VAR _qs = CALCULATE ( SUM ( 'Survival Input'[FeeSqStops] ), 'Survival Window'[WindowKey] = _w )
+			VAR _nv = [Population at Risk] - _ns
+			VAR _sv = [Fee at Risk] - _ss
+			VAR _qv = [Fee Squared at Risk] - _qs
+			VAR _vs = DIVIDE ( _qs - _ss * _ss / _ns, _ns - 1 )
+			VAR _vv = DIVIDE ( _qv - _sv * _sv / _nv, _nv - 1 )
+			RETURN IF ( HASONEVALUE ( Tenure[Tenure] ) && _ns > 1 && _nv > 1, SQRT ( MAX ( _vs, 0 ) / _ns + MAX ( _vv, 0 ) / _nv ) )
+		formatString: $#,0.000
+		displayFolder: 08 Statistics and Quality
+		lineageTag: bd374b11-649d-4dcf-94d5-4235e3e60eb2
+
+	/// Lower 95% confidence limit of the fee gap.
+	measure 'Fee Gap Lower 95' =
+			VAR _g = [Fee Gap (Stoppers minus Survivors)]
+			RETURN IF ( NOT ISBLANK ( _g ), _g - 1.959964 * [Fee Gap Standard Error] )
+		formatString: $#,0.00
+		displayFolder: 06 Price and Rate Plan
+		lineageTag: 3d4002bc-6c4a-4cd5-b83a-01d8b6d82587
+
+	/// Upper 95% confidence limit of the fee gap.
+	measure 'Fee Gap Upper 95' =
+			VAR _g = [Fee Gap (Stoppers minus Survivors)]
+			RETURN IF ( NOT ISBLANK ( _g ), _g + 1.959964 * [Fee Gap Standard Error] )
+		formatString: $#,0.00
+		displayFolder: 06 Price and Rate Plan
+		lineageTag: 067618cf-7375-474e-90ae-030368f349bf
+
+	/// Average monthly fee of the subscribers in the selected Compare By group (mapped to the matching dimension).
+	measure 'Group Average Monthly Fee' =
+			VAR _dim = SELECTEDVALUE ( 'Compare By'[GroupDim], "All" )
+			VAR _mem = SELECTEDVALUE ( 'Compare By'[GroupMember], "All" )
+			VAR _pos = SEARCH ( " | ", _mem, 1, 0 )
+			VAR _mkt = IF ( _pos > 0, LEFT ( _mem, _pos - 1 ) )
+			VAR _chn = IF ( _pos > 0, MID ( _mem, _pos + 3, 50 ) )
+			RETURN
+			    SWITCH (
+			        _dim,
+			        "Market", CALCULATE ( [Average Monthly Fee], TREATAS ( { _mem }, Market[Market] ) ),
+			        "Channel", CALCULATE ( [Average Monthly Fee], TREATAS ( { _mem }, Channel[Channel] ) ),
+			        "Rate Plan", CALCULATE ( [Average Monthly Fee], TREATAS ( { _mem }, 'Rate Plan'[RatePlan] ) ),
+			        "Fee Band", CALCULATE ( [Average Monthly Fee], TREATAS ( { _mem }, 'Fee Band'[FeeBand] ) ),
+			        "Start Cohort", CALCULATE ( [Average Monthly Fee], TREATAS ( { _mem }, 'Start Cohort'[StartCohort] ) ),
+			        "Market x Channel", CALCULATE ( [Average Monthly Fee], TREATAS ( { _mkt }, Market[Market] ), TREATAS ( { _chn }, Channel[Channel] ) ),
+			        [Average Monthly Fee]
+			    )
+		formatString: $#,0.00
+		displayFolder: 07 Customer Value
+		lineageTag: 3e8c0c8b-d149-4ece-bef0-9209fdc9625a
+
+	/// Expected revenue per new subscriber within the selected horizon: group average monthly fee x expected days active / 30.4.
+	measure 'Expected Revenue per Start to Horizon' = DIVIDE ( [Group Average Monthly Fee] * [Expected Customer-Days to Horizon], 30.4 )
+		formatString: $#,0.00
+		displayFolder: 07 Customer Value
+		lineageTag: af53be2c-74bb-476f-8238-162c0b0afae2
+
+	/// Expected revenue per new subscriber earned in days 366 to 730.
+	measure 'Year-Two Revenue per Start' =
+			VAR _a1 = CALCULATE ( [Area Under Survival], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = 365 )
+			VAR _a2 = CALCULATE ( [Area Under Survival], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = 730 )
+			RETURN IF ( NOT ISBLANK ( _a2 ), DIVIDE ( [Group Average Monthly Fee] * ( _a2 - _a1 ), 30.4 ) )
+		formatString: $#,0.00
+		displayFolder: 07 Customer Value
+		lineageTag: 203c07c9-3178-4f0f-b7ef-3051ef913df7
+
+	/// Expected revenue per new subscriber within the horizon, discounted at the selected annual rate (discount applied at the start of each survival step).
+	measure 'Discounted Revenue per Start to Horizon' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _h = [Selected Horizon (Days)]
+			VAR _r = [Selected Discount Rate]
+			VAR _rows = CALCULATETABLE ( 'Survival Curve', REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ), 'Survival Curve'[Tenure] < _h )
+			VAR _first = MINX ( _rows, 'Survival Curve'[Tenure] )
+			VAR _area = SUMX ( _rows, 'Survival Curve'[Survival] * ( MIN ( IF ( ISBLANK ( 'Survival Curve'[NextTenure] ), _h, 'Survival Curve'[NextTenure] ), _h ) - 'Survival Curve'[Tenure] ) * POWER ( 1 + _r, - 'Survival Curve'[Tenure] / 365 ) )
+			VAR _days = IF ( ISBLANK ( _first ), _h, MIN ( _first, _h ) + _area )
+			RETURN IF ( NOT ISBLANK ( [Expected Customer-Days to Horizon] ), DIVIDE ( [Group Average Monthly Fee] * _days, 30.4 ) )
+		formatString: $#,0.00
+		displayFolder: 07 Customer Value
+		lineageTag: 880bc726-2a1c-44c2-bf57-88b1fcda763a
+
+	/// Chance that a subscriber who has reached the selected tenure (first tenure day in context; day 0 if none) stays another 365 days: S(d + 365) / S(d).
+	measure 'Conditional Survival Next Year' =
+			VAR _d = IF ( ISFILTERED ( Tenure ), MIN ( Tenure[Tenure] ), 0 )
+			VAR _s0 = CALCULATE ( [Survival (Stored)], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = _d )
+			VAR _s1 = CALCULATE ( [Survival (Stored)], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = _d + 365 )
+			RETURN DIVIDE ( _s1, _s0 )
+		formatString: 0.0%
+		displayFolder: 07 Customer Value
+		lineageTag: 3d1ae7bd-0ca4-47fe-9117-9cf1c634c115
+
+	/// Expected days active over the next 365 days for a subscriber who has reached the selected tenure: (area to d + 365 - area to d) / S(d).
+	measure 'Expected Days Active Next Year' =
+			VAR _d = IF ( ISFILTERED ( Tenure ), MIN ( Tenure[Tenure] ), 0 )
+			VAR _s0 = CALCULATE ( [Survival (Stored)], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = _d )
+			VAR _a0 = IF ( _d = 0, 0, CALCULATE ( [Area Under Survival], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = _d ) )
+			VAR _a1 = CALCULATE ( [Area Under Survival], REMOVEFILTERS ( Tenure ), Tenure[Tenure] = _d + 365 )
+			RETURN IF ( NOT ISBLANK ( _a1 ), DIVIDE ( _a1 - _a0, _s0 ) )
+		formatString: #,0.0
+		displayFolder: 07 Customer Value
+		lineageTag: d8ef792d-2508-4a0d-86d2-b717c85d5402
+
+	/// Probability a starter stops within the selected horizon without intervention: 1 - S(horizon).
+	measure 'Control Stop Probability' =
+			VAR _s = [Survival at Horizon]
+			RETURN IF ( NOT ISBLANK ( _s ), 1 - _s )
+		formatString: 0.0%
+		displayFolder: 09 Prescriptive
+		lineageTag: a9bb6147-6cf1-4486-ad3a-d3669fb69947
+
+	/// Probability a starter stops within the horizon if an intervention achieves the target hazard ratio (proportional hazards): 1 - S(horizon)^HR.
+	measure 'Treatment Stop Probability' =
+			VAR _s = [Survival at Horizon]
+			RETURN IF ( NOT ISBLANK ( _s ), 1 - POWER ( _s, [Selected Target Hazard Ratio] ) )
+		formatString: 0.0%
+		displayFolder: 09 Prescriptive
+		lineageTag: 8f52866c-ec34-46c7-9a48-eed607fcdd13
+
+	/// Stops avoided per 1,000 treated subscribers within the horizon at the target hazard ratio.
+	measure 'Stops Avoided per 1,000' = 1000 * ( [Control Stop Probability] - [Treatment Stop Probability] )
+		formatString: #,0.0
+		displayFolder: 09 Prescriptive
+		lineageTag: 0fb45e04-90b1-4290-b523-715837181127
+
+	/// Stops needed to detect the target hazard ratio with the selected alpha (two-sided) and power, 1:1 allocation (Schoenfeld): 4 (z(1-a/2) + z(power))^2 / ln(HR)^2.
+	measure 'Required Stops for Test' =
+			VAR _za = NORM.S.INV ( 1 - [Test Alpha] / 2 )
+			VAR _zb = NORM.S.INV ( [Test Power] )
+			VAR _hr = [Selected Target Hazard Ratio]
+			RETURN IF ( _hr <> 1, ROUNDUP ( 4 * POWER ( _za + _zb, 2 ) / POWER ( LN ( _hr ), 2 ), 0 ) )
+		formatString: #,0
+		displayFolder: 09 Prescriptive
+		lineageTag: 36defe68-b2ef-444a-a8f8-f432a8fcbac4
+
+	/// Total subscribers (both arms) needed so the required stops occur within the horizon: required stops / average stop probability of the two arms.
+	measure 'Required Subscribers for Test' =
+			VAR _p = ( [Control Stop Probability] + [Treatment Stop Probability] ) / 2
+			RETURN IF ( _p > 0, ROUNDUP ( DIVIDE ( [Required Stops for Test], _p ), 0 ) )
+		formatString: #,0
+		displayFolder: 09 Prescriptive
+		lineageTag: 8f7019dc-7c6a-4cdf-ab17-3a8c9a1b2468
+
+	/// Subscribers excluded by data-quality rules (missing start date, stop before start).
+	measure 'Excluded Subscribers (DQ)' = COUNTROWS ( 'DQ Exclusions' )
+		formatString: #,0
+		displayFolder: 08 Statistics and Quality
+		lineageTag: f05782dc-4882-4e5f-a7f0-10fc38447522
+
+	/// Subscribers who started before 2004-01-01 and are only observed from that date.
+	measure 'Left-Truncated Subscribers' = CALCULATE ( [Subscribers], Subscribers[IsLeftTruncated] = 1 )
+		formatString: #,0
+		displayFolder: 08 Statistics and Quality
+		lineageTag: 75fad068-c1f3-47bd-ad00-63091e2d4a2e
+
+	/// Share of subscribers who are left-truncated.
+	measure 'Left-Truncated Share %' = DIVIDE ( [Left-Truncated Subscribers], [Subscribers] )
+		formatString: 0.0%
+		displayFolder: 08 Statistics and Quality
+		lineageTag: d2546d94-3ff5-456d-8811-a4ad618b8786
+
+	/// One-sentence summary for the executive page.
+	measure 'Headline Text' =
+			"Active base " & FORMAT ( [Active Subscribers], "#,0" )
+			    & " | 1-year survival " & FORMAT ( [Survival at 1 Year], "0.0%" )
+			    & " | median tenure " & FORMAT ( [Median Tenure (Days)], "#,0" ) & " days"
+			    & " | 2006 net adds " & FORMAT ( CALCULATE ( [Net Adds], 'Date'[Year] = 2006 ), "#,0;-#,0" )
+		displayFolder: 00 Narrative
+		lineageTag: 37da292e-c8ff-4862-9c54-ddb75d94d0ff
+
+	/// Describes the window and Compare By group behind the survival visuals.
+	measure 'Selection Context Text' =
+			"Window: " & SELECTEDVALUE ( 'Survival Window'[Window], "2004-2006 (full window)" )
+			    & " | Group: " & SELECTEDVALUE ( 'Compare By'[GroupDim], "All" )
+			    & IF ( HASONEVALUE ( 'Compare By'[GroupMember] ), " - " & VALUES ( 'Compare By'[GroupMember] ) )
+		displayFolder: 00 Narrative
+		lineageTag: bd904668-f866-4d84-9b23-63b0c458e8d4
+
+	/// Plain-language survival statement for the selected group.
+	measure 'Survival Sentence' =
+			IF ( NOT ISBLANK ( [Survival at 1 Year] ),
+			    FORMAT ( [Survival at 1 Year], "0%" ) & " of new subscribers are still active after one year and "
+			        & FORMAT ( [Survival at 2 Years], "0%" ) & " after two; half have left by day "
+			        & FORMAT ( [Median Tenure (Days)], "#,0" ) & "."
+			)
+		displayFolder: 00 Narrative
+		lineageTag: d08a71d2-bf9c-4f39-89bf-8546aa6d8a03
+
+	/// Kaplan-Meier survival S(t) at the tenure day in context (last day of a range) for the selected Compare By group and window. Left-truncation corrected; read from the life table (step function). Blank before the group's first observed tenure (pre-2004 cohorts are conditional on reaching tenure 731 or 1,462) and beyond its last.
+	measure Survival =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _t = MAX ( Tenure[Tenure] )
+			VAR _minT = CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _maxT = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _direct = IF ( HASONEVALUE ( Tenure[Tenure] ), CALCULATE ( MAX ( 'Survival Curve'[Survival] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _k ) && NOT ISBLANK ( _maxT ) && _t >= _minT && _t <= _maxT,
+			        IF ( NOT ISBLANK ( _direct ), _direct, [Survival (Stored)] )
+			    )
+		formatString: 0.0%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 94927588-a325-4d59-ba29-7f6ca0b04b35
+
+	/// Daily hazard for the selected Compare By group and window, read from the life table: stops / at risk at a single tenure day. Fast for daily charts; use [Hazard] for arbitrary slicer combinations.
+	measure 'Hazard (Group)' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			VAR _t = MAX ( Tenure[Tenure] )
+			VAR _minT = CALCULATE ( MIN ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _maxT = CALCULATE ( MAX ( 'Survival Curve'[Tenure] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w, REMOVEFILTERS ( Tenure ) )
+			VAR _stops = CALCULATE ( SUM ( 'Survival Curve'[Stops] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w )
+			VAR _n = CALCULATE ( SUM ( 'Survival Curve'[AtRisk] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w )
+			RETURN IF ( HASONEVALUE ( Tenure[Tenure] ) && NOT ISBLANK ( _k ) && _t >= _minT && _t <= _maxT, IF ( ISBLANK ( _n ), 0, DIVIDE ( _stops, _n ) ) )
+		formatString: 0.000%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 6e7df695-b90b-4654-8133-05b9bb9b328c
+
+	/// Subscribers at risk at a single tenure day for the selected Compare By group and window (blank on days with no entries, stops or censoring).
+	measure 'At Risk (Group)' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			RETURN IF ( HASONEVALUE ( Tenure[Tenure] ), CALCULATE ( SUM ( 'Survival Curve'[AtRisk] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w ) )
+		formatString: #,0
+		displayFolder: 03 Survival and Hazard
+		lineageTag: ab2ddedb-f64c-4a1d-991d-fa4c31232a15
+
+	/// Lower 95% limit of the group hazard (normal approximation, floored at 0).
+	measure 'Hazard (Group) Lower 95' =
+			VAR _h = [Hazard (Group)]
+			VAR _n = [At Risk (Group)]
+			RETURN IF ( _n > 0, MAX ( 0, _h - 1.959964 * SQRT ( _h * ( 1 - _h ) / _n ) ), _h )
+		formatString: 0.000%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: 901ba265-6f23-45e8-92ad-d4552b193876
+
+	/// Upper 95% limit of the group hazard (normal approximation).
+	measure 'Hazard (Group) Upper 95' =
+			VAR _h = [Hazard (Group)]
+			VAR _n = [At Risk (Group)]
+			RETURN IF ( _n > 0, _h + 1.959964 * SQRT ( _h * ( 1 - _h ) / _n ), _h )
+		formatString: 0.000%
+		displayFolder: 03 Survival and Hazard
+		lineageTag: fa7064a7-e7c1-451e-ae7c-29fe229714cf
+
+	/// Cause-specific daily hazard of voluntary stops for the selected Compare By group.
+	measure 'Hazard Voluntary (Group)' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			RETURN IF ( HASONEVALUE ( Tenure[Tenure] ), DIVIDE ( CALCULATE ( SUM ( 'Survival Curve'[StopsV] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w ), [At Risk (Group)] ) )
+		formatString: 0.000%
+		displayFolder: 04 Stop Reasons
+		lineageTag: 123a77e5-f3cf-4302-a159-44f95563cc8b
+
+	/// Cause-specific daily hazard of involuntary stops for the selected Compare By group.
+	measure 'Hazard Involuntary (Group)' =
+			VAR _k = [Selected Group Key]
+			VAR _w = [Selected Window Key]
+			RETURN IF ( HASONEVALUE ( Tenure[Tenure] ), DIVIDE ( CALCULATE ( SUM ( 'Survival Curve'[StopsI] ), REMOVEFILTERS ( 'Compare By' ), 'Compare By'[GroupKey] = _k, 'Survival Window'[WindowKey] = _w ), [At Risk (Group)] ) )
+		formatString: 0.000%
+		displayFolder: 04 Stop Reasons
+		lineageTag: e1f4d699-cc3f-4c42-8c74-90d3fa935474
+
+	/// Active subscribers with a risk score (Subscriber Analytics, Notebook 12).
+	measure 'Scored Subscribers' = COUNTROWS ( 'Subscriber Analytics' )
+		formatString: #,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 2d85af6f-0ef2-4e3a-b609-915920aea44a
+
+	/// Average probability of stopping within the next 365 days, for the scored subscribers in context.
+	measure 'Avg 12m Stop Probability' = AVERAGE ( 'Subscriber Analytics'[PStop365] )
+		formatString: 0.0%
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: df58d6b8-8a49-40bf-8e36-6611a98b802b
+
+	/// Expected number of stops in the next 365 days among scored subscribers in context (sum of stop probabilities).
+	measure 'Expected Stops 12m' = SUM ( 'Subscriber Analytics'[PStop365] )
+		formatString: #,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 70b946fa-f34f-4086-8d71-0b9486ed2365
+
+	/// Expected fee revenue in the next 365 days from scored subscribers in context.
+	measure 'Expected Revenue 12m' = SUM ( 'Subscriber Analytics'[ExpRevenue365] )
+		formatString: $#,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 2b28d8d7-eb96-458d-832e-7d01e8ede2b9
+
+	/// Twelve months of fees at current prices minus expected revenue: revenue lost to expected stops in the next 365 days.
+	measure 'Revenue at Risk 12m' = SUM ( 'Subscriber Analytics'[RevenueAtRisk365] )
+		formatString: $#,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: dfbd9c32-5fe1-4d01-a123-8f5fe02b2c4d
+
+	/// Revenue at risk as a share of twelve months of fees at current prices.
+	measure 'Revenue at Risk Share %' = DIVIDE ( [Revenue at Risk 12m], [Expected Revenue 12m] + [Revenue at Risk 12m] )
+		formatString: 0.0%
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 91d16350-6952-4a31-a334-d60baedec9fc
+
+	/// Average expected days active in the next 365 days per scored subscriber.
+	measure 'Expected Days Active 12m' = AVERAGE ( 'Subscriber Analytics'[ExpDays365] )
+		formatString: #,0.0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: fff2642d-e702-4a8b-acb8-39bc23bf2891
+
+	/// Scored subscribers in the High or Very high risk tiers (top 30% by stop probability).
+	measure 'High-Risk Subscribers' = CALCULATE ( COUNTROWS ( 'Subscriber Analytics' ), KEEPFILTERS ( 'Subscriber Analytics'[RiskTier] IN { "High", "Very high" } ) )
+		formatString: #,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: dcb5c222-73b4-41e1-b668-296787f684c4
+
+	/// Scored subscribers in the Very high risk tier (top 10% by stop probability).
+	measure 'Very-High-Risk Subscribers' = CALCULATE ( COUNTROWS ( 'Subscriber Analytics' ), KEEPFILTERS ( 'Subscriber Analytics'[RiskTier] = "Very high" ) )
+		formatString: #,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: aab4653e-d326-4976-8e7f-4420a0f4e605
+
+	/// High and Very high risk subscribers as a share of scored subscribers in context.
+	measure 'High-Risk Share %' = DIVIDE ( [High-Risk Subscribers], [Scored Subscribers] )
+		formatString: 0.0%
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 14e891c5-f6e6-45a0-a349-1c8f9b5ed1ee
+
+	/// Revenue at risk held by High and Very high risk subscribers.
+	measure 'High-Risk Revenue at Risk' = CALCULATE ( [Revenue at Risk 12m], KEEPFILTERS ( 'Subscriber Analytics'[RiskTier] IN { "High", "Very high" } ) )
+		formatString: $#,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 78e83540-5c40-4121-aa95-388f6f40315d
+
+	/// High or Very high risk subscribers paying a mid or high fee: the first retention list.
+	measure 'Protect Now Subscribers' = CALCULATE ( COUNTROWS ( 'Subscriber Analytics' ), KEEPFILTERS ( 'Subscriber Analytics'[Priority] = "Protect now" ) )
+		formatString: #,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 5590160c-b220-48fa-8885-99821ccaac4d
+
+	/// Revenue at risk held by the Protect now list.
+	measure 'Protect Now Revenue at Risk' = CALCULATE ( [Revenue at Risk 12m], KEEPFILTERS ( 'Subscriber Analytics'[Priority] = "Protect now" ) )
+		formatString: $#,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: d29d0272-ecc2-4dfe-aa6e-de951962236d
+
+	/// Benchmark: average 12-month stop probability from market-channel Kaplan-Meier curves (Notebook 10) for the same subscribers.
+	measure 'Avg 12m Stop Probability (Segment Curve)' = AVERAGE ( 'Subscriber Analytics'[PStop365SegmentKM] )
+		formatString: 0.0%
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 3981dd72-bf4c-4dd5-b08e-7b6f9924de29
+
+	/// Forecast scenario in use: the single selected scenario, otherwise central.
+	measure 'Selected Forecast Scenario' = SELECTEDVALUE ( Forecast[Scenario], "central" )
+		displayFolder: 99 Helpers
+		lineageTag: ce6654f6-ea87-4d8b-b365-b9d644e05410
+
+	/// Forecast stops in 2007 (existing base plus new starts) for the selected scenario (default central), Notebook 11.
+	measure 'Forecast Stops 2007' =
+			VAR _s = [Selected Forecast Scenario]
+			RETURN CALCULATE ( SUM ( Forecast[Stops] ), Forecast[Scenario] = _s )
+		formatString: #,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: d5940cb8-99f2-4a3a-b32a-2b63660109ab
+
+	/// Forecast 2007 stops among subscribers active on 28 Dec 2006, selected scenario.
+	measure 'Forecast Existing-Base Stops 2007' =
+			VAR _s = [Selected Forecast Scenario]
+			RETURN CALCULATE ( SUM ( Forecast[Stops] ), Forecast[Scenario] = _s, Forecast[Component] = "existing base" )
+		formatString: #,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 76434798-81bd-4d6f-8c02-2b95f2e31f84
+
+	/// Forecast 2007 fee revenue (existing base plus new starts), selected scenario.
+	measure 'Forecast Revenue 2007' =
+			VAR _s = [Selected Forecast Scenario]
+			RETURN CALCULATE ( SUM ( Forecast[Revenue] ), Forecast[Scenario] = _s )
+		formatString: $#,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 83683125-a38e-4655-bfcc-b1518d29c1e0
+
+	/// Forecast active subscribers at the end of 2007: existing base still active in December plus surviving 2007 starters, selected scenario.
+	measure 'Forecast Active Base End 2007' =
+			VAR _s = [Selected Forecast Scenario]
+			VAR _existing = CALCULATE ( SUM ( Forecast[ActiveEnd] ), Forecast[Scenario] = _s, Forecast[Component] = "existing base", Forecast[Month] = "2007-12" )
+			VAR _new = CALCULATE ( SUM ( Forecast[ActiveEnd] ), Forecast[Scenario] = _s, Forecast[Component] = "new starts (cohort of month)" )
+			RETURN _existing + _new
+		formatString: #,0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: b669622c-fe7f-40e6-804f-968eb7788d9e
+
+	/// Forecast end-2007 active base minus the active base at the 28 Dec 2006 cut-off, selected scenario.
+	measure 'Forecast Net Change in Base 2007' = [Forecast Active Base End 2007] - CALCULATE ( [Active Subscribers], REMOVEFILTERS () )
+		formatString: +#,0;-#,0;0
+		displayFolder: 10 Subscriber Analytics
+		lineageTag: 85f91f1e-907b-4f4b-83ec-b4bbb98ff9ab
+
+	/// Number of hypotheses (H1-H10) with verdict Supported.
+	measure 'Hypotheses Supported' = CALCULATE ( COUNTROWS ( 'Hypothesis Verdicts' ), 'Hypothesis Verdicts'[Verdict] = "Supported" )
+		formatString: 0
+		displayFolder: 08 Statistics and Quality
+		lineageTag: cb1644a9-048e-4caf-8966-540a08b830a3
+
+	/// Number of hypotheses (H1-H10) with verdict Partly Supported.
+	measure 'Hypotheses Partly Supported' = CALCULATE ( COUNTROWS ( 'Hypothesis Verdicts' ), 'Hypothesis Verdicts'[Verdict] = "Partly Supported" )
+		formatString: 0
+		displayFolder: 08 Statistics and Quality
+		lineageTag: 1468af76-39d9-4f46-8bec-37ad180ad5a6
+
+	/// Subscribers in the 2% stratified sample that feeds the custom survival visual (one row per subscriber).
+	measure 'Visual Sample Subscribers' = COUNTROWS ( 'Survival Visual Sample' )
+		formatString: #,0
+		displayFolder: 08 Statistics and Quality
+		lineageTag: 27ee000f-df94-4025-89bd-7eb7f0e933c1
+
+	column _
+		isHidden
+		lineageTag: a96f4862-7e57-4e44-a8b5-12000af76b41
+		isNameInferred
+		sourceColumn: [_]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("_", BLANK())
+

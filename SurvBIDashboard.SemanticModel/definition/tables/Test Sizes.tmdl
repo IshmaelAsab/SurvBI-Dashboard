@@ -1,0 +1,54 @@
+/// Retention-test sample sizes (Schoenfeld, two-sided 5%, 80% power) by target population and hazard ratio (Notebook 12).
+table 'Test Sizes'
+	lineageTag: cb25d51d-db72-43d6-85d7-156753164671
+
+	column Population
+		dataType: string
+		lineageTag: 1d0f0249-c210-414c-8a61-b79342acbf16
+		sourceColumn: Population
+
+	column ControlStopProbability
+		dataType: double
+		formatString: 0.0%
+		lineageTag: fba74071-eac8-4a76-a6c6-55cabf0cd495
+		summarizeBy: none
+		sourceColumn: ControlStopProbability
+
+	column TargetHazardRatio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8e4df045-6589-4800-a7fd-6f6a2ce4a30e
+		summarizeBy: none
+		sourceColumn: TargetHazardRatio
+
+	column StopsNeeded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 774f919b-3ff2-46f8-a861-56ae1a87e538
+		summarizeBy: none
+		sourceColumn: StopsNeeded
+
+	column SubscribersNeeded
+		dataType: int64
+		formatString: #,0
+		lineageTag: a2bf8d47-3812-4e7b-beb7-1e23a558d137
+		summarizeBy: none
+		sourceColumn: SubscribersNeeded
+
+	column StopsAvoidedPer1000
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c4b2cfa4-a73a-4a9a-b053-5a383c0bceee
+		summarizeBy: none
+		sourceColumn: StopsAvoidedPer1000
+
+	partition 'Test Sizes' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\test_sizes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Population", type text}, {"ControlStopProbability", type number}, {"TargetHazardRatio", type number}, {"StopsNeeded", Int64.Type}, {"SubscribersNeeded", Int64.Type}, {"StopsAvoidedPer1000", type number}}, "en-US")
+				in
+				    Typed
+

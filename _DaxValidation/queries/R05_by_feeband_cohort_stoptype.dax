@@ -1,0 +1,7 @@
+// R05 Fee band x start cohort x stop type grain
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Fee Band'[FeeBand], 'Start Cohort'[StartCohort], 'Stop Type'[StopTypeName],
+    "Subscribers", [Subscribers], "Stops", [Stops], "Average Monthly Fee", [Average Monthly Fee],
+    "Monthly Fee Run-Rate", [Monthly Fee Run-Rate], "Left-Truncated Subscribers", [Left-Truncated Subscribers]
+)

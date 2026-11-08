@@ -1,0 +1,253 @@
+{
+  "subscribers": {
+    "rows_raw": 5068035,
+    "rows_used": 5067853,
+    "excluded": 182,
+    "columns": [
+      "SubscriberId",
+      "RatePlan",
+      "MonthlyFee",
+      "Market",
+      "Channel",
+      "StartDate",
+      "StopDate",
+      "StopType",
+      "Tenure",
+      "IsActive"
+    ],
+    "start_min": "1958-01-02",
+    "start_max": "2006-12-28",
+    "stop_min": "2004-01-01",
+    "stop_max": "2006-12-28",
+    "active": 2390793,
+    "stopped": 2677060,
+    "stop_types": {
+      "V": 1871096,
+      "I": 790457,
+      "M": 15507
+    },
+    "markets": {
+      "Gotham": 2548866,
+      "Metropolis": 1584129,
+      "Smallville": 934858
+    },
+    "channels": {
+      "Dealer": 2765228,
+      "Store": 820071,
+      "Mail": 771265,
+      "Chain": 711289
+    },
+    "plans": {
+      "Bottom": 4128075,
+      "Middle": 612005,
+      "Top": 327773
+    },
+    "fee_mean": 39.29160830039861,
+    "fee_median": 35.0,
+    "fee_min": 0.0,
+    "fee_max": 360.0,
+    "pre2004": 2006134,
+    "starts_by_year": {
+      "2000": 146975,
+      "2001": 250471,
+      "2002": 482291,
+      "2003": 865219,
+      "2004": 1112707,
+      "2005": 1292819,
+      "2006": 656193
+    }
+  },
+  "calendar": {
+    "rows": 36890,
+    "min": "1950-01-01",
+    "max": "2050-12-31",
+    "holidays": 3734
+  },
+  "outputs": {
+    "survival_input": {
+      "rows": 1935976,
+      "columns": [
+        "WindowKey",
+        "Market",
+        "Channel",
+        "RatePlan",
+        "FeeBandKey",
+        "StartCohortKey",
+        "Tenure",
+        "Entries",
+        "FeeEntries",
+        "FeeSqEntries",
+        "StopsV",
+        "StopsI",
+        "StopsM",
+        "Censored",
+        "FeeExits",
+        "FeeSqExits",
+        "FeeStops",
+        "FeeSqStops",
+        "Stops"
+      ]
+    },
+    "survival_curve": {
+      "rows": 738427,
+      "columns": [
+        "WindowKey",
+        "GroupDim",
+        "GroupMember",
+        "Tenure",
+        "Entries",
+        "StopsV",
+        "StopsI",
+        "StopsM",
+        "Censored",
+        "GroupKey",
+        "Stops",
+        "AtRisk",
+        "Hazard",
+        "LogSurvTerm",
+        "ZeroFlag",
+        "GreenwoodTerm",
+        "Survival",
+        "SurvivalPrior",
+        "NextTenure",
+        "CifTermV",
+        "CifTermI",
+        "CifTermM",
+        "CumHazard",
+        "CumGreenwood",
+        "CifV",
+        "CifI",
+        "CifM"
+      ]
+    },
+    "survival_visual_feed": {
+      "rows": 86930,
+      "columns": [
+        "FeedRowId",
+        "GroupDim",
+        "GroupMember",
+        "EntryMonth",
+        "TenureMonth",
+        "StopFlag",
+        "SubscriberCount",
+        "GroupKey",
+        "StopStatus"
+      ]
+    },
+    "survival_visual_sample": {
+      "rows": 101355,
+      "columns": [
+        "SampleId",
+        "SubscriberId",
+        "Market",
+        "Channel",
+        "RatePlan",
+        "FeeBandKey",
+        "StartCohortKey",
+        "EntryMonth",
+        "TenureMonth",
+        "EntryDays",
+        "TenureDays",
+        "StopFlag",
+        "StopStatus",
+        "StopType"
+      ]
+    },
+    "subscriber_analytics": {
+      "rows": 2390793,
+      "columns": [
+        "CustomerKey",
+        "Market",
+        "Channel",
+        "RatePlan",
+        "FeeBand",
+        "Cohort",
+        "StartDate",
+        "StartYear",
+        "Tenure",
+        "MonthlyFee",
+        "p_stop_365",
+        "conditional_survival_365",
+        "exp_days_365",
+        "exp_revenue_365",
+        "revenue_at_risk_365",
+        "risk_decile",
+        "risk_tier",
+        "value_tier",
+        "priority",
+        "p_stop_365_segment_km",
+        "exp_days_365_segment_km"
+      ],
+      "tiers": {
+        "Low": 956317,
+        "Medium": 717238,
+        "High": 478158,
+        "Very high": 239080
+      },
+      "priority": {
+        "Maintain": 1195920,
+        "Protect now": 610881,
+        "Nurture": 477635,
+        "Retain at low cost": 106357
+      }
+    },
+    "forecast_stops.csv": {
+      "rows": 468,
+      "columns": [
+        "market",
+        "channel",
+        "month",
+        "stops",
+        "revenue",
+        "active_end",
+        "scenario",
+        "component"
+      ]
+    },
+    "hazard_ratios.csv": {
+      "rows": 15,
+      "columns": [
+        "model",
+        "factor",
+        "level",
+        "reference",
+        "HR",
+        "HR_lo",
+        "HR_hi",
+        "p_value"
+      ]
+    },
+    "hypothesis_verdicts.csv": {
+      "rows": 10,
+      "columns": [
+        "hypothesis_id",
+        "notebook",
+        "hypothesis",
+        "verdict",
+        "evidence",
+        "caveat"
+      ]
+    },
+    "test_sizes.csv": {
+      "rows": 12,
+      "columns": [
+        "Population",
+        "ControlStopProbability",
+        "TargetHazardRatio",
+        "StopsNeeded",
+        "SubscribersNeeded",
+        "StopsAvoidedPer1000"
+      ]
+    },
+    "sequential_boundaries.csv": {
+      "rows": 3,
+      "columns": [
+        "Look",
+        "InformationFraction",
+        "CumulativeAlphaSpent",
+        "ZBoundary",
+        "NominalP"
+      ]
+    }
+  }
+}

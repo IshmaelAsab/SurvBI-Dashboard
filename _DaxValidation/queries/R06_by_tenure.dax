@@ -1,0 +1,19 @@
+// R06 Single tenure day grain (104 sampled days, window All, all segments): slicer-aware hazard, fee and helper measures
+EVALUATE
+SUMMARIZECOLUMNS (
+    Tenure[Tenure],
+    TREATAS ( { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 45, 60, 90, 99, 100, 101, 120, 150, 152, 180, 270, 300, 330, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 400, 450, 500, 547, 600, 700, 715, 720, 725, 729, 730, 731, 735, 740, 745, 900, 1000, 1094, 1095, 1096, 1200, 1460, 1461, 1462, 1463, 1500, 1825, 2000, 2500, 3000, 4000, 5000, 7000, 10000, 15000, 16800, 17000, 17703 }, Tenure[Tenure] ),
+    "Population at Risk", [Population at Risk], "Stops in Tenure Range", [Stops in Tenure Range], "Hazard", [Hazard],
+    "Hazard Standard Error", [Hazard Standard Error], "Hazard Lower 95", [Hazard Lower 95], "Hazard Upper 95", [Hazard Upper 95],
+    "Naive Hazard", [Naive Hazard], "Truncation Bias %", [Truncation Bias %],
+    "Hazard Voluntary", [Hazard Voluntary], "Hazard Involuntary", [Hazard Involuntary], "Hazard Migration", [Hazard Migration],
+    "Voluntary Share of Stops at Tenure", [Voluntary Share of Stops at Tenure],
+    "Fee at Risk", [Fee at Risk], "Fee Squared at Risk", [Fee Squared at Risk],
+    "Avg Fee of Subscribers at Risk", [Avg Fee of Subscribers at Risk], "Avg Fee of Stoppers", [Avg Fee of Stoppers],
+    "Avg Fee of Survivors", [Avg Fee of Survivors], "Fee Gap (Stoppers minus Survivors)", [Fee Gap (Stoppers minus Survivors)],
+    "Fee Gap Standard Error", [Fee Gap Standard Error], "Fee Gap Lower 95", [Fee Gap Lower 95], "Fee Gap Upper 95", [Fee Gap Upper 95],
+    "Low At-Risk Flag", [Low At-Risk Flag], "Subscriber-Days at Risk", [Subscriber-Days at Risk],
+    "Stop Rate per 1,000 Subscriber-Days", [Stop Rate per 1,000 Subscriber-Days],
+    "Tenure Range Start", [Tenure Range Start], "Tenure Range End", [Tenure Range End],
+    "Subscribers", [Subscribers], "Active Subscribers", [Active Subscribers]
+)

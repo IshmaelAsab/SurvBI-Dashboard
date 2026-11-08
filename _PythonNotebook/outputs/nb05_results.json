@@ -1,0 +1,15 @@
+{
+  "S365_by_market": {
+    "Gotham": 0.6451379885893951,
+    "Metropolis": 0.686553800311735,
+    "Smallville": 0.8552679441061481
+  },
+  "S365_range": {
+    "Channel": 0.1918477092874108,
+    "Fee Band": 0.28369202411982475,
+    "Market": 0.21012995551675306,
+    "Rate Plan": 0.14703179439880076
+  },
+  "stratified_channel_chi2": 53299.98401348704,
+  "unstratified_channel_chi2": 94189.39110840406
+}

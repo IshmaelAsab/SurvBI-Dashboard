@@ -1,0 +1,295 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 4544.6221629171368,
+            "y": 199.75376724512975
+          },
+          "nodeIndex": "Subscribers",
+          "nodeLineageTag": "e319810e-0447-45cc-8e48-e5435eb8d13c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 137.69434441169136
+          },
+          "nodeIndex": "DQ Exclusions",
+          "nodeLineageTag": "9328e159-916d-4447-870c-287d7a36819b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4260.6221629171368,
+            "y": 199.75376724512975
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "675b19da-4d8f-448c-a26b-c6d11ac1ebeb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 223.69434441169139
+          },
+          "nodeIndex": "Channel",
+          "nodeLineageTag": "579a5237-7bc4-4098-bd18-7d02adb524d2",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 175.69434441169139
+          },
+          "nodeIndex": "Compare By",
+          "nodeLineageTag": "ea157e59-7eb0-40eb-b82a-0de66542ac1b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 199.69434441169139
+          },
+          "nodeIndex": "Fee Band",
+          "nodeLineageTag": "c64a1279-1e52-4dbf-aa32-6cc3ed590241",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 223.69434441169139
+          },
+          "nodeIndex": "Market",
+          "nodeLineageTag": "9b9378e3-b2db-46fe-80da-e2a5ebf6831b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 223.69434441169139
+          },
+          "nodeIndex": "Rate Plan",
+          "nodeLineageTag": "d22c582f-8a27-4381-87d1-965b11af53f0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 211.69434441169139
+          },
+          "nodeIndex": "Start Cohort",
+          "nodeLineageTag": "4d5abc78-9511-439d-9706-3dcabfe5c391",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 211.69434441169139
+          },
+          "nodeIndex": "Stop Type",
+          "nodeLineageTag": "4089aa4b-411f-43f9-857b-3d92b33ef503",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 187.69434441169139
+          },
+          "nodeIndex": "Survival Window",
+          "nodeLineageTag": "34bfc51b-ce3a-4777-aac8-bc9ffbab0ab7",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 139.69434441169139
+          },
+          "nodeIndex": "Tenure",
+          "nodeLineageTag": "ffe94f5a-faf4-48bb-aabd-4f0e6bcecc7d",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4828.6221629171368,
+            "y": 172.17948870333177
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "c0e476f1-db01-444c-b0cd-69d71556bed6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5112.6221629171368,
+            "y": 172.17948870333177
+          },
+          "nodeIndex": "Param Discount Rate",
+          "nodeLineageTag": "45fd1d4b-5d5c-46f0-81ea-dcb621bdeafa",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5396.6221629171368,
+            "y": 172.17948870333177
+          },
+          "nodeIndex": "Param Horizon",
+          "nodeLineageTag": "56219e60-8d16-4266-b8e2-fc981d55146b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5680.6221629171368,
+            "y": 172.17948870333177
+          },
+          "nodeIndex": "Param Min At Risk",
+          "nodeLineageTag": "9f076a67-0b8e-430b-8b54-2613268a4ae1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5964.6221629171368,
+            "y": 172.17948870333177
+          },
+          "nodeIndex": "Param Target Hazard Ratio",
+          "nodeLineageTag": "6d6bc23d-5b80-4322-92bb-917330185bae",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6248.6221629171368,
+            "y": 208.17948870333177
+          },
+          "nodeIndex": "Param Test Settings",
+          "nodeLineageTag": "ff4c7658-40a3-4a03-b9d7-cf3c7b12d4c9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6532.6221629171368,
+            "y": 98.9072051407924
+          },
+          "nodeIndex": "Survival Input",
+          "nodeLineageTag": "5e617189-215c-4073-8fea-cbd52dec5e26",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6816.6221629171368,
+            "y": 83.392349432432809
+          },
+          "nodeIndex": "Survival Curve",
+          "nodeLineageTag": "ab06337f-7de6-406c-9a33-0ffa64370ef6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7100.6221629171368,
+            "y": 85.392349432432809
+          },
+          "nodeIndex": "Survival Visual Feed",
+          "nodeLineageTag": "1ac62c4b-49ed-4636-84d0-9df2116b0437",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 10,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,386 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ed882890619255486434",
+  "position": {
+    "x": 968,
+    "y": 696,
+    "z": 14000,
+    "height": 334,
+    "width": 912,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "telecomSurvivalKM6F3A9C2E8B1D4",
+    "query": {
+      "queryState": {
+        "id": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Survival Visual Sample"
+                    }
+                  },
+                  "Property": "SampleId"
+                }
+              },
+              "queryRef": "Survival Visual Sample.SampleId",
+              "nativeQueryRef": "SampleId"
+            }
+          ]
+        },
+        "time": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Survival Visual Sample"
+                    }
+                  },
+                  "Property": "TenureDays"
+                }
+              },
+              "queryRef": "Survival Visual Sample.TenureDays",
+              "nativeQueryRef": "TenureDays"
+            }
+          ]
+        },
+        "event": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Survival Visual Sample"
+                    }
+                  },
+                  "Property": "StopFlag"
+                }
+              },
+              "queryRef": "Survival Visual Sample.StopFlag",
+              "nativeQueryRef": "StopFlag"
+            }
+          ]
+        },
+        "entry": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Survival Visual Sample"
+                    }
+                  },
+                  "Property": "EntryDays"
+                }
+              },
+              "queryRef": "Survival Visual Sample.EntryDays",
+              "nativeQueryRef": "EntryDays"
+            }
+          ]
+        },
+        "group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Survival Visual Sample"
+                    }
+                  },
+                  "Property": "StartCohortKey"
+                }
+              },
+              "queryRef": "Survival Visual Sample.StartCohortKey",
+              "nativeQueryRef": "StartCohortKey"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "survival": [
+        {
+          "properties": {
+            "measure": {
+              "expr": {
+                "Literal": {
+                  "Value": "'H'"
+                }
+              }
+            },
+            "showCI": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "confLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "'0.95'"
+                }
+              }
+            },
+            "showCensor": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showMedian": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "zoomY": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "eventCoding": [
+        {
+          "properties": {
+            "eventValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1'"
+                }
+              }
+            },
+            "censorValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "'0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "riskTable": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "tickInterval": {
+              "expr": {
+                "Literal": {
+                  "Value": "180D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "support": [
+        {
+          "properties": {
+            "minAtRisk": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
+            },
+            "fadeTail": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "axes": [
+        {
+          "properties": {
+            "timeUnit": {
+              "expr": {
+                "Literal": {
+                  "Value": "'days'"
+                }
+              }
+            },
+            "maxTime": {
+              "expr": {
+                "Literal": {
+                  "Value": "1095D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "cohorts": [
+        {
+          "properties": {
+            "maxCohorts": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            },
+            "showLogRank": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "text": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "autoScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cumulative hazard H(t), Nelson-Aalen, by start year (2004-2006 starters, observed from day 0)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter9c31bc6d6e01ccea1fe7e945",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Survival Visual Sample"
+              }
+            },
+            "Property": "StartCohortKey"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Survival Visual Sample",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "StartCohortKey"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "2004L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "2005L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "2006L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "19f6aae7f707e8414ec4",
+  "displayName": "Retention Test Planner",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

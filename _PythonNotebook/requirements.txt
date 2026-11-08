@@ -1,0 +1,18 @@
+# Survival analysis solution - Python 3.12 (.venv at project root)
+numpy
+pandas
+pyarrow
+scipy
+statsmodels
+lifelines
+scikit-survival
+matplotlib
+jupyter
+ipykernel
+nbformat
+nbconvert
+papermill
+openpyxl
+python-docx
+jupytext
+pymupdf

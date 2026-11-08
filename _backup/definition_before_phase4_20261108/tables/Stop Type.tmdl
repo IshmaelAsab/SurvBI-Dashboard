@@ -1,0 +1,30 @@
+/// Stop reason dimension (competing risks).
+table 'Stop Type'
+	lineageTag: 4089aa4b-411f-43f9-857b-3d92b33ef503
+
+	column StopTypeName
+		dataType: string
+		lineageTag: cc88599d-8a0d-46dd-bc49-ae546474aa4f
+		sourceColumn: StopTypeName
+		sortByColumn: StopTypeSort
+
+	column StopTypeCode
+		dataType: string
+		lineageTag: eceab246-02c3-4c26-8421-aafbe2e84137
+		sourceColumn: StopTypeCode
+
+	column StopTypeSort
+		dataType: int64
+		isHidden
+		lineageTag: bedfde72-0d54-4ad0-902e-da2cb9f4e40b
+		summarizeBy: none
+		sourceColumn: StopTypeSort
+
+	partition 'Stop Type' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [StopTypeName = text, StopTypeCode = text, StopTypeSort = Int64.Type], {{"Voluntary", "V", 1}, {"Involuntary", "I", 2}, {"Migration", "M", 3}, {"Active", "", 4}})
+				in
+				    Source
+

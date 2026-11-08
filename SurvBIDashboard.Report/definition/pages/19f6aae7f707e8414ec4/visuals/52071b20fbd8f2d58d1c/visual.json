@@ -1,0 +1,231 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "52071b20fbd8f2d58d1c",
+  "position": {
+    "x": 40,
+    "y": 324,
+    "z": 11000,
+    "height": 345,
+    "width": 1240,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Test Sizes"
+                    }
+                  },
+                  "Property": "Population"
+                }
+              },
+              "queryRef": "Test Sizes.Population",
+              "nativeQueryRef": "Population"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Test Sizes"
+                    }
+                  },
+                  "Property": "ControlStopProbability"
+                }
+              },
+              "queryRef": "Test Sizes.ControlStopProbability",
+              "nativeQueryRef": "ControlStopProbability",
+              "displayName": "Control stop prob."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Test Sizes"
+                    }
+                  },
+                  "Property": "TargetHazardRatio"
+                }
+              },
+              "queryRef": "Test Sizes.TargetHazardRatio",
+              "nativeQueryRef": "TargetHazardRatio",
+              "displayName": "Target HR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Test Sizes"
+                    }
+                  },
+                  "Property": "StopsNeeded"
+                }
+              },
+              "queryRef": "Test Sizes.StopsNeeded",
+              "nativeQueryRef": "StopsNeeded",
+              "displayName": "Stops needed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Test Sizes"
+                    }
+                  },
+                  "Property": "SubscribersNeeded"
+                }
+              },
+              "queryRef": "Test Sizes.SubscribersNeeded",
+              "nativeQueryRef": "SubscribersNeeded",
+              "displayName": "Subscribers needed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Test Sizes"
+                    }
+                  },
+                  "Property": "StopsAvoidedPer1000"
+                }
+              },
+              "queryRef": "Test Sizes.StopsAvoidedPer1000",
+              "nativeQueryRef": "StopsAvoidedPer1000",
+              "displayName": "Stops avoided / 1,000"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D4D4D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pre-computed test sizes for the main target populations (Notebook 12)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

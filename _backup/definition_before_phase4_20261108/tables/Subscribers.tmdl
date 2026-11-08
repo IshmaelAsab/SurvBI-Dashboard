@@ -1,0 +1,165 @@
+table Subscribers
+	lineageTag: e319810e-0447-45cc-8e48-e5435eb8d13c
+
+	column SubscriberId
+		dataType: int64
+		formatString: 0
+		lineageTag: 114649eb-0ea4-4c21-9267-f66d3c01dcb0
+		summarizeBy: none
+		sourceColumn: SubscriberId
+
+		annotation SummarizationSetBy = Automatic
+
+	column RatePlan
+		dataType: string
+		isHidden
+		lineageTag: 75934247-ada8-43f3-ba72-fb33209496f9
+		summarizeBy: none
+		sourceColumn: RatePlan
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyFee
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: a2c23c8d-cc41-4e5b-a141-5effe455740e
+		summarizeBy: none
+		sourceColumn: MonthlyFee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Market
+		dataType: string
+		isHidden
+		lineageTag: b0669096-5ff8-461a-936c-228018fc49a9
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		isHidden
+		lineageTag: 0d3e1271-76c0-4730-834c-c98c543d989c
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 78612ba8-88db-4cc2-9bdd-720244cc1e71
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StopDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4c4f62ab-5319-49ff-8a80-bf861de11d91
+		summarizeBy: none
+		sourceColumn: StopDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StopType
+		dataType: string
+		lineageTag: eb8f1f8d-301a-409d-90a5-1c7a423021be
+		summarizeBy: none
+		sourceColumn: StopType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tenure
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ec809e2-1370-4266-a779-15050ed0e728
+		summarizeBy: none
+		sourceColumn: Tenure
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: int64
+		formatString: 0
+		lineageTag: 260310c7-e79d-471c-ab65-7a64b6447fd3
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 if the subscriber has stopped, 0 if active (censored).
+	column StopFlag
+		dataType: int64
+		lineageTag: 0d711acf-e7d7-4833-b406-aa4bb81cb22c
+		summarizeBy: none
+		sourceColumn: StopFlag
+
+	/// Tenure in days at which the subscriber came under observation: max(0, 2004-01-01 minus StartDate). Left-truncation entry time.
+	column EntryTenure
+		dataType: int64
+		lineageTag: 14ba37d5-b4e5-4f11-a3ee-f2fafef041a6
+		summarizeBy: none
+		sourceColumn: EntryTenure
+
+	/// 1 if StartDate is before 2004-01-01, the start of the stop-observation window.
+	column IsLeftTruncated
+		dataType: int64
+		lineageTag: 4986ed54-14cb-4e72-b3d5-4affe14d7c0e
+		summarizeBy: none
+		sourceColumn: IsLeftTruncated
+
+	/// Calendar year of StartDate.
+	column StartYear
+		dataType: int64
+		lineageTag: 420e7807-a890-4e62-aa5f-e72890b198c4
+		summarizeBy: none
+		sourceColumn: StartYear
+
+	/// Key to Start Cohort (1999 = before 2000, 2001 = 2000-2001, 2003 = 2002-2003, else the year).
+	column StartCohortKey
+		dataType: int64
+		isHidden
+		lineageTag: 131bfd22-7c0b-4a8b-8af1-8f83e533823e
+		summarizeBy: none
+		sourceColumn: StartCohortKey
+
+	/// Key to Fee Band.
+	column FeeBandKey
+		dataType: int64
+		isHidden
+		lineageTag: f712a13c-9dc6-411d-b78c-311f1536ec41
+		summarizeBy: none
+		sourceColumn: FeeBandKey
+
+	/// Tenure in 30.4-day months (floor).
+	column TenureMonth
+		dataType: int64
+		lineageTag: 26a4c907-622d-41bd-b850-c841d96731a4
+		summarizeBy: none
+		sourceColumn: TenureMonth
+
+	/// Voluntary, Involuntary, Migration or Active.
+	column StopTypeName
+		dataType: string
+		isHidden
+		lineageTag: b6a0af5a-68dc-4ae3-95ad-b5ff9718508c
+		sourceColumn: StopTypeName
+
+	partition Subscribers = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase, [Query = "SELECT SubscriberId, RatePlan, CAST(MonthlyFee AS decimal(10, 2)) AS MonthlyFee, Market, Channel, StartDate, StopDate, StopType, Tenure, IsActive, 1 - IsActive AS StopFlag, CASE WHEN StartDate >= '2004-01-01' THEN 0 ELSE DATEDIFF(day, StartDate, '2004-01-01') END AS EntryTenure, CASE WHEN StartDate < '2004-01-01' THEN 1 ELSE 0 END AS IsLeftTruncated, YEAR(StartDate) AS StartYear, CASE WHEN YEAR(StartDate) < 2000 THEN 1999 WHEN YEAR(StartDate) < 2002 THEN 2001 WHEN YEAR(StartDate) < 2004 THEN 2003 ELSE YEAR(StartDate) END AS StartCohortKey, CASE WHEN MonthlyFee < 30 THEN 1 WHEN MonthlyFee < 40 THEN 2 WHEN MonthlyFee < 50 THEN 3 WHEN MonthlyFee < 70 THEN 4 WHEN MonthlyFee < 100 THEN 5 ELSE 6 END AS FeeBandKey, CAST(FLOOR(Tenure / 30.4) AS int) AS TenureMonth, CASE StopType WHEN 'V' THEN 'Voluntary' WHEN 'I' THEN 'Involuntary' WHEN 'M' THEN 'Migration' ELSE 'Active' END AS StopTypeName FROM dbo.Subscribers WHERE StartDate IS NOT NULL AND Tenure >= 0", CommandTimeout = #duration(0, 1, 0, 0)]),
+				    Typed = Table.TransformColumnTypes(Source, {{"SubscriberId", Int64.Type}, {"MonthlyFee", type number}, {"StartDate", type date}, {"StopDate", type date}, {"Tenure", Int64.Type}, {"IsActive", Int64.Type}, {"StopFlag", Int64.Type}, {"EntryTenure", Int64.Type}, {"IsLeftTruncated", Int64.Type}, {"StartYear", Int64.Type}, {"StartCohortKey", Int64.Type}, {"FeeBandKey", Int64.Type}, {"TenureMonth", Int64.Type}})
+				in
+				    Typed
+

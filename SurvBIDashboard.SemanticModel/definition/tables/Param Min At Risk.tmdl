@@ -1,0 +1,13 @@
+/// Minimum subscribers at risk before a hazard or survival point is shown as reliable.
+table 'Param Min At Risk'
+	lineageTag: 9f076a67-0b8e-430b-8b54-2613268a4ae1
+
+	column 'Min At Risk'
+		lineageTag: a45494c5-5780-4ed2-89cc-a90da38dc59b
+		isNameInferred
+		sourceColumn: [Min At Risk]
+
+	partition 'Param Min At Risk' = calculated
+		mode: import
+		source = DATATABLE("Min At Risk", INTEGER, {{20}, {50}, {100}, {500}, {1000}})
+

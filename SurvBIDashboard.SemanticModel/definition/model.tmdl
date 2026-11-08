@@ -1,0 +1,47 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Subscribers","Date","DQ Exclusions","Market","Channel","Rate Plan","Fee Band","Start Cohort","Stop Type","Survival Window","Compare By","Tenure","Survival Input","Survival Curve","Survival Visual Feed","SqlServer","SqlDatabase"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Date
+ref table Subscribers
+ref table 'DQ Exclusions'
+ref table Market
+ref table Channel
+ref table 'Rate Plan'
+ref table 'Fee Band'
+ref table 'Start Cohort'
+ref table 'Stop Type'
+ref table 'Survival Window'
+ref table 'Compare By'
+ref table Tenure
+ref table _Measures
+ref table 'Param Horizon'
+ref table 'Param Target Hazard Ratio'
+ref table 'Param Discount Rate'
+ref table 'Param Min At Risk'
+ref table 'Param Test Settings'
+ref table 'Survival Input'
+ref table 'Survival Curve'
+ref table 'Survival Visual Feed'
+ref table 'Subscriber Analytics'
+ref table 'Survival Visual Sample'
+ref table 'Hazard Ratios'
+ref table Forecast
+ref table 'Hypothesis Verdicts'
+ref table 'Test Sizes'
+ref table 'Sequential Boundaries'
+
+ref cultureInfo en-US
+

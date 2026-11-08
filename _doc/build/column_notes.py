@@ -1,0 +1,151 @@
+"""Business descriptions for model columns that have no TMDL description.
+
+The documentation generator uses the TMDL description when one exists and falls back to these notes.
+Keyed by column name (applies in every table) or by (table, column) for table-specific meaning.
+"""
+
+BY_NAME = {
+    # dimension keys and labels
+    "Market": "Market (Gotham, Metropolis, Smallville).",
+    "Channel": "Acquisition channel (Dealer, Store, Chain, Mail).",
+    "RatePlan": "Rate plan (Bottom, Middle, Top).",
+    "FeeBandKey": "Monthly fee band key (1 = Under $30 ... 6 = $100+); joins to Fee Band.",
+    "StartCohortKey": "Start cohort key (start year; 1999 = before 2000, 2001 = 2000-2001, 2003 = 2002-2003); joins to Start Cohort.",
+    "WindowKey": "Survival window key: All (2004-2006), 2004, 2005, 2006 or Naive (no truncation correction).",
+    "GroupDim": "Compare By dimension: All, Market, Channel, Rate Plan, Fee Band, Start Cohort or Market x Channel.",
+    "GroupMember": "Member of the Compare By dimension (for example Gotham, or Gotham | Store).",
+    "GroupKey": "GroupDim and GroupMember joined with '|'; key to Compare By.",
+    "Tenure": "Tenure in days (0 = start day).",
+    "TenureMonth": "Tenure in completed months (days / 30.4, rounded down).",
+    "SubscriberId": "Subscriber identifier.",
+    "MonthlyFee": "Monthly fee in dollars.",
+    "StartDate": "Service start date.",
+    "StopDate": "Service stop date; blank when still active.",
+    "StopType": "Stop type code: V voluntary, I involuntary, M migration; blank when active.",
+    "IsActive": "1 if the subscriber had not stopped by the censor date (28 Dec 2006).",
+    "StopFlag": "1 if the subscriber stopped (event), 0 if still active (right-censored).",
+    "StopStatus": "Stopped or Active (text form of StopFlag).",
+    # sort helpers
+    "ChannelSort": "Display order of channels.",
+    "MarketSort": "Display order of markets.",
+    "RatePlanSort": "Display order of rate plans.",
+    "GroupDimSort": "Display order of Compare By dimensions.",
+    "GroupMemberSort": "Display order of members within a dimension.",
+    "GroupKeySort": "Display order of GroupKey (dimension x 100 + member).",
+    "StopTypeSort": "Display order of stop types.",
+    "WindowSort": "Display order of survival windows.",
+    "TenureBandSort": "Display order of tenure bands.",
+    "ScenarioSort": "Display order of forecast scenarios.",
+    "FactorSort": "Display order of model factors.",
+    "RowSort": "Display order of factor levels.",
+    "HypothesisSort": "Display order of hypotheses (H1-H10).",
+    "VerdictSort": "Display order of verdicts.",
+    "RiskTierSort": "Display order of risk tiers (1 = Very high).",
+    "ValueTierSort": "Display order of value tiers (1 = High fee).",
+    "PrioritySort": "Display order of action priorities (1 = Protect now).",
+    # stop counts
+    "Stops": "Number of stops (all reasons).",
+    "StopsV": "Number of voluntary stops.",
+    "StopsI": "Number of involuntary stops.",
+    "StopsM": "Number of migration stops.",
+    "Censored": "Number of subscribers censored (still active at the window end) at this tenure.",
+    "Entries": "Number of subscribers entering the risk set at this tenure (0 for new starts; tenure on the window start for left-truncated subscribers).",
+}
+
+BY_TABLE = {
+    "Date": {
+        "Date": "Calendar date (1958-2008); marked as the model's date table.",
+        "DOW": "Day of week name.", "DOWint": "Day of week number.", "Year": "Calendar year.", "Month": "Month number (1-12).",
+        "DOM": "Day of month.", "MonthAbbr": "Month abbreviation (sorted by Month).", "DOY": "Day of year.",
+        "NumHolidays": "Number of holidays on the date (SQLBook calendar).", "HolidayName": "Holiday name, if any.",
+        "HolidayType": "Holiday type, if any.", "MonthStart": "First day of the month (monthly axis).",
+        "YearMonthKey": "Year x 100 + month (sort key).", "YearMonth": "Year-month label yyyy-mm (sorted by YearMonthKey).",
+        "Quarter": "Quarter number (1-4).", "YearQuarter": "Year and quarter label.",
+    },
+    "DQ Exclusions": {"ExclusionReason": "Why the record is excluded: missing start date, or stop before start (negative tenure).",
+                      "Tenure": "Tenure in days as recorded (may be negative for excluded records)."},
+    "Fee Band": {"FeeBand": "Fee band label (Under $30 ... $100+).", "FeeMin": "Lower bound of the band (inclusive).",
+                 "FeeMax": "Upper bound of the band (exclusive)."},
+    "Forecast": {
+        "Month": "Forecast month, yyyy-mm (2007).", "Stops": "Forecast stops in the month.",
+        "Revenue": "Forecast fee revenue in the month (dollars).",
+        "ActiveEnd": "Existing base: subscribers active at month end. New starts: survivors of that month's starts at the end of 2007.",
+        "Scenario": "Forecast scenario: central, pessimistic or optimistic.",
+        "Component": "existing base, or new starts (cohort of month).", "MonthStart": "First day of the forecast month.",
+    },
+    "Hazard Ratios": {
+        "Model": "Model that produced the estimate.", "Factor": "Model factor (Market, Channel, Fee band, Start cohort).",
+        "Level": "Factor level compared with the reference.", "Reference": "Reference level of the factor.",
+        "HR": "Adjusted hazard ratio (above 1 = riskier than the reference).", "HRLower95": "Lower 95% confidence limit of HR.",
+        "HRUpper95": "Upper 95% confidence limit of HR.", "PValue": "Two-sided p-value for HR = 1.",
+        "FactorLevel": "Factor and level label for charts.",
+    },
+    "Hypothesis Verdicts": {
+        "HypothesisId": "Hypothesis identifier (H1-H10).", "Notebook": "Notebook(s) that tested it.",
+        "Hypothesis": "Hypothesis statement.", "Verdict": "Supported, Partly Supported or Rejected.",
+        "Evidence": "Numbers behind the verdict.", "Caveat": "Main limitation of the evidence.",
+    },
+    "Param Discount Rate": {"Discount Rate": "Annual discount rate for customer value (0% to 20%; default 10%)."},
+    "Param Horizon": {"Horizon Days": "Value and test horizon in days (90, 180, 365, 730, 1,095)."},
+    "Param Min At Risk": {"Min At Risk": "Minimum subscribers at risk before a hazard point is treated as reliable."},
+    "Param Target Hazard Ratio": {"Target Hazard Ratio": "Hazard ratio a retention offer should achieve (0.50 to 0.99)."},
+    "Param Test Settings": {"Setting": "Test setting name (Alpha, Power).", "Value": "Setting value (0.05, 0.80)."},
+    "Sequential Boundaries": {
+        "Look": "Interim look number (1-3).", "InformationFraction": "Share of planned stops observed at the look.",
+        "CumulativeAlphaSpent": "Type I error spent up to the look (Lan-DeMets O'Brien-Fleming).",
+        "ZBoundary": "Critical |Z| to stop at the look.", "NominalP": "Nominal two-sided p-value equivalent of the boundary.",
+    },
+    "Start Cohort": {"StartCohort": "Start cohort label (Before 2000, 2000-2001, 2002-2003, 2004, 2005, 2006).",
+                     "IsLeftTruncatedCohort": "1 if the cohort started before 2004 (enters the data late)."},
+    "Stop Type": {"StopTypeName": "Stop type: Voluntary, Involuntary, Migration (or Active).", "StopTypeCode": "Stop type code (V, I, M)."},
+    "Subscriber Analytics": {
+        "CustomerKey": "SubscriberId; joins 1:1 to Subscribers (both directions).",
+        "ConditionalSurvival365": "Probability of still being active in 365 days (1 - PStop365).",
+        "ExpDays365": "Expected days active in the next 365 days.",
+        "ExpRevenue365": "Expected fee revenue in the next 365 days.",
+        "RevenueAtRisk365": "12-month fee revenue at the current fee minus expected revenue.",
+        "PStop365SegmentKM": "Benchmark 12-month stop probability from the market-channel Kaplan-Meier curve.",
+        "ExpDays365SegmentKM": "Benchmark expected days from the market-channel Kaplan-Meier curve.",
+    },
+    "Subscribers": {"Tenure": "Days from start to stop, or to the censor date (28 Dec 2006) if still active."},
+    "Survival Curve": {
+        "NextTenure": "Next tenure day present in the life table for the group (step end).",
+        "AtRisk": "Subscribers at risk at the start of the tenure day (entered on or before, not exited before).",
+        "Hazard": "Daily hazard: Stops / AtRisk (floating point).",
+        "SurvivalPrior": "Survival just before this tenure day.",
+        "CifTermV": "Increment of voluntary cumulative incidence at this day.",
+        "CifTermI": "Increment of involuntary cumulative incidence at this day.",
+        "CifTermM": "Increment of migration cumulative incidence at this day.",
+    },
+    "Survival Input": {
+        "FeeEntries": "Sum of monthly fees of subscribers entering the risk set.",
+        "FeeSqEntries": "Sum of squared monthly fees of entrants (for variance).",
+        "FeeExits": "Sum of monthly fees of subscribers leaving the risk set (stops and censored).",
+        "FeeSqExits": "Sum of squared fees of subscribers leaving the risk set.",
+        "FeeStops": "Sum of monthly fees of subscribers who stop.",
+        "FeeSqStops": "Sum of squared fees of subscribers who stop.",
+    },
+    "Survival Visual Feed": {"TenureMonth": "Exit tenure in months."},
+    "Survival Visual Sample": {
+        "SampleId": "Row identifier of the sample (used as the custom visual's ID).",
+        "EntryDays": "Delayed-entry tenure in days (tenure on 1 Jan 2004 for pre-2004 starters, otherwise 0).",
+        "TenureDays": "Exit tenure in days (stop, or censor date).", "TenureMonth": "Exit tenure in months.",
+    },
+    "Survival Window": {"Window": "Window label.", "WindowStart": "First date of the window.", "WindowEnd": "Last date of the window."},
+    "Tenure": {
+        "TenureWeek": "Tenure in completed weeks.", "TenureYear": "Tenure in completed years (days / 365).",
+        "TenureBand": "Tenure band (0-90 days ... 3+ years).", "NearestAnniversary": "Nearest contract anniversary (years).",
+        "DaysFromAnniversary": "Days before (-) or after (+) the nearest anniversary.",
+        "IsAnniversaryWindow": "1 within 30 days either side of an anniversary (year 1 or later).",
+    },
+    "Test Sizes": {
+        "Population": "Target population and follow-up.", "ControlStopProbability": "Stop probability without the offer.",
+        "TargetHazardRatio": "Hazard ratio the offer must achieve.", "StopsNeeded": "Stops needed in total (both arms).",
+        "SubscribersNeeded": "Subscribers needed in total (both arms).", "StopsAvoidedPer1000": "Stops avoided per 1,000 treated subscribers.",
+    },
+    "Compare By": {"GroupMember": "Member of the dimension (for example Gotham, or Gotham | Store)."},
+}
+
+
+def describe(table: str, column: str) -> str:
+    return BY_TABLE.get(table, {}).get(column) or BY_NAME.get(column, "")

@@ -1,0 +1,10 @@
+// R03 Year-month grain (2003-12 to 2007-01): flows, base, time intelligence
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[YearMonth],
+    FILTER ( ALL ( 'Date'[YearMonth] ), 'Date'[YearMonth] >= "2003-12" && 'Date'[YearMonth] <= "2007-01" ),
+    "Starts", [Starts], "Stops", [Stops], "Net Adds", [Net Adds], "Stop-to-Start Ratio", [Stop-to-Start Ratio],
+    "Active Base (End of Period)", [Active Base (End of Period)], "Active Base (Start of Period)", [Active Base (Start of Period)],
+    "Starts PY", [Starts PY], "Starts YoY %", [Starts YoY %], "Stops PY", [Stops PY], "Stops YoY %", [Stops YoY %],
+    "Net Growth Rate %", [Net Growth Rate %], "Voluntary Stops", [Voluntary Stops]
+)

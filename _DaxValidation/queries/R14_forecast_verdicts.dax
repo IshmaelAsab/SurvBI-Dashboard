@@ -1,0 +1,10 @@
+// R14 Forecast by scenario, plus model-wide counts (verdicts, visual sample, folder 10 totals)
+EVALUATE
+SUMMARIZECOLUMNS (
+    ROLLUPADDISSUBTOTAL ( Forecast[Scenario], "IsTotal" ),
+    "Selected Forecast Scenario", [Selected Forecast Scenario], "Forecast Stops 2007", [Forecast Stops 2007],
+    "Forecast Existing-Base Stops 2007", [Forecast Existing-Base Stops 2007], "Forecast Revenue 2007", [Forecast Revenue 2007],
+    "Forecast Active Base End 2007", [Forecast Active Base End 2007], "Forecast Net Change in Base 2007", [Forecast Net Change in Base 2007],
+    "Hypotheses Supported", [Hypotheses Supported], "Hypotheses Partly Supported", [Hypotheses Partly Supported],
+    "Visual Sample Subscribers", [Visual Sample Subscribers], "Scored Subscribers", [Scored Subscribers], "Expected Stops 12m", [Expected Stops 12m]
+)

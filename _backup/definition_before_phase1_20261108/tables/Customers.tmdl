@@ -1,0 +1,46 @@
+table Customers
+	lineageTag: 02988c3f-3ddb-42cc-abb1-062ec8825ac6
+
+	column CustomerId
+		dataType: int64
+		formatString: 0
+		lineageTag: df547a76-3315-4894-9f48-d6d9fb25b570
+		summarizeBy: none
+		sourceColumn: CustomerId
+
+		annotation SummarizationSetBy = Automatic
+
+	column HouseholdId
+		dataType: int64
+		formatString: 0
+		lineageTag: 70c9195a-0482-4c08-a6ee-c04a0e41dbd9
+		summarizeBy: count
+		sourceColumn: HouseholdId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 95653dcb-b412-4a91-ac2d-e8bb31f411c5
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: 963a3f67-3069-4d80-b72d-55572133d9ae
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "SQLBook"),
+				    dbo_Customers = Source{[Schema="dbo",Item="Customers"]}[Data]
+				in
+				    dbo_Customers
+

@@ -1,0 +1,39 @@
+/// Monthly fee bands. Lower bound inclusive, upper bound exclusive.
+table 'Fee Band'
+	lineageTag: c64a1279-1e52-4dbf-aa32-6cc3ed590241
+
+	column FeeBandKey
+		dataType: int64
+		isHidden
+		lineageTag: 9b8d3a0a-06cf-4665-b3ce-aa0363737d60
+		summarizeBy: none
+		sourceColumn: FeeBandKey
+
+	column FeeBand
+		dataType: string
+		lineageTag: 4e58eef0-fc28-4543-b695-6e737cf3799d
+		sourceColumn: FeeBand
+		sortByColumn: FeeBandKey
+
+	column FeeMin
+		dataType: double
+		isHidden
+		lineageTag: 79da96ed-3145-49ba-af06-675f473536fa
+		summarizeBy: none
+		sourceColumn: FeeMin
+
+	column FeeMax
+		dataType: double
+		isHidden
+		lineageTag: 7d2be265-77c9-4538-825b-6c314d84f315
+		summarizeBy: none
+		sourceColumn: FeeMax
+
+	partition 'Fee Band' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [FeeBandKey = Int64.Type, FeeBand = text, FeeMin = number, FeeMax = number], {{1, "Under $30", 0, 30}, {2, "$30-$39", 30, 40}, {3, "$40-$49", 40, 50}, {4, "$50-$69", 50, 70}, {5, "$70-$99", 70, 100}, {6, "$100+", 100, 1000}})
+				in
+				    Source
+

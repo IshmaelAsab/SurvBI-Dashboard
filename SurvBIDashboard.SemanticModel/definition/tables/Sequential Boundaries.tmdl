@@ -1,0 +1,49 @@
+/// Group-sequential O'Brien-Fleming (Lan-DeMets) boundaries, three looks, two-sided 5% (Notebook 12).
+table 'Sequential Boundaries'
+	lineageTag: 93ca3793-0146-49b9-814d-1e2816ef2c46
+
+	column Look
+		dataType: int64
+		lineageTag: 4551c8c6-3f5e-470d-ae42-2ba79385e606
+		summarizeBy: none
+		sourceColumn: Look
+
+	column InformationFraction
+		dataType: double
+		formatString: 0.00
+		lineageTag: 32a10896-c5bb-4deb-833e-7ce283733008
+		summarizeBy: none
+		sourceColumn: InformationFraction
+
+	column CumulativeAlphaSpent
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 5d75dd5c-affb-46af-81bd-ca0a68237843
+		summarizeBy: none
+		sourceColumn: CumulativeAlphaSpent
+
+	column ZBoundary
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8fdef63a-d532-4e69-9d3c-afcea0b9f4a3
+		summarizeBy: none
+		sourceColumn: ZBoundary
+
+	column NominalP
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 287a492f-aa7a-4b57-83ed-d7c97c9672f2
+		summarizeBy: none
+		sourceColumn: NominalP
+
+	partition 'Sequential Boundaries' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\sequential_boundaries.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Look", type number}, {"InformationFraction", type number}, {"CumulativeAlphaSpent", type number}, {"ZBoundary", type number}, {"NominalP", type number}}, "en-US"),
+				    LookInt = Table.TransformColumnTypes(Typed, {{"Look", Int64.Type}})
+				in
+				    LookInt
+

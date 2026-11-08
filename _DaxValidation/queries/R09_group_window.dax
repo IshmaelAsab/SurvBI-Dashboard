@@ -1,0 +1,19 @@
+// R09 Compare By group (35) x observation window (5): milestones, value, prescriptive and comparison measures
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Compare By'[GroupDim], 'Compare By'[GroupMember], 'Survival Window'[WindowKey],
+    "Selected Group Key", [Selected Group Key],
+    "Survival at 90 Days", [Survival at 90 Days], "Survival at 1 Year", [Survival at 1 Year], "Survival at 2 Years", [Survival at 2 Years],
+    "Survival at 3 Years", [Survival at 3 Years], "Survival at Horizon", [Survival at Horizon], "Median Tenure (Days)", [Median Tenure (Days)],
+    "Expected Customer-Days in Year 1", [Expected Customer-Days in Year 1], "Expected Customer-Days to Horizon", [Expected Customer-Days to Horizon],
+    "Constant-Hazard Equivalent", [Constant-Hazard Equivalent], "Half-Life (Days)", [Half-Life (Days)],
+    "Survival Gap vs All at 1 Year", [Survival Gap vs All at 1 Year], "Median Tenure Gap vs All (Days)", [Median Tenure Gap vs All (Days)],
+    "Segment Survival Rank", [Segment Survival Rank], "Group Average Monthly Fee", [Group Average Monthly Fee],
+    "Expected Revenue per Start to Horizon", [Expected Revenue per Start to Horizon], "Year-Two Revenue per Start", [Year-Two Revenue per Start],
+    "Discounted Revenue per Start to Horizon", [Discounted Revenue per Start to Horizon],
+    "Conditional Survival Next Year", [Conditional Survival Next Year], "Expected Days Active Next Year", [Expected Days Active Next Year],
+    "Control Stop Probability", [Control Stop Probability], "Treatment Stop Probability", [Treatment Stop Probability],
+    "Stops Avoided per 1,000", [Stops Avoided per 1,000], "Required Subscribers for Test", [Required Subscribers for Test],
+    "Survival Sentence", [Survival Sentence], "Selection Context Text", [Selection Context Text], "Survival", [Survival],
+    "Cumulative Hazard", [Cumulative Hazard], "Area Under Survival", [Area Under Survival]
+)

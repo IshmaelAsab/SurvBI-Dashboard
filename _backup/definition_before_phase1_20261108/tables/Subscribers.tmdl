@@ -1,0 +1,113 @@
+table Subscribers
+	lineageTag: e319810e-0447-45cc-8e48-e5435eb8d13c
+
+	column SubscriberId
+		dataType: int64
+		formatString: 0
+		lineageTag: 114649eb-0ea4-4c21-9267-f66d3c01dcb0
+		summarizeBy: count
+		sourceColumn: SubscriberId
+
+		annotation SummarizationSetBy = Automatic
+
+	column RatePlan
+		dataType: string
+		lineageTag: 75934247-ada8-43f3-ba72-fb33209496f9
+		summarizeBy: none
+		sourceColumn: RatePlan
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyFee
+		dataType: double
+		lineageTag: a2c23c8d-cc41-4e5b-a141-5effe455740e
+		summarizeBy: sum
+		sourceColumn: MonthlyFee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Market
+		dataType: string
+		lineageTag: b0669096-5ff8-461a-936c-228018fc49a9
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: 0d3e1271-76c0-4730-834c-c98c543d989c
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 78612ba8-88db-4cc2-9bdd-720244cc1e71
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 3fd3d811-e204-477c-a0ee-304069288502
+			defaultHierarchy: LocalDateTable_d63a033c-0fbe-4884-8b51-ac4c8f933667.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StopDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4c4f62ab-5319-49ff-8a80-bf861de11d91
+		summarizeBy: none
+		sourceColumn: StopDate
+
+		variation Variation
+			isDefault
+			relationship: d28c7923-9f42-4017-a68c-2329a952b321
+			defaultHierarchy: LocalDateTable_7abc7527-d487-4b4f-bc46-3e4868f0550d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StopType
+		dataType: string
+		lineageTag: eb8f1f8d-301a-409d-90a5-1c7a423021be
+		summarizeBy: none
+		sourceColumn: StopType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tenure
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ec809e2-1370-4266-a779-15050ed0e728
+		summarizeBy: sum
+		sourceColumn: Tenure
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: int64
+		formatString: 0
+		lineageTag: 260310c7-e79d-471c-ab65-7a64b6447fd3
+		summarizeBy: sum
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Subscribers = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "SQLBook"),
+				    dbo_Subscribers = Source{[Schema="dbo",Item="Subscribers"]}[Data]
+				in
+				    dbo_Subscribers
+

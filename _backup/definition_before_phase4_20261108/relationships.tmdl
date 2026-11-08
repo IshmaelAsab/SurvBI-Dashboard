@@ -1,0 +1,81 @@
+relationship Subscribers_StartDate_Date_Date
+	fromColumn: Subscribers.StartDate
+	toColumn: Date.Date
+
+relationship Subscribers_StopDate_Date_Date
+	isActive: false
+	fromColumn: Subscribers.StopDate
+	toColumn: Date.Date
+
+relationship Subscribers_Market_Market_Market
+	fromColumn: Subscribers.Market
+	toColumn: Market.Market
+
+relationship Subscribers_Channel_Channel_Channel
+	fromColumn: Subscribers.Channel
+	toColumn: Channel.Channel
+
+relationship 'Subscribers_RatePlan_Rate Plan_RatePlan'
+	fromColumn: Subscribers.RatePlan
+	toColumn: 'Rate Plan'.RatePlan
+
+relationship 'Subscribers_FeeBandKey_Fee Band_FeeBandKey'
+	fromColumn: Subscribers.FeeBandKey
+	toColumn: 'Fee Band'.FeeBandKey
+
+relationship 'Subscribers_StartCohortKey_Start Cohort_StartCohortKey'
+	fromColumn: Subscribers.StartCohortKey
+	toColumn: 'Start Cohort'.StartCohortKey
+
+relationship 'Subscribers_StopTypeName_Stop Type_StopTypeName'
+	fromColumn: Subscribers.StopTypeName
+	toColumn: 'Stop Type'.StopTypeName
+
+relationship Subscribers_Tenure_Tenure_Tenure
+	fromColumn: Subscribers.Tenure
+	toColumn: Tenure.Tenure
+
+relationship 'Survival Input_Market_Market_Market'
+	fromColumn: 'Survival Input'.Market
+	toColumn: Market.Market
+
+relationship 'Survival Input_Channel_Channel_Channel'
+	fromColumn: 'Survival Input'.Channel
+	toColumn: Channel.Channel
+
+relationship 'Survival Input_RatePlan_Rate Plan_RatePlan'
+	fromColumn: 'Survival Input'.RatePlan
+	toColumn: 'Rate Plan'.RatePlan
+
+relationship 'Survival Input_FeeBandKey_Fee Band_FeeBandKey'
+	fromColumn: 'Survival Input'.FeeBandKey
+	toColumn: 'Fee Band'.FeeBandKey
+
+relationship 'Survival Input_StartCohortKey_Start Cohort_StartCohortKey'
+	fromColumn: 'Survival Input'.StartCohortKey
+	toColumn: 'Start Cohort'.StartCohortKey
+
+relationship 'Survival Input_Tenure_Tenure_Tenure'
+	fromColumn: 'Survival Input'.Tenure
+	toColumn: Tenure.Tenure
+
+relationship 'Survival Input_WindowKey_Survival Window_WindowKey'
+	fromColumn: 'Survival Input'.WindowKey
+	toColumn: 'Survival Window'.WindowKey
+
+relationship 'Survival Curve_GroupKey_Compare By_GroupKey'
+	fromColumn: 'Survival Curve'.GroupKey
+	toColumn: 'Compare By'.GroupKey
+
+relationship 'Survival Curve_WindowKey_Survival Window_WindowKey'
+	fromColumn: 'Survival Curve'.WindowKey
+	toColumn: 'Survival Window'.WindowKey
+
+relationship 'Survival Curve_Tenure_Tenure_Tenure'
+	fromColumn: 'Survival Curve'.Tenure
+	toColumn: Tenure.Tenure
+
+relationship 'Survival Visual Feed_GroupKey_Compare By_GroupKey'
+	fromColumn: 'Survival Visual Feed'.GroupKey
+	toColumn: 'Compare By'.GroupKey
+

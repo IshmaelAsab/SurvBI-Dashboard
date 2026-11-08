@@ -1,0 +1,182 @@
+{
+  "nb01": {
+    "subscribers": 5067853,
+    "excluded": 182,
+    "observed_2004_2006": 5067853,
+    "reconciled": true
+  },
+  "nb02": {
+    "S365_corrected": 0.6952296155961463,
+    "S365_naive": 0.7915165009396146,
+    "median_corrected": 576.0,
+    "median_naive": 930.0,
+    "left_truncated_share": 0.3958548126790576
+  },
+  "nb03": {
+    "S(30)": 0.9283563715260426,
+    "S(90)": 0.9007068939104778,
+    "S(180)": 0.8190956218912642,
+    "S(365)": 0.6952296155961475,
+    "S(730)": 0.4295215702228414,
+    "S(1095)": 0.3009113228734318,
+    "Median tenure (days)": 576.0,
+    "RMST to 365 days": 302.5886735403891,
+    "RMST to 730 days": 494.13887439735424,
+    "RMST to 1,095 days": 624.2873493989714,
+    "Constant-hazard equivalent (daily)": 0.0009954305473214298,
+    "Half-life at constant hazard (days)": 695.9823919623838,
+    "lifelines_max_diff": 5.440092820663267e-15
+  },
+  "nb04": {
+    "h364": 0.005969466275502512,
+    "h365": 0.019794515557862182,
+    "lift_365": 8.970798968299077,
+    "lift_730": 1.7560283578053815,
+    "n_spikes": 21,
+    "h365_by_year": {
+      "2004": 0.01221,
+      "2005": 0.02228,
+      "2006": 0.02332
+    }
+  },
+  "nb05": {
+    "S365_by_market": {
+      "Gotham": 0.6451379885893951,
+      "Metropolis": 0.686553800311735,
+      "Smallville": 0.8552679441061481
+    },
+    "S365_range": {
+      "Channel": 0.1918477092874108,
+      "Fee Band": 0.28369202411982475,
+      "Market": 0.21012995551675306,
+      "Rate Plan": 0.14703179439880076
+    },
+    "stratified_channel_chi2": 53299.98401348704,
+    "unstratified_channel_chi2": 94189.39110840406
+  },
+  "nb06": {
+    "cif3": {
+      "V": 0.4676898344881863,
+      "I": 0.22733213320035547,
+      "M": 0.004066709438029351
+    },
+    "t50": {
+      "V": 421,
+      "I": 242,
+      "M": 318
+    },
+    "fate_365": {
+      "Still active": 0.6952296155961475,
+      "Voluntary": 0.15279716224758444,
+      "Involuntary": 0.14970609614175806,
+      "Migration": 0.00226712601451112
+    },
+    "jan2004_cohort": 77945
+  },
+  "nb07": {
+    "hr": {
+      "Market: Gotham": 1.2042,
+      "Market: Smallville": 0.5581,
+      "Channel: Chain": 1.0461,
+      "Channel: Mail": 0.9359,
+      "Channel: Store": 0.6216,
+      "Fee band: $100+": 1.118,
+      "Fee band: $40-$49": 1.0926,
+      "Fee band: $50-$69": 1.0801,
+      "Fee band: $70-$99": 1.105,
+      "Fee band: Under $30": 1.2506,
+      "Start cohort: 2000-2001": 0.6896,
+      "Start cohort: 2002-2003": 0.8619,
+      "Start cohort: 2005": 0.9633,
+      "Start cohort: 2006": 1.1898,
+      "Start cohort: Before 2000": 0.5212
+    },
+    "phase_gap": {
+      "days 0-90": 3.146,
+      "days 91-359": 4.122,
+      "anniversary 360-390": -1.924,
+      "days 391-1095": -1.082
+    },
+    "pos_days": 368,
+    "neg_days": 424,
+    "probit_me_logfee": 0.1743367399664577
+  },
+  "nb08": {
+    "best_whole": "Weibull",
+    "best_tail": "Weibull",
+    "tail_params": {
+      "lambda_": 1313.7157094913123,
+      "rho_": 0.8128560288548513
+    },
+    "tail_daily_hazard_1500_3000": 0.0005943755408816554
+  },
+  "nb09": {
+    "backtest_error_all": -0.09798191331448125,
+    "backtest_errors": {
+      "Gotham": -0.0364,
+      "Metropolis": -0.1575,
+      "Smallville": -0.3378,
+      "All": -0.098
+    },
+    "window_S365": {
+      "2004": 0.6541,
+      "2005": 0.7276,
+      "2006": 0.6943
+    },
+    "cohort_S180": {
+      "2004": 0.8232,
+      "2005": 0.8359,
+      "2006": 0.7949
+    }
+  },
+  "nb10": {
+    "cond_range_d0": 44.4267100469451,
+    "cond_range_d400": 27.377213585579284,
+    "top20_share_yr2": 0.6215540047084288,
+    "n80": 13,
+    "base_exp_revenue": 960350794.1066309,
+    "base_revenue_at_risk": 164157366.74863225,
+    "base_expected_stops": 652710.0567367217
+  },
+  "nb11": {
+    "total_stops": {
+      "pessimistic": 801489.0,
+      "central": 767420.0,
+      "optimistic": 825257.0
+    },
+    "revenue_2007_M": {
+      "pessimistic": 1057.5,
+      "central": 1101.0,
+      "optimistic": 1251.8
+    },
+    "base_end_2007": {
+      "pessimistic": 2114258.0,
+      "central": 2279566.0,
+      "optimistic": 2858355.0
+    },
+    "bias_factor": 1.1086252196218322
+  },
+  "nb12": {
+    "auc_backtest": 0.6339057921119327,
+    "bt_pred": 783003.0716639787,
+    "bt_actual": 876809,
+    "expected_stops_2007": 726920.5189402321,
+    "revenue_at_risk": 183090492.26111704,
+    "tiers": {
+      "mean_p": {
+        "Very high": 0.5289,
+        "High": 0.4165,
+        "Medium": 0.3112,
+        "Low": 0.1862
+      },
+      "share of expected stops": {
+        "Very high": 0.174,
+        "High": 0.2739,
+        "Medium": 0.3071,
+        "Low": 0.245
+      }
+    },
+    "icc": 0.03146117539241842,
+    "ni_events": 3457
+  }
+}

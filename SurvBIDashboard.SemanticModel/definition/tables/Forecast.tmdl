@@ -1,0 +1,74 @@
+/// 2007 forecast by scenario, component, segment and month (Notebook 11). Existing-base rows by market and channel; new-start rows by start month.
+table Forecast
+	lineageTag: 432eacd4-2a40-4ac9-b996-830b08978ad9
+
+	column Market
+		dataType: string
+		lineageTag: 1ee3b629-7f0a-4132-84c7-ffe23207f6be
+		sourceColumn: Market
+
+	column Channel
+		dataType: string
+		lineageTag: e5e2f8ef-983f-4228-b34e-e798394324cc
+		sourceColumn: Channel
+
+	column Month
+		dataType: string
+		lineageTag: d4892a01-2121-44ac-83cd-a700ba876418
+		sourceColumn: Month
+
+	column Stops
+		dataType: double
+		isHidden
+		lineageTag: 94458837-99c8-4311-b48d-b83e097f60c7
+		sourceColumn: Stops
+
+	column Revenue
+		dataType: double
+		isHidden
+		lineageTag: 1b3f1a13-8184-4971-a925-2fe8bde619f5
+		sourceColumn: Revenue
+
+	column ActiveEnd
+		dataType: double
+		isHidden
+		lineageTag: bc60bb6e-04f7-4086-98ab-2b3ee9dea564
+		sourceColumn: ActiveEnd
+
+	column Scenario
+		dataType: string
+		lineageTag: ca9d94aa-98f0-49fe-96a1-6d93c3e96c08
+		sourceColumn: Scenario
+		sortByColumn: ScenarioSort
+
+	column Component
+		dataType: string
+		lineageTag: 9446992f-70c4-4cea-9618-d7cd22c43a60
+		sourceColumn: Component
+
+	column MonthStart
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: aaccbd92-c4e0-4afb-a136-57e4eb9c443a
+		sourceColumn: MonthStart
+
+	column ScenarioSort
+		dataType: int64
+		isHidden
+		lineageTag: dfe0c3d4-d97e-42ac-91fc-b8624b640f71
+		summarizeBy: none
+		sourceColumn: ScenarioSort
+
+	partition Forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\forecast_stops.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"market", type text}, {"channel", type text}, {"month", type text}, {"stops", type number}, {"revenue", type number}, {"active_end", type number}, {"scenario", type text}, {"component", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"market", "Market"}, {"channel", "Channel"}, {"month", "Month"}, {"stops", "Stops"}, {"revenue", "Revenue"}, {"active_end", "ActiveEnd"}, {"scenario", "Scenario"}, {"component", "Component"}}),
+				    MonthDate = Table.AddColumn(Renamed, "MonthStart", each Date.FromText([Month] & "-01"), type date),
+				    ScenarioSort = Table.AddColumn(MonthDate, "ScenarioSort", each if [Scenario] = "pessimistic" then 1 else if [Scenario] = "central" then 2 else 3, Int64.Type)
+				in
+				    ScenarioSort
+

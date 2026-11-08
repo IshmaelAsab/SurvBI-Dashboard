@@ -1,0 +1,196 @@
+/// Life table per observation window x compare-by group x tenure day. Built from _staging/sql/_base.sql + survival_curve.sql. Per-row terms are accumulated by DAX measures into survival, Greenwood CI, cumulative hazard and cumulative incidence.
+table 'Survival Curve'
+	lineageTag: ab06337f-7de6-406c-9a33-0ffa64370ef6
+
+	column WindowKey
+		dataType: string
+		isHidden
+		lineageTag: 4964f5db-c722-4822-8d98-dc0ee6c712d5
+		sourceColumn: WindowKey
+
+	column GroupDim
+		dataType: string
+		isHidden
+		lineageTag: 406c1c8c-42b2-422b-bae9-4c7c2386a486
+		sourceColumn: GroupDim
+
+	column GroupMember
+		dataType: string
+		isHidden
+		lineageTag: 41120add-eff6-449e-80ea-76ce7e6b31bd
+		sourceColumn: GroupMember
+
+	column GroupKey
+		dataType: string
+		isHidden
+		lineageTag: 3943e623-43b9-4ca1-8e8c-9c000e3c3072
+		sourceColumn: GroupKey
+
+	column Tenure
+		dataType: int64
+		isHidden
+		lineageTag: 07873f04-3a39-4a4b-9dc5-f3f903652ed3
+		summarizeBy: none
+		sourceColumn: Tenure
+
+	column NextTenure
+		dataType: int64
+		isHidden
+		lineageTag: e5cbb89e-b349-4224-92a2-94601a6a6a7b
+		summarizeBy: none
+		sourceColumn: NextTenure
+
+	column Entries
+		dataType: int64
+		isHidden
+		lineageTag: 8f0d2a7f-08b5-4d57-8ae9-1b72e20a6c21
+		sourceColumn: Entries
+
+	column AtRisk
+		dataType: int64
+		isHidden
+		lineageTag: 4f7bbba8-de19-4384-a030-17f19c885948
+		sourceColumn: AtRisk
+
+	column Stops
+		dataType: int64
+		isHidden
+		lineageTag: bc67fcb8-f469-484e-b8f4-4723c534615a
+		sourceColumn: Stops
+
+	column StopsV
+		dataType: int64
+		isHidden
+		lineageTag: d96cd67c-d4ff-44aa-afa1-da5056726f0f
+		sourceColumn: StopsV
+
+	column StopsI
+		dataType: int64
+		isHidden
+		lineageTag: 5a1bb842-9af4-4ab2-9850-8efe433d6248
+		sourceColumn: StopsI
+
+	column StopsM
+		dataType: int64
+		isHidden
+		lineageTag: ba68bab7-dfae-4d1b-95b9-33a987907335
+		sourceColumn: StopsM
+
+	column Censored
+		dataType: int64
+		isHidden
+		lineageTag: b97a908c-02a3-4061-801f-0fbb3df1554b
+		sourceColumn: Censored
+
+	column Hazard
+		dataType: double
+		isHidden
+		lineageTag: e461d6c2-f10f-44ff-9226-ac92e2a5da63
+		summarizeBy: none
+		sourceColumn: Hazard
+
+	/// LN(1 - hazard); blank where hazard = 1.
+	column LogSurvTerm
+		dataType: double
+		isHidden
+		lineageTag: 8075de1c-09ce-4825-b73d-24d21401f30d
+		sourceColumn: LogSurvTerm
+
+	/// 1 where every subscriber at risk stopped (survival drops to 0).
+	column ZeroFlag
+		dataType: int64
+		isHidden
+		lineageTag: 158e4959-acd0-4005-8a7b-dd5934f7e1ab
+		sourceColumn: ZeroFlag
+
+	/// d / (n (n - d)) for the Greenwood variance.
+	column GreenwoodTerm
+		dataType: double
+		isHidden
+		lineageTag: 2c6e7e01-fc5a-442f-8877-0f751c677d05
+		sourceColumn: GreenwoodTerm
+
+	/// Survival S(t) computed in SQL; used for milestones, RMST and validation.
+	column Survival
+		dataType: double
+		isHidden
+		lineageTag: 4930162f-d0ac-4f2a-a90a-331d4e2a3ccc
+		summarizeBy: none
+		sourceColumn: Survival
+
+	column SurvivalPrior
+		dataType: double
+		isHidden
+		lineageTag: 634dd98a-a668-4d7c-9624-9c577334b8bb
+		summarizeBy: none
+		sourceColumn: SurvivalPrior
+
+	column CifTermV
+		dataType: double
+		isHidden
+		lineageTag: dffcd458-8562-4d03-bc37-9c633d7a8d0d
+		sourceColumn: CifTermV
+
+	column CifTermI
+		dataType: double
+		isHidden
+		lineageTag: e9c329a5-5bcd-4718-abc2-39f68a474cfa
+		sourceColumn: CifTermI
+
+	column CifTermM
+		dataType: double
+		isHidden
+		lineageTag: 6c6f9954-0fd6-46cb-9cf6-262a8dba1cce
+		sourceColumn: CifTermM
+
+	/// Nelson-Aalen cumulative hazard up to this tenure.
+	column CumHazard
+		dataType: double
+		isHidden
+		lineageTag: 21ee9232-55f9-47d5-a136-847cfe76cb40
+		summarizeBy: none
+		sourceColumn: CumHazard
+
+	/// Running Greenwood sum d / (n (n - d)) up to this tenure.
+	column CumGreenwood
+		dataType: double
+		isHidden
+		lineageTag: f9bdd920-f228-46d6-b6a2-9035c1d2c248
+		summarizeBy: none
+		sourceColumn: CumGreenwood
+
+	/// Cumulative incidence of voluntary stops up to this tenure.
+	column CifV
+		dataType: double
+		isHidden
+		lineageTag: 577c5714-5d40-4b34-aa7e-d508fc1aec20
+		summarizeBy: none
+		sourceColumn: CifV
+
+	/// Cumulative incidence of involuntary stops up to this tenure.
+	column CifI
+		dataType: double
+		isHidden
+		lineageTag: 6130ea8a-99d8-426d-9d7e-ee37381493aa
+		summarizeBy: none
+		sourceColumn: CifI
+
+	/// Cumulative incidence of migration stops up to this tenure.
+	column CifM
+		dataType: double
+		isHidden
+		lineageTag: ebd9d8bf-5523-4086-9df8-0213be8d961d
+		summarizeBy: none
+		sourceColumn: CifM
+
+	partition 'Survival Curve' = m
+		mode: import
+		source =
+				let
+				    // Validated Python output (decision D12): _PythonNotebook\outputs\model, built by Notebook 13 from data\raw
+				    Source = Parquet.Document(File.Contents(DataFolder & "\model\survival_curve.parquet")),
+				    Selected = Table.SelectColumns(Source, {"WindowKey", "GroupDim", "GroupMember", "GroupKey", "Tenure", "NextTenure", "Entries", "AtRisk", "Stops", "StopsV", "StopsI", "StopsM", "Censored", "Hazard", "LogSurvTerm", "ZeroFlag", "GreenwoodTerm", "Survival", "SurvivalPrior", "CifTermV", "CifTermI", "CifTermM", "CumHazard", "CumGreenwood", "CifV", "CifI", "CifM"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"WindowKey", type text}, {"GroupDim", type text}, {"GroupMember", type text}, {"GroupKey", type text}, {"Tenure", Int64.Type}, {"NextTenure", Int64.Type}, {"Entries", Int64.Type}, {"AtRisk", Int64.Type}, {"Stops", Int64.Type}, {"StopsV", Int64.Type}, {"StopsI", Int64.Type}, {"StopsM", Int64.Type}, {"Censored", Int64.Type}, {"Hazard", type number}, {"LogSurvTerm", type number}, {"ZeroFlag", Int64.Type}, {"GreenwoodTerm", type number}, {"Survival", type number}, {"SurvivalPrior", type number}, {"CifTermV", type number}, {"CifTermI", type number}, {"CifTermM", type number}, {"CumHazard", type number}, {"CumGreenwood", type number}, {"CifV", type number}, {"CifI", type number}, {"CifM", type number}})
+				in
+				    Typed
+

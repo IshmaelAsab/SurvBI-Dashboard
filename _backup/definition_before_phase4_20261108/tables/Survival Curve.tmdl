@@ -1,0 +1,194 @@
+/// Life table per observation window x compare-by group x tenure day. Built from _staging/sql/_base.sql + survival_curve.sql. Per-row terms are accumulated by DAX measures into survival, Greenwood CI, cumulative hazard and cumulative incidence.
+table 'Survival Curve'
+	lineageTag: ab06337f-7de6-406c-9a33-0ffa64370ef6
+
+	column WindowKey
+		dataType: string
+		isHidden
+		lineageTag: 4964f5db-c722-4822-8d98-dc0ee6c712d5
+		sourceColumn: WindowKey
+
+	column GroupDim
+		dataType: string
+		isHidden
+		lineageTag: 406c1c8c-42b2-422b-bae9-4c7c2386a486
+		sourceColumn: GroupDim
+
+	column GroupMember
+		dataType: string
+		isHidden
+		lineageTag: 41120add-eff6-449e-80ea-76ce7e6b31bd
+		sourceColumn: GroupMember
+
+	column GroupKey
+		dataType: string
+		isHidden
+		lineageTag: 3943e623-43b9-4ca1-8e8c-9c000e3c3072
+		sourceColumn: GroupKey
+
+	column Tenure
+		dataType: int64
+		isHidden
+		lineageTag: 07873f04-3a39-4a4b-9dc5-f3f903652ed3
+		summarizeBy: none
+		sourceColumn: Tenure
+
+	column NextTenure
+		dataType: int64
+		isHidden
+		lineageTag: e5cbb89e-b349-4224-92a2-94601a6a6a7b
+		summarizeBy: none
+		sourceColumn: NextTenure
+
+	column Entries
+		dataType: int64
+		isHidden
+		lineageTag: 8f0d2a7f-08b5-4d57-8ae9-1b72e20a6c21
+		sourceColumn: Entries
+
+	column AtRisk
+		dataType: int64
+		isHidden
+		lineageTag: 4f7bbba8-de19-4384-a030-17f19c885948
+		sourceColumn: AtRisk
+
+	column Stops
+		dataType: int64
+		isHidden
+		lineageTag: bc67fcb8-f469-484e-b8f4-4723c534615a
+		sourceColumn: Stops
+
+	column StopsV
+		dataType: int64
+		isHidden
+		lineageTag: d96cd67c-d4ff-44aa-afa1-da5056726f0f
+		sourceColumn: StopsV
+
+	column StopsI
+		dataType: int64
+		isHidden
+		lineageTag: 5a1bb842-9af4-4ab2-9850-8efe433d6248
+		sourceColumn: StopsI
+
+	column StopsM
+		dataType: int64
+		isHidden
+		lineageTag: ba68bab7-dfae-4d1b-95b9-33a987907335
+		sourceColumn: StopsM
+
+	column Censored
+		dataType: int64
+		isHidden
+		lineageTag: b97a908c-02a3-4061-801f-0fbb3df1554b
+		sourceColumn: Censored
+
+	column Hazard
+		dataType: double
+		isHidden
+		lineageTag: e461d6c2-f10f-44ff-9226-ac92e2a5da63
+		summarizeBy: none
+		sourceColumn: Hazard
+
+	/// LN(1 - hazard); blank where hazard = 1.
+	column LogSurvTerm
+		dataType: double
+		isHidden
+		lineageTag: 8075de1c-09ce-4825-b73d-24d21401f30d
+		sourceColumn: LogSurvTerm
+
+	/// 1 where every subscriber at risk stopped (survival drops to 0).
+	column ZeroFlag
+		dataType: int64
+		isHidden
+		lineageTag: 158e4959-acd0-4005-8a7b-dd5934f7e1ab
+		sourceColumn: ZeroFlag
+
+	/// d / (n (n - d)) for the Greenwood variance.
+	column GreenwoodTerm
+		dataType: double
+		isHidden
+		lineageTag: 2c6e7e01-fc5a-442f-8877-0f751c677d05
+		sourceColumn: GreenwoodTerm
+
+	/// Survival S(t) computed in SQL; used for milestones, RMST and validation.
+	column Survival
+		dataType: double
+		isHidden
+		lineageTag: 4930162f-d0ac-4f2a-a90a-331d4e2a3ccc
+		summarizeBy: none
+		sourceColumn: Survival
+
+	column SurvivalPrior
+		dataType: double
+		isHidden
+		lineageTag: 634dd98a-a668-4d7c-9624-9c577334b8bb
+		summarizeBy: none
+		sourceColumn: SurvivalPrior
+
+	column CifTermV
+		dataType: double
+		isHidden
+		lineageTag: dffcd458-8562-4d03-bc37-9c633d7a8d0d
+		sourceColumn: CifTermV
+
+	column CifTermI
+		dataType: double
+		isHidden
+		lineageTag: e9c329a5-5bcd-4718-abc2-39f68a474cfa
+		sourceColumn: CifTermI
+
+	column CifTermM
+		dataType: double
+		isHidden
+		lineageTag: 6c6f9954-0fd6-46cb-9cf6-262a8dba1cce
+		sourceColumn: CifTermM
+
+	/// Nelson-Aalen cumulative hazard up to this tenure.
+	column CumHazard
+		dataType: double
+		isHidden
+		lineageTag: 21ee9232-55f9-47d5-a136-847cfe76cb40
+		summarizeBy: none
+		sourceColumn: CumHazard
+
+	/// Running Greenwood sum d / (n (n - d)) up to this tenure.
+	column CumGreenwood
+		dataType: double
+		isHidden
+		lineageTag: f9bdd920-f228-46d6-b6a2-9035c1d2c248
+		summarizeBy: none
+		sourceColumn: CumGreenwood
+
+	/// Cumulative incidence of voluntary stops up to this tenure.
+	column CifV
+		dataType: double
+		isHidden
+		lineageTag: 577c5714-5d40-4b34-aa7e-d508fc1aec20
+		summarizeBy: none
+		sourceColumn: CifV
+
+	/// Cumulative incidence of involuntary stops up to this tenure.
+	column CifI
+		dataType: double
+		isHidden
+		lineageTag: 6130ea8a-99d8-426d-9d7e-ee37381493aa
+		summarizeBy: none
+		sourceColumn: CifI
+
+	/// Cumulative incidence of migration stops up to this tenure.
+	column CifM
+		dataType: double
+		isHidden
+		lineageTag: ebd9d8bf-5523-4086-9df8-0213be8d961d
+		summarizeBy: none
+		sourceColumn: CifM
+
+	partition 'Survival Curve' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase, [Query = "WITH w AS ( SELECT * FROM (VALUES ('All',   CAST('2004-01-01' AS date), CAST('2006-12-28' AS date)), ('2004',  CAST('2004-01-01' AS date), CAST('2004-12-31' AS date)), ('2005',  CAST('2005-01-01' AS date), CAST('2005-12-31' AS date)), ('2006',  CAST('2006-01-01' AS date), CAST('2006-12-28' AS date)), ('Naive', CAST('1900-01-01' AS date), CAST('2006-12-28' AS date)) ) v (WindowKey, W0, W1) ), s AS ( SELECT SubscriberId, Market, Channel, RatePlan, StartDate, StopDate, StopType, Tenure, CAST(MonthlyFee AS float) AS Fee, CASE WHEN MonthlyFee < 30 THEN 1 WHEN MonthlyFee < 40 THEN 2 WHEN MonthlyFee < 50 THEN 3 WHEN MonthlyFee < 70 THEN 4 WHEN MonthlyFee < 100 THEN 5 ELSE 6 END AS FeeBandKey, CASE WHEN YEAR(StartDate) < 2000 THEN 1999 WHEN YEAR(StartDate) < 2002 THEN 2001 WHEN YEAR(StartDate) < 2004 THEN 2003 ELSE YEAR(StartDate) END AS StartCohortKey FROM dbo.Subscribers WHERE StartDate IS NOT NULL AND Tenure >= 0 ), obs AS ( SELECT w.WindowKey, s.Market, s.Channel, s.RatePlan, s.FeeBandKey, s.StartCohortKey, s.Fee, CASE WHEN s.StartDate >= w.W0 THEN 0 ELSE DATEDIFF(day, s.StartDate, w.W0) END AS EntryT, CASE WHEN s.StopDate IS NOT NULL AND s.StopDate <= w.W1 THEN s.Tenure ELSE DATEDIFF(day, s.StartDate, w.W1) END AS ExitT, CASE WHEN s.StopDate IS NOT NULL AND s.StopDate <= w.W1 THEN s.StopType END AS EventType FROM s CROSS JOIN w WHERE s.StartDate <= w.W1 AND (s.StopDate IS NULL OR s.StopDate >= w.W0) ), ev AS ( SELECT WindowKey, Market, Channel, RatePlan, FeeBandKey, StartCohortKey, EntryT AS Tenure, 1 AS Entries, 0 AS StopsV, 0 AS StopsI, 0 AS StopsM, 0 AS Censored, Fee AS FeeEntries, Fee * Fee AS FeeSqEntries, 0e0 AS FeeExits, 0e0 AS FeeSqExits, 0e0 AS FeeStops, 0e0 AS FeeSqStops FROM obs UNION ALL SELECT WindowKey, Market, Channel, RatePlan, FeeBandKey, StartCohortKey, ExitT, 0, CASE WHEN EventType = 'V' THEN 1 ELSE 0 END, CASE WHEN EventType = 'I' THEN 1 ELSE 0 END, CASE WHEN EventType = 'M' THEN 1 ELSE 0 END, CASE WHEN EventType IS NULL THEN 1 ELSE 0 END, 0e0, 0e0, Fee, Fee * Fee, CASE WHEN EventType IS NOT NULL THEN Fee ELSE 0e0 END, CASE WHEN EventType IS NOT NULL THEN Fee * Fee ELSE 0e0 END FROM obs ) , si AS ( SELECT WindowKey, Market, Channel, RatePlan, FeeBandKey, StartCohortKey, Tenure, SUM(Entries) AS Entries, SUM(StopsV) AS StopsV, SUM(StopsI) AS StopsI, SUM(StopsM) AS StopsM, SUM(Censored) AS Censored FROM ev GROUP BY WindowKey, Market, Channel, RatePlan, FeeBandKey, StartCohortKey, Tenure ), agg AS ( SELECT WindowKey, Tenure, CASE WHEN GROUPING(Market) = 0 AND GROUPING(Channel) = 0 THEN 'Market x Channel' WHEN GROUPING(Market) = 0 THEN 'Market' WHEN GROUPING(Channel) = 0 THEN 'Channel' WHEN GROUPING(RatePlan) = 0 THEN 'Rate Plan' WHEN GROUPING(FeeBandKey) = 0 THEN 'Fee Band' WHEN GROUPING(StartCohortKey) = 0 THEN 'Start Cohort' ELSE 'All' END AS GroupDim, CASE WHEN GROUPING(Market) = 0 AND GROUPING(Channel) = 0 THEN Market + ' | ' + Channel WHEN GROUPING(Market) = 0 THEN Market WHEN GROUPING(Channel) = 0 THEN Channel WHEN GROUPING(RatePlan) = 0 THEN RatePlan WHEN GROUPING(FeeBandKey) = 0 THEN CHOOSE(FeeBandKey, 'Under $30', '$30-$39', '$40-$49', '$50-$69', '$70-$99', '$100+') WHEN GROUPING(StartCohortKey) = 0 THEN CASE StartCohortKey WHEN 1999 THEN 'Before 2000' WHEN 2001 THEN '2000-2001' WHEN 2003 THEN '2002-2003' ELSE CAST(StartCohortKey AS varchar(4)) END ELSE 'All' END AS GroupMember, SUM(Entries) AS Entries, SUM(StopsV) AS StopsV, SUM(StopsI) AS StopsI, SUM(StopsM) AS StopsM, SUM(StopsV + StopsI + StopsM) AS Stops, SUM(Censored) AS Censored FROM si GROUP BY WindowKey, Tenure, GROUPING SETS ((), (Market), (Channel), (RatePlan), (FeeBandKey), (StartCohortKey), (Market, Channel)) ), r AS ( SELECT *, GroupDim + '|' + GroupMember AS GroupKey, SUM(Entries) OVER (PARTITION BY WindowKey, GroupDim, GroupMember ORDER BY Tenure ROWS UNBOUNDED PRECEDING) - SUM(Stops + Censored) OVER (PARTITION BY WindowKey, GroupDim, GroupMember ORDER BY Tenure ROWS UNBOUNDED PRECEDING) + Stops + Censored AS AtRisk FROM agg ), hz AS ( SELECT *, CASE WHEN AtRisk > 0 THEN CAST(Stops AS float) / AtRisk END AS Hazard, CASE WHEN AtRisk > Stops THEN LOG(1e0 - CAST(Stops AS float) / AtRisk) END AS LogSurvTerm, CASE WHEN AtRisk > 0 AND Stops >= AtRisk THEN 1 ELSE 0 END AS ZeroFlag, CASE WHEN AtRisk > Stops THEN CAST(Stops AS float) / (CAST(AtRisk AS float) * (AtRisk - Stops)) END AS GreenwoodTerm FROM r ), sv AS ( SELECT *, CASE WHEN SUM(ZeroFlag) OVER (PARTITION BY WindowKey, GroupKey ORDER BY Tenure ROWS UNBOUNDED PRECEDING) > 0 THEN 0e0 ELSE EXP(SUM(ISNULL(LogSurvTerm, 0)) OVER (PARTITION BY WindowKey, GroupKey ORDER BY Tenure ROWS UNBOUNDED PRECEDING)) END AS Survival FROM hz ), fin AS ( SELECT *, LAG(Survival, 1, 1e0) OVER (PARTITION BY WindowKey, GroupKey ORDER BY Tenure) AS SurvivalPrior, LEAD(Tenure) OVER (PARTITION BY WindowKey, GroupKey ORDER BY Tenure) AS NextTenure FROM sv ), ci AS ( SELECT *, CASE WHEN AtRisk > 0 THEN SurvivalPrior * StopsV / AtRisk ELSE 0e0 END AS CifTermV, CASE WHEN AtRisk > 0 THEN SurvivalPrior * StopsI / AtRisk ELSE 0e0 END AS CifTermI, CASE WHEN AtRisk > 0 THEN SurvivalPrior * StopsM / AtRisk ELSE 0e0 END AS CifTermM FROM fin ) SELECT WindowKey, GroupDim, GroupMember, GroupKey, Tenure, NextTenure, Entries, AtRisk, Stops, StopsV, StopsI, StopsM, Censored, Hazard, LogSurvTerm, ZeroFlag, GreenwoodTerm, Survival, SurvivalPrior, CifTermV, CifTermI, CifTermM, SUM(ISNULL(Hazard, 0)) OVER (PARTITION BY WindowKey, GroupKey ORDER BY Tenure ROWS UNBOUNDED PRECEDING) AS CumHazard, SUM(ISNULL(GreenwoodTerm, 0)) OVER (PARTITION BY WindowKey, GroupKey ORDER BY Tenure ROWS UNBOUNDED PRECEDING) AS CumGreenwood, SUM(CifTermV) OVER (PARTITION BY WindowKey, GroupKey ORDER BY Tenure ROWS UNBOUNDED PRECEDING) AS CifV, SUM(CifTermI) OVER (PARTITION BY WindowKey, GroupKey ORDER BY Tenure ROWS UNBOUNDED PRECEDING) AS CifI, SUM(CifTermM) OVER (PARTITION BY WindowKey, GroupKey ORDER BY Tenure ROWS UNBOUNDED PRECEDING) AS CifM FROM ci", CommandTimeout = #duration(0, 1, 0, 0)]),
+				    Typed = Table.TransformColumnTypes(Source, {{"Tenure", Int64.Type}, {"NextTenure", Int64.Type}, {"Entries", Int64.Type}, {"AtRisk", Int64.Type}, {"Stops", Int64.Type}, {"StopsV", Int64.Type}, {"StopsI", Int64.Type}, {"StopsM", Int64.Type}, {"Censored", Int64.Type}, {"Hazard", type number}, {"LogSurvTerm", type number}, {"ZeroFlag", Int64.Type}, {"GreenwoodTerm", type number}, {"Survival", type number}, {"SurvivalPrior", type number}, {"CifTermV", type number}, {"CifTermI", type number}, {"CifTermM", type number}, {"CumHazard", type number}, {"CumGreenwood", type number}, {"CifV", type number}, {"CifI", type number}, {"CifM", type number}})
+				in
+				    Typed
+

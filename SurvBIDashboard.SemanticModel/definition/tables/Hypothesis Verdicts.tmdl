@@ -1,0 +1,63 @@
+/// H1-H10 verdicts with evidence and caveats (Phase 3 notebooks).
+table 'Hypothesis Verdicts'
+	lineageTag: 19de8c32-3647-43b3-803c-67502d3f5b24
+
+	column HypothesisId
+		dataType: string
+		lineageTag: 99c9a322-1bda-44f2-8763-7474fe38bd51
+		sourceColumn: HypothesisId
+		sortByColumn: HypothesisSort
+
+	column Notebook
+		dataType: string
+		lineageTag: 32ebd389-1af1-4840-8eda-95dca5be59bd
+		sourceColumn: Notebook
+
+	column Hypothesis
+		dataType: string
+		lineageTag: 555bccaa-3822-482c-b52a-d7279ac8e63f
+		sourceColumn: Hypothesis
+
+	column Verdict
+		dataType: string
+		lineageTag: e0464af1-93a4-4555-a598-58baec7b58a9
+		sourceColumn: Verdict
+		sortByColumn: VerdictSort
+
+	column Evidence
+		dataType: string
+		lineageTag: 1bd8cf0c-cdf9-4cab-b9fa-7ba85e1a93fe
+		sourceColumn: Evidence
+
+	column Caveat
+		dataType: string
+		lineageTag: 24256f3f-b03a-4100-87ae-26a2e06db228
+		sourceColumn: Caveat
+
+	column HypothesisSort
+		dataType: int64
+		isHidden
+		lineageTag: 831b089f-17f0-49fb-a91f-f07b696c28cf
+		summarizeBy: none
+		sourceColumn: HypothesisSort
+
+	column VerdictSort
+		dataType: int64
+		isHidden
+		lineageTag: b39da93a-259c-49c9-b75a-c8eb85faa322
+		summarizeBy: none
+		sourceColumn: VerdictSort
+
+	partition 'Hypothesis Verdicts' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\hypothesis_verdicts.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.RenameColumns(Headers, {{"hypothesis_id", "HypothesisId"}, {"notebook", "Notebook"}, {"hypothesis", "Hypothesis"}, {"verdict", "Verdict"}, {"evidence", "Evidence"}, {"caveat", "Caveat"}}),
+				    IdSort = Table.AddColumn(Renamed, "HypothesisSort", each Number.FromText(Text.AfterDelimiter([HypothesisId], "H")), Int64.Type),
+				    VerdictSort = Table.AddColumn(IdSort, "VerdictSort", each if [Verdict] = "Supported" then 1 else if [Verdict] = "Partly Supported" then 2 else 3, Int64.Type),
+				    Typed = Table.TransformColumnTypes(VerdictSort, {{"HypothesisId", type text}, {"Notebook", type text}, {"Hypothesis", type text}, {"Verdict", type text}, {"Evidence", type text}, {"Caveat", type text}})
+				in
+				    Typed
+

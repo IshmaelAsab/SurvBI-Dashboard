@@ -1,0 +1,99 @@
+/// Stratified 2% random sample of subscribers (one row each) for the custom survival visual, which has no weight input. Sample survival is within 0.1 pts of exact; reported numbers come from the exact measures.
+table 'Survival Visual Sample'
+	lineageTag: d33fb21a-752d-437a-93ea-22de29ddb7d2
+
+	column SampleId
+		dataType: int64
+		lineageTag: 6d390a1f-e8ee-4fa4-9d56-6ef88b01d99c
+		summarizeBy: none
+		sourceColumn: SampleId
+
+	column SubscriberId
+		dataType: int64
+		isHidden
+		lineageTag: 17fc42dd-a220-43b8-854f-9f2691caa009
+		summarizeBy: none
+		sourceColumn: SubscriberId
+
+	column Market
+		dataType: string
+		isHidden
+		lineageTag: 7177b07b-12d6-425d-921d-551acf24ee19
+		sourceColumn: Market
+
+	column Channel
+		dataType: string
+		isHidden
+		lineageTag: 1c903efa-6ce4-40be-adec-d3ffea5068f1
+		sourceColumn: Channel
+
+	column RatePlan
+		dataType: string
+		isHidden
+		lineageTag: 0af28e92-716e-48f8-a5f9-24ae26bbe581
+		sourceColumn: RatePlan
+
+	column FeeBandKey
+		dataType: int64
+		isHidden
+		lineageTag: a3ef09c7-1b0a-4cb0-b0c5-1fb4ba23c0d4
+		summarizeBy: none
+		sourceColumn: FeeBandKey
+
+	column StartCohortKey
+		dataType: int64
+		isHidden
+		lineageTag: 0b54998f-bc34-460a-9e10-e71fb9964c2f
+		summarizeBy: none
+		sourceColumn: StartCohortKey
+
+	/// Delayed-entry month (left truncation)
+	column EntryMonth
+		dataType: int64
+		lineageTag: 9461fc75-d569-49eb-9f3e-4499f8574857
+		summarizeBy: none
+		sourceColumn: EntryMonth
+
+	column TenureMonth
+		dataType: int64
+		lineageTag: 615c42f8-820c-40be-8b7d-8a596340c8b5
+		summarizeBy: none
+		sourceColumn: TenureMonth
+
+	column EntryDays
+		dataType: int64
+		lineageTag: 67a95d37-deda-48b1-9456-69c5a6a96388
+		summarizeBy: none
+		sourceColumn: EntryDays
+
+	column TenureDays
+		dataType: int64
+		lineageTag: 779ef438-12f9-47e5-b1b5-5f325b5bce3a
+		summarizeBy: none
+		sourceColumn: TenureDays
+
+	column StopFlag
+		dataType: int64
+		lineageTag: cc42d99a-97c8-4d69-8c20-ddf46edeebb4
+		summarizeBy: none
+		sourceColumn: StopFlag
+
+	column StopStatus
+		dataType: string
+		lineageTag: 5248ffbe-aa13-4c50-8517-2cadfec011b4
+		sourceColumn: StopStatus
+
+	column StopType
+		dataType: string
+		lineageTag: d1f20706-a963-423e-819f-6f529dc8ebd1
+		sourceColumn: StopType
+
+	partition 'Survival Visual Sample' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\model\survival_visual_sample.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"SampleId", Int64.Type}, {"SubscriberId", Int64.Type}, {"Market", type text}, {"Channel", type text}, {"RatePlan", type text}, {"FeeBandKey", Int64.Type}, {"StartCohortKey", Int64.Type}, {"EntryMonth", Int64.Type}, {"TenureMonth", Int64.Type}, {"EntryDays", Int64.Type}, {"TenureDays", Int64.Type}, {"StopFlag", Int64.Type}, {"StopStatus", type text}, {"StopType", type text}})
+				in
+				    Typed
+

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "SurvivalRed-5e21c0a7.json",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "telecomSurvivalKM6F3A9C2E8B1D4",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "telecomSurvivalKM6F3A9C2E8B1D4.pbiviz.json",
+          "path": "telecomSurvivalKM6F3A9C2E8B1D4.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "py_03_hazard_precision_vs_at_risk.png",
+          "path": "py_03_hazard_precision_vs_at_risk.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_04_hazard365_calendar.png",
+          "path": "py_04_hazard365_calendar.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_05_hazard_ratio_heatmap.png",
+          "path": "py_05_hazard_ratio_heatmap.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_06_cif_by_market.png",
+          "path": "py_06_cif_by_market.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_07_hazard_ratio_forest.png",
+          "path": "py_07_hazard_ratio_forest.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_08_whole_curve_fits.png",
+          "path": "py_08_whole_curve_fits.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_09_calendar_window_hazards.png",
+          "path": "py_09_calendar_window_hazards.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_10_monetisation_frontier.png",
+          "path": "py_10_monetisation_frontier.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_10_value_per_start.png",
+          "path": "py_10_value_per_start.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_10_yr2_revenue_pareto.png",
+          "path": "py_10_yr2_revenue_pareto.png",
+          "type": "Image"
+        },
+        {
+          "name": "py_12_backtest_calibration.png",
+          "path": "py_12_backtest_calibration.png",
+          "type": "Image"
+        },
+        {
+          "name": "SurvivalRed-5e21c0a7.json",
+          "path": "SurvivalRed-5e21c0a7.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

@@ -1,0 +1,13 @@
+// R02 Calendar year grain (2002-2008): flows, base, time intelligence
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Year],
+    TREATAS ( { 2002, 2003, 2004, 2005, 2006, 2007, 2008 }, 'Date'[Year] ),
+    "Starts", [Starts], "Stops", [Stops], "Voluntary Stops", [Voluntary Stops], "Involuntary Stops", [Involuntary Stops],
+    "Migration Stops", [Migration Stops], "Voluntary Stop Share %", [Voluntary Stop Share %], "Net Adds", [Net Adds],
+    "Stop-to-Start Ratio", [Stop-to-Start Ratio], "Active Base (End of Period)", [Active Base (End of Period)],
+    "Active Base (Start of Period)", [Active Base (Start of Period)], "Starts PY", [Starts PY], "Starts YoY %", [Starts YoY %],
+    "Stops PY", [Stops PY], "Stops YoY %", [Stops YoY %], "Net Growth Rate %", [Net Growth Rate %],
+    "Subscribers", [Subscribers], "Active Subscribers", [Active Subscribers], "Monthly Fee Run-Rate", [Monthly Fee Run-Rate],
+    "Average Monthly Fee", [Average Monthly Fee], "Starts Share of Selection %", [Starts Share of Selection %]
+)

@@ -1,0 +1,8 @@
+// R12 Min-at-risk parameter x tenure x market, plus narrative text by market
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Param Min At Risk'[Min At Risk], Tenure[Tenure], Market[Market],
+    TREATAS ( { 0, 365, 5000, 10000, 15000, 17000 }, Tenure[Tenure] ),
+    "Selected Min At Risk", [Selected Min At Risk], "Population at Risk", [Population at Risk], "Low At-Risk Flag", [Low At-Risk Flag],
+    "Headline Text", [Headline Text]
+)

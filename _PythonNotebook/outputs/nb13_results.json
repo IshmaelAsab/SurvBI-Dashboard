@@ -1,0 +1,17 @@
+{
+  "subscriber_analytics_rows": 2390793,
+  "files": [
+    "subscriber_analytics.parquet",
+    "segment_analytics.csv",
+    "hazard_ratios.csv",
+    "risk_model_coefficients.csv",
+    "forecast_stops.csv",
+    "parametric_fits.csv",
+    "hypothesis_verdicts.csv",
+    "retention_test_designs.csv"
+  ],
+  "verdicts": {
+    "Supported": 7,
+    "Partly Supported": 3
+  }
+}

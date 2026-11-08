@@ -1,0 +1,11 @@
+// R08 Tenure band x market x channel: exposure-based rates over tenure ranges
+EVALUATE
+SUMMARIZECOLUMNS (
+    Tenure[TenureBand], Market[Market], Channel[Channel],
+    "Subscriber-Days at Risk", [Subscriber-Days at Risk], "Stops in Tenure Range", [Stops in Tenure Range],
+    "Stop Rate per 1,000 Subscriber-Days", [Stop Rate per 1,000 Subscriber-Days],
+    "Hazard Ratio vs All Segments", [Hazard Ratio vs All Segments], "Population at Risk", [Population at Risk],
+    "Avg Fee of Stoppers", [Avg Fee of Stoppers], "Voluntary Share of Stops at Tenure", [Voluntary Share of Stops at Tenure],
+    "Tenure Range Start", [Tenure Range Start], "Tenure Range End", [Tenure Range End], "Subscribers", [Subscribers],
+    "Hazard", [Hazard]
+)

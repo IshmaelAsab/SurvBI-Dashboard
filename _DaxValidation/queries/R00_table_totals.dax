@@ -1,0 +1,19 @@
+// R00 Table-level totals for pipeline reconciliation (row counts and column sums per table and window)
+EVALUATE
+UNION (
+    ROW ( "Table", "Subscribers", "Key", "All", "Rows", COUNTROWS ( Subscribers ), "Sum1", SUM ( Subscribers[StopFlag] ),
+          "Sum2", SUM ( Subscribers[MonthlyFee] ), "Sum3", SUM ( Subscribers[Tenure] ), "Sum4", SUM ( Subscribers[EntryTenure] ) ),
+    ROW ( "Table", "DQ Exclusions", "Key", "All", "Rows", COUNTROWS ( 'DQ Exclusions' ), "Sum1", SUM ( 'DQ Exclusions'[IsActive] ),
+          "Sum2", SUM ( 'DQ Exclusions'[MonthlyFee] ), "Sum3", BLANK (), "Sum4", BLANK () ),
+    SELECTCOLUMNS ( SUMMARIZECOLUMNS ( 'Survival Window'[WindowKey], "r", COUNTROWS ( 'Survival Input' ), "e", SUM ( 'Survival Input'[Entries] ),
+          "s", SUM ( 'Survival Input'[Stops] ), "c", SUM ( 'Survival Input'[Censored] ), "f", SUM ( 'Survival Input'[FeeStops] ) ),
+          "Table", "Survival Input", "Key", [WindowKey], "Rows", [r], "Sum1", [e], "Sum2", [s], "Sum3", [c], "Sum4", [f] ),
+    SELECTCOLUMNS ( SUMMARIZECOLUMNS ( 'Survival Window'[WindowKey], "r", COUNTROWS ( 'Survival Curve' ), "a", SUM ( 'Survival Curve'[AtRisk] ),
+          "s", SUM ( 'Survival Curve'[Stops] ), "v", SUM ( 'Survival Curve'[StopsV] ), "e", SUM ( 'Survival Curve'[Entries] ) ),
+          "Table", "Survival Curve", "Key", [WindowKey], "Rows", [r], "Sum1", [a], "Sum2", [s], "Sum3", [v], "Sum4", [e] ),
+    SELECTCOLUMNS ( SUMMARIZECOLUMNS ( 'Compare By'[GroupDim], "r", COUNTROWS ( 'Survival Visual Feed' ), "n", SUM ( 'Survival Visual Feed'[SubscriberCount] ),
+          "s", CALCULATE ( SUM ( 'Survival Visual Feed'[SubscriberCount] ), 'Survival Visual Feed'[StopFlag] = 1 ),
+          "t", SUMX ( 'Survival Visual Feed', 'Survival Visual Feed'[SubscriberCount] * 'Survival Visual Feed'[TenureMonth] ),
+          "m", SUMX ( 'Survival Visual Feed', 'Survival Visual Feed'[SubscriberCount] * 'Survival Visual Feed'[EntryMonth] ) ),
+          "Table", "Survival Visual Feed", "Key", [GroupDim], "Rows", [r], "Sum1", [n], "Sum2", [s], "Sum3", [t], "Sum4", [m] )
+)

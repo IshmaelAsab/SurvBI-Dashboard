@@ -1,0 +1,64 @@
+table Products
+	lineageTag: a7362619-29de-4920-b2de-9411abc39965
+
+	column ProductId
+		dataType: int64
+		formatString: 0
+		lineageTag: c328bf40-a783-4148-b115-7dc95c2841d9
+		summarizeBy: none
+		sourceColumn: ProductId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: fd0e352d-0fc3-495b-870a-0bffd2383ee0
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupCode
+		dataType: string
+		lineageTag: 9a3653ff-f101-44d0-81dd-62a8b9e44d21
+		summarizeBy: none
+		sourceColumn: GroupCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupName
+		dataType: string
+		lineageTag: d95b5180-7e56-41f1-8f73-be5e1b24d37b
+		summarizeBy: none
+		sourceColumn: GroupName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsInStock
+		dataType: string
+		lineageTag: 42ca1786-18e8-4104-a46e-f138b5825375
+		summarizeBy: none
+		sourceColumn: IsInStock
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullPrice
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 9f8c3393-5190-48bf-aea0-9b54197fef94
+		summarizeBy: none
+		sourceColumn: FullPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "SQLBook"),
+				    dbo_Products = Source{[Schema="dbo",Item="Products"]}[Data]
+				in
+				    dbo_Products
+

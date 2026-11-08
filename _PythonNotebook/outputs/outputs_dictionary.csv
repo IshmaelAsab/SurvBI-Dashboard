@@ -1,0 +1,16 @@
+file,field,definition
+subscriber_analytics.parquet,CustomerKey,SubscriberId; joins 1:1 to Subscribers[SubscriberId]
+subscriber_analytics.parquet,p_stop_365,Probability of stopping in the next 365 days given tenure and covariates (Notebook 12 model)
+subscriber_analytics.parquet,conditional_survival_365,1 - p_stop_365
+subscriber_analytics.parquet,exp_days_365 / exp_revenue_365,Expected days active and fee revenue in the next 365 days
+subscriber_analytics.parquet,revenue_at_risk_365,12-month fee revenue at current fee minus expected revenue
+subscriber_analytics.parquet,risk_decile / risk_tier,"1-10 by p_stop_365; Very high (top 10%), High (next 20%), Medium (30%), Low (40%)"
+subscriber_analytics.parquet,value_tier / priority,Fee tercile; Protect now / Retain at low cost / Nurture / Maintain
+subscriber_analytics.parquet,p_stop_365_segment_km,Benchmark: market-channel Kaplan-Meier estimate (Notebook 10)
+segment_analytics.csv,Market x Channel x RatePlan,"Active base, run-rate, expected stops, expected revenue, revenue at risk"
+hazard_ratios.csv,"factor, level, HR, HR_lo, HR_hi","Adjusted hazard ratios, full-population piecewise-exponential model (Notebook 07)"
+risk_model_coefficients.csv,"term, HR",Coefficients of the scoring model incl. channel x period terms (Notebook 12)
+forecast_stops.csv,"scenario, component, market, channel, month","2007 stops, revenue and end-of-period active, by scenario (Notebook 11)"
+parametric_fits.csv,"distribution, model_scope",AIC and fitted survival for whole-curve and tail models (Notebook 08)
+hypothesis_verdicts.csv,"hypothesis_id, verdict",H1-H10 with evidence and caveats
+retention_test_designs.csv,"design, population, target hazard ratio","Sample sizes, group-sequential boundaries, non-inferiority and cluster checks"
