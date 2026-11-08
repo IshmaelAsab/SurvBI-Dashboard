@@ -159,7 +159,6 @@ _DaxValidation/                   Reference queries, Python DAX engine, reconcil
 _staging/                         SQL business rules, model and report generators
 _doc/                             Plan, master documentation, decision-science report; generators in _doc/build
 data/                             Extract script (raw extract is not committed)
-SurvivalAnalysis-Techniques-Reference1/2/   Reference material on the techniques
 ```
 
 ---

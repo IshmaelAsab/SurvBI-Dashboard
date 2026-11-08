@@ -237,3 +237,7 @@ _PythonNotebook/parquet/
 
 # Large reference videos
 *.mp4
+
+# Reference material (kept locally, not in the repository)
+SurvivalAnalysis-Techniques-Reference1/
+SurvivalAnalysis-Techniques-Reference2/
