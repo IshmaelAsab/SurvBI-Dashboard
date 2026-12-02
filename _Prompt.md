@@ -61,7 +61,7 @@ Objective: Develop and present a comprehensive Solution plan across Power BI and
 
 5. Requirements & Roadmap: Detail phases, deliverables, measures/metrics to create, Python folder structure, technical standards, and risk mitigations.
 
-6. Living Document Drafting: Produce an executive, board-level document (using brand colors of Vodafone for theme/styling; omit brand name, logos, and meta-references) structured as follows:
+6. Living Document Drafting: Produce an executive, board-level document (using a red corporate colour palette for theme/styling; omit brand name, logos, and meta-references) structured as follows:
 
 * *1. Solution Overview:* Introduction, business problem, goals, objectives, hypotheses.
 * *2. Review:* Context and practical relevance (synonymous with literature review).
