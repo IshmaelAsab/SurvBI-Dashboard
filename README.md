@@ -144,7 +144,6 @@ Kaplan-Meier (lifelines) agrees to 1e-15. Five defects were found and fixed alon
 | [`_doc/SurvivalSolution_Decision_Science_Report.pdf`](_doc/SurvivalSolution_Decision_Science_Report.pdf) | Senior management: every report visual shown large, with the decision it informs |
 | [`_doc/SurvivalSolution_Master_Documentation.pdf`](_doc/SurvivalSolution_Master_Documentation.pdf) | Analysts and owners: methods, data model, measure and column dictionaries (generated from TMDL), operations |
 | [`_doc/SurvivalSolution_Plan_v1.0.docx`](_doc/SurvivalSolution_Plan_v1.0.docx) | The living plan: scope, techniques catalogue, decisions, phase log |
-| [`HANDOVER.md`](HANDOVER.md) | Refresh, re-validation, change procedures, health check, lessons learned |
 
 ---
 
